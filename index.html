@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RUNDA · prva slovenska mobilna žur igra · 12.12.</title>
+<meta name="description" content="RUNDA, slovenska žur igra za en telefon. 6 iger, zastonj. Izide 12.12.">
+<meta name="theme-color" content="#1F5E3A">
+<meta property="og:title" content="RUNDA · 12.12.">
+<meta property="og:description" content="Prva slovenska mobilna žur igra. 6 iger, en telefon, zastonj.">
+<meta property="og:image" content="og.jpg">
+<link rel="icon" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B140F;--cream:#FBF1DC;--amber:#F2A93B;--red:#E2503A;--green:#1F5E3A}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--cream);background:#174A2D;overflow-x:hidden}
+.bg{position:fixed;inset:-50%;z-index:0;background:repeating-conic-gradient(from 0deg at 50% 50%,#22663F 0 9deg,#1A5333 9deg 18deg);animation:spin 90s linear infinite}
+.vig{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 35%,transparent 25%,rgba(5,25,14,.6) 100%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:28px 20px calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
+.stk{font-family:'Titan One',sans-serif;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink)}
+.tag{font-family:'Titan One';font-size:20px;letter-spacing:.06em;background:var(--red);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);border-radius:12px;padding:6px 18px;transform:rotate(4deg);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.logo{width:min(88vw,420px);margin-top:14px;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+h1{font-size:clamp(28px,8vw,40px);line-height:1.04;margin-top:6px}
+h1 b{color:var(--amber);font-weight:400}
+.cd{display:flex;gap:10px;margin-top:26px;width:100%;justify-content:center}
+.u{flex:1;max-width:110px;background:var(--cream);color:var(--ink);border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);border-radius:20px;padding:12px 0 8px}
+.u .n{font-family:'Titan One';font-size:clamp(34px,11vw,52px);line-height:1;color:var(--red)}
+.u .l{font-weight:900;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+.date{margin-top:18px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chips span{background:rgba(11,20,15,.35);border:2px solid rgba(251,241,220,.25);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.btn{display:block;width:100%;border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);border-radius:20px;padding:18px 14px;font-family:'Titan One';font-size:22px;letter-spacing:.01em;cursor:pointer;color:var(--ink);background:var(--amber);text-decoration:none;margin-top:16px;transition:transform .08s}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.btn small{display:block;font-family:'Nunito';font-weight:800;font-size:14px;opacity:.75;margin-top:2px}
+.btn.cream{background:var(--cream)}
+.btn.red{background:var(--red);color:var(--cream);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.row2{display:flex;gap:12px;width:100%}
+.row2 .btn{font-size:17px;padding:14px 8px}
+.first{margin-top:30px}
+/* demo */
+#demo{display:none;width:100%;margin-top:26px}
+#demo.on{display:block;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:3px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:900;font-size:14px;background:rgba(251,241,220,.85);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.tab.on{background:var(--amber)}
+.tab.lock{background:#3a3a3a;color:#ddd}
+.card{margin-top:14px;min-height:260px;background:var(--cream);color:var(--ink);border:4px solid var(--ink);box-shadow:0 9px 0 var(--ink);border-radius:26px;padding:22px 22px 18px;text-align:left;display:flex;flex-direction:column;cursor:pointer;user-select:none}
+.card .k{font-family:'Titan One';font-size:15px;letter-spacing:.1em;color:var(--red);text-transform:uppercase}
+.card .q{font-weight:900;font-size:clamp(21px,6vw,26px);line-height:1.25;margin:auto 0;padding:16px 0}
+.card .p{border-top:2px dashed rgba(11,20,15,.25);padding-top:10px;font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center}
+.card .p b{font-family:'Titan One';font-size:24px;color:var(--red);font-weight:400}
+.card.flip{animation:flip .38s ease}
+@keyframes flip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.card.locked{background:#2b2b2b;color:var(--cream);align-items:center;justify-content:center;text-align:center;cursor:default}
+.card.locked .q{margin:0}
+.pickrow{display:flex;gap:10px;margin-top:14px}
+.pickrow .btn{margin:0;font-size:18px;padding:14px 6px}
+.left{margin-top:12px;font-weight:800;font-size:14px;opacity:.8}
+.end{margin-top:14px;background:rgba(11,20,15,.45);border:3px dashed var(--amber);border-radius:20px;padding:18px}
+.end .t{font-family:'Titan One';font-size:24px}
+.foot{margin-top:34px;font-size:13px;opacity:.6;font-weight:700;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);opacity:0;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 16px;font-weight:900;z-index:9;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="vig"></div>
+<main>
+  <div class="tag" id="tag">PRIHAJA!</div>
+  <img class="logo" src="logo.webp" alt="RUNDA">
+  <h1 class="stk" id="h1">Prva <b>slovenska</b><br>mobilna žur igra</h1>
+
+  <div id="pre">
+    <div class="cd" aria-label="Odštevanje do 12.12.">
+      <div class="u"><div class="n" id="d">00</div><div class="l">dni</div></div>
+      <div class="u"><div class="n" id="h">00</div><div class="l">ur</div></div>
+      <div class="u"><div class="n" id="m">00</div><div class="l">min</div></div>
+      <div class="u"><div class="n" id="s">00</div><div class="l">sek</div></div>
+    </div>
+    <div class="date">do 12. 12. ob polnoči</div>
+    <div class="chips"><span>🎲 6 iger</span><span>📱 1 telefon</span><span>🌶️ Spicy način</span><span>🆓 zastonj</span></div>
+
+    <button class="btn first" id="try">Si neučakan? 😏<small>preizkusi delček igre</small></button>
+
+    <section id="demo">
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-m="tod">🔥 Resnica ali izziv</button>
+        <button class="tab" data-m="nhie">🙋 Nikoli nisem</button>
+        <button class="tab" data-m="who">👉 Kdo bi najprej</button>
+        <button class="tab lock" data-m="spicy">🌶️ Spicy 🔒</button>
+      </div>
+      <div id="stage"></div>
+      <div class="left" id="left"></div>
+    </section>
+
+    <div class="row2">
+      <button class="btn cream" id="remind">🔔 Opomni me</button>
+      <button class="btn cream" id="share">📲 Pošlji ekipi</button>
+    </div>
+    <a class="btn red" href="https://instagram.com/igraj.runda" target="_blank" rel="noopener">📸 Sledi @igraj.runda</a>
+  </div>
+
+  <div id="post" hidden>
+    <a class="btn red" href="igra/" style="font-size:28px;margin-top:30px">🍻 IGRAJ ZDAJ</a>
+    <a class="btn cream" href="https://instagram.com/igraj.runda" target="_blank" rel="noopener">📸 Sledi @igraj.runda</a>
+  </div>
+
+  <div class="foot">RUNDA je igra za polnoletne. Pij odgovorno, vsak lahko reče pas.<br>Igra deluje tudi z vodo 💧</div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const LAUNCH = new Date("2026-12-11T23:00:00Z");   /* 12.12.2026 00:00 Ljubljana */
+const DATA = {"truth": [["Pokaži zadnjih 5 ljudi, ki si jih iskal/a na Instagramu.", 4], ["Kdo v tej sobi bi bil najslabši zmenek? Zakaj?", 3], ["Koga imaš na Close Friends, pa ga tam ne bi smelo biti?", 3], ["Kdaj si nazadnje stalkal/a bivšega ali bivšo? Bodi iskren/a.", 3], ["Kdo iz te sobe ti je kdaj šel na živce, pa mu tega nisi nikoli povedal/a?", 4], ["Katero sporočilo si nazadnje izbrisal/a, preden ga je druga oseba prebrala?", 3], ["Komu iz srednje šole bi danes najraje pisal/a?", 2], ["Na lestvici od 1 do 10: kako dober je bil tvoj zadnji poljub?", 2], ["Kdo v tej sobi bi te najlažje prepričal v neumnost?", 2], ["Kaj si naredil/a na žuru, česar se ne spomniš, so ti pa povedali?", 3]], "dare": [["Daj telefon osebi na levi. 10 sekund lahko scrolla po tvojih Instagram DM-jih.", 5], ["Pošlji »hej, si buden/a? 👀« zadnji osebi iz DM-jev. Pokaži odgovor.", 4], ["Preberi na glas zadnje sporočilo, ki si ga poslal/a mami.", 2], ["Odpri TikTok in pokaži prvi video na For You. Brez preskakovanja.", 2], ["Osebi na desni pusti, da ti za 24 ur spremeni Instagram bio.", 4], ["Pokliči nekoga in mu s čisto resnim glasom povej, da si se zaročil/a.", 4], ["Predvajaj na glas zadnje glasovno sporočilo, ki si ga poslal/a.", 3], ["Objavi Story s črno sliko in napisom »ne morem več 😔«. Pusti ga 10 minut.", 4]], "nhie": ["pisal/a bivšemu ali bivši ob 3h zjutraj.", "po pomoti lajkal/a stare slike nekoga, ki sem ga stalkal/a.", "se delal/a bolnega/bolno, da sem lahko šel/šla na žur.", "poljubil/a nekoga, čigar imena se ne spomnim.", "na skrivaj bral/a sporočil partnerja ali partnerke.", "izbrisal/a Storyja, ker ga ni nihče gledal.", "odšel/odšla z žura, ne da bi komu povedal/a.", "se zbudil/a in nisem vedel/a, kje sem."], "who": ["pisal bivšemu po treh pivih", "se zaljubil v natakarja na morju", "bil ujet, ko stalka nekoga na Instagramu", "poklical mamo, da ga pride iskat z žura", "v eni noči izgubil telefon, ključe in denarnico", "šel na zmenek s Tinderja in potem ghostal", "zaspal na zabavi pred polnočjo"]};
+const FREE_CARDS = 8;
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+
+function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2200); }
+
+/* ---------- countdown ---------- */
+function tick(){
+  const ms = LAUNCH - Date.now();
+  if (ms <= 0){ launched(); return; }
+  const s = Math.floor(ms / 1000);
+  $("d").textContent = pad(Math.floor(s / 86400));
+  $("h").textContent = pad(Math.floor(s / 3600) % 24);
+  $("m").textContent = pad(Math.floor(s / 60) % 60);
+  $("s").textContent = pad(s % 60);
+}
+let iv = setInterval(tick, 1000); tick();
+function launched(){
+  clearInterval(iv);
+  $("pre").hidden = true; $("post").hidden = false;
+  $("tag").textContent = "JE TU!";
+  $("h1").innerHTML = "RUNDA je <b>tukaj!</b><br>Zberi ekipo 🍻";
+}
+
+/* ---------- demo ---------- */
+let mode = "tod", used = 0, decks = {};
+function draw(key){
+  if (!decks[key] || !decks[key].length) decks[key] = [...DATA[key]].sort(() => Math.random() - .5);
+  return decks[key].pop();
+}
+function card(kind, q, n){
+  return '<div class="card flip" id="card"><div class="k">' + kind + '</div><div class="q">' + q + '</div>' +
+    (n ? '<div class="p"><b>' + n + '</b> požirki, če rečeš pas</div>' : '<div class="p">tapni za naslednjo</div>') + '</div>';
+}
+function endCard(){
+  $("stage").innerHTML = '<div class="end"><div class="t stk">To je bil samo delček 😉</div>' +
+    '<p style="margin-top:8px;font-weight:800">Celotna igra ima 6 iger, stotine kartic in Spicy način. Prihaja 12.12.</p>' +
+    '<button class="btn" id="again">🔔 Opomni me na launch</button></div>';
+  $("again").onclick = remind;
+  $("left").textContent = "";
+}
+function render(){
+  if (mode === "spicy"){
+    $("stage").innerHTML = '<div class="card locked"><div style="font-size:54px">🌶️🔒</div><div class="q">Spicy kartice se odklenejo 12.12.</div><div style="font-weight:800;opacity:.75">Za flirty večere. Ni za vsako družbo 😏</div></div>';
+    $("left").textContent = ""; return;
+  }
+  if (used >= FREE_CARDS){ endCard(); return; }
+  if (mode === "tod"){
+    $("stage").innerHTML = '<div class="card" id="card" style="cursor:default"><div class="k">Resnica ali izziv?</div><div class="q">Izberi, preden te ekipa prisili 😈</div><div class="p">kazen, če rečeš pas</div></div>' +
+      '<div class="pickrow"><button class="btn cream" id="pt">🤔 Resnica</button><button class="btn red" id="pd">🔥 Izziv</button></div>';
+    $("pt").onclick = () => showTod("truth"); $("pd").onclick = () => showTod("dare");
+  } else if (mode === "nhie"){
+    $("stage").innerHTML = card("Nikoli nisem …", "Nikoli nisem " + draw("nhie"), 0);
+    $("card").onclick = next;
+  } else {
+    $("stage").innerHTML = card("Kdo bi najprej …", "Kdo bi najprej " + draw("who") + "?", 0);
+    $("card").onclick = next;
+  }
+  $("left").textContent = "Še " + (FREE_CARDS - used) + " kartic v predogledu";
+}
+function showTod(kind){
+  const [q, n] = draw(kind);
+  used++;
+  $("stage").innerHTML = card(kind === "truth" ? "Resnica" : "Izziv", q, n) +
+    '<div class="pickrow"><button class="btn" id="nx">Naslednja ➜</button></div>';
+  $("nx").onclick = render;
+  $("left").textContent = "Še " + (FREE_CARDS - used) + " kartic v predogledu";
+}
+function next(){ used++; render(); }
+$("tabs").addEventListener("click", e => {
+  const t = e.target.closest(".tab"); if (!t) return;
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
+  mode = t.dataset.m; render();
+});
+$("try").addEventListener("click", () => {
+  $("demo").classList.add("on"); render();
+  $("try").style.display = "none";
+  setTimeout(() => $("demo").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+});
+
+/* ---------- reminder (.ics) + share ---------- */
+function remind(){
+  const url = location.origin + location.pathname;
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RUNDA//SL","BEGIN:VEVENT",
+    "UID:runda-launch-20261212@runda","DTSTAMP:20261204T000000Z",
+    "DTSTART:20261212T180000Z","DTEND:20261212T190000Z",
+    "SUMMARY:🍻 RUNDA je izšla!","DESCRIPTION:Zberi ekipo in igraj: " + url,"URL:" + url,
+    "BEGIN:VALARM","TRIGGER:-PT0M","ACTION:DISPLAY","DESCRIPTION:RUNDA je izšla!","END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  a.download = "runda-12-12.ics"; document.body.appendChild(a); a.click(); a.remove();
+  toast("Dodaj v koledar in ne zamudi 🍻");
+}
+$("remind").onclick = remind;
+$("share").onclick = async () => {
+  const data = { title: "RUNDA · 12.12.", text: "Prva slovenska mobilna žur igra prihaja 12.12. 🍻🎲", url: location.origin + location.pathname };
+  if (navigator.share){ try{ await navigator.share(data); }catch(e){} return; }
+  try{ await navigator.clipboard.writeText(data.url); toast("Link kopiran ✓"); }catch(e){ prompt("Kopiraj link:", data.url); }
+};
+
+/* retire the old service worker from the previous version of this site */
+if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => { if (r.scope === location.origin + "/") r.unregister(); })).catch(() => {});
+</script>
+</body>
+</html>
