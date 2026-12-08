@@ -1275,6 +1275,16 @@ html.dl #s-intro{visibility:hidden}
 .dlWeb{margin-top:4px;font-size:.82rem;color:#FBF1DC;opacity:.6;text-decoration:underline;background:none;border:0;cursor:pointer;font-family:inherit}
 .dlFree{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:#F2A93B}
 
+/* ---------- truth timer ---------- */
+.ttBox{display:flex;justify-content:center;margin:4px 0 2px}
+.ttBtn{border:2.5px solid var(--ink);border-radius:999px;padding:9px 16px;font-weight:900;background:var(--surface);color:var(--paper);box-shadow:0 3px 0 var(--ink);font-size:.92rem;font-family:var(--body)}
+.ttRun{display:flex;align-items:center;gap:12px;width:100%}
+.ttBar{flex:1;height:16px;border-radius:999px;background:rgba(0,0,0,.35);border:2.5px solid var(--ink);overflow:hidden}
+.ttBar i{display:block;height:100%;width:100%;background:var(--amber)}
+.ttNum{font-family:var(--display);font-size:1.8rem;min-width:70px;text-align:center;color:var(--paper);padding-right:6px}
+.ttRun.hurry .ttBar i{background:#E2503A}
+.ttRun.hurry .ttNum{color:#FF7A5C;animation:ttp .5s infinite alternate}
+@keyframes ttp{to{transform:scale(1.15)}}
 /* ---------- duel: Hitri prst ---------- */
 .ffOv{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:#7a1d12;touch-action:none;user-select:none;-webkit-user-select:none}
 .ffOv.on{display:flex}
@@ -1291,6 +1301,7 @@ html.dl #s-intro{visibility:hidden}
 #duelBtns .btn{flex:1}
 .duelQ{font-weight:900;font-size:1.15rem;line-height:1.35;margin-top:6px}
 .duelAns{font-family:var(--display);font-size:1.6rem;color:var(--amber);margin-top:10px}
+
 /* ============================================================
    EVENING STATS
    ============================================================ */
@@ -1569,6 +1580,7 @@ html.dl #s-intro{visibility:hidden}
         <div class="q" id="todQ">—</div>
         <div class="pen"><span class="n" id="todPenN">3</span><span id="todPenL">požirki, če rečeš pas</span></div>
       </div>
+      <div class="ttBox" id="todTT" hidden></div>
       <div class="ovBtns">
         <button class="btn" id="tod-did">Opravljeno</button>
         <button class="btn danger" id="tod-pass">Pas</button>
@@ -1765,6 +1777,7 @@ html.dl #s-intro{visibility:hidden}
         </div>
       </div>
     </div>
+    <div class="ttBox" id="cardTT" hidden></div>
     <div class="ovBtns" id="cardBtns" hidden>
       <button class="btn" id="btn-did">Naredil</button>
       <button class="btn danger" id="btn-drink">Pijem</button>
@@ -4301,6 +4314,7 @@ function showCard(forceCat, forcedPartner){
     partner = pickPartner(S.players, S.turn);
   }
   pending = { ...c, partner, cat };
+  ttReset($("cardTT"), false);
 
   const card = $("card3d");
   card.classList.remove("flipped");
@@ -4341,7 +4355,7 @@ $("card3d").addEventListener("click", () => {
   if (c.classList.contains("flipped")) return;
   c.classList.add("flipped");
   buzz(25);
-  setTimeout(() => { $("cardBtns").hidden = false; }, 380);
+  setTimeout(() => { $("cardBtns").hidden = false; if (pending && pending.cat === "truth") ttReset($("cardTT"), true); }, 380);
 });
 $("btn-did").addEventListener("click", () => closeCard(false));
 $("btn-drink").addEventListener("click", () => closeCard(true));
@@ -4920,6 +4934,7 @@ function showTodCard(kind){
   $("todQ").classList.toggle("sm", it[0].length > 90);
   const ex = it[1] === "ex";
   T.card = { name: PLAYERS[T.who].name, kind, pen: it[1] };
+  ttReset($("todTT"), kind === "truth");
   $("todPenN").textContent = ex ? "EX" : it[1];
   $("todPenL").textContent = ex ? "na ex, če rečeš pas" : sipsLabel() + ", če rečeš pas";
   $("tod-pass").textContent = ex ? "Pas · pijem na ex" : "Pas · pijem " + it[1];
@@ -5854,6 +5869,49 @@ Object.entries(ICON_MAP).forEach(([btn, key]) => {
 });
 
 
+
+/* ============================================================
+   TRUTH TIMER — tap when someone takes too long; at 0 they drink
+   ============================================================ */
+const TT_SECS = 30;
+const TT = { t: null, last: null };
+function ttInit(box, onEnd){
+  box.innerHTML = '<button class="ttBtn" type="button">⏱️ Predolgo razmišlja? Odštevaj ' + TT_SECS + ' s</button>' +
+    '<div class="ttRun" hidden><div class="ttBar"><i></i></div><span class="ttNum">' + TT_SECS + '</span></div>';
+  box.querySelector(".ttBtn").addEventListener("click", e => { e.stopPropagation(); ttStart(box); });
+  box._onEnd = onEnd;
+}
+function ttStop(){ clearInterval(TT.t); TT.t = null; }
+function ttReset(box, show){
+  ttStop(); TT.last = null;
+  box.hidden = !show;
+  box.querySelector(".ttBtn").hidden = false;
+  const r = box.querySelector(".ttRun"); r.hidden = true; r.classList.remove("hurry");
+}
+function ttStart(box){
+  ttStop(); TT.last = null;
+  box.querySelector(".ttBtn").hidden = true;
+  const run = box.querySelector(".ttRun"); run.hidden = false;
+  const num = run.querySelector(".ttNum"), bar = run.querySelector("i");
+  const t0 = Date.now();
+  SFX.pop();
+  TT.t = setInterval(() => {
+    const left = TT_SECS - (Date.now() - t0) / 1000;
+    const sec = Math.ceil(Math.max(0, left));
+    num.textContent = sec; bar.style.width = (Math.max(0, left) / TT_SECS * 100) + "%";
+    run.classList.toggle("hurry", left <= 5);
+    if (sec !== TT.last){ TT.last = sec; if (sec > 0 && sec <= 5) SFX.beep(); else if (sec > 0 && sec <= 10) SFX.tick(); }
+    if (left <= 0){
+      ttStop(); num.textContent = "ČAS!";
+      SFX.buzzer(); vibOnly([200,80,200]);
+      setTimeout(() => { if (!box.hidden && box.offsetParent !== null && box._onEnd) box._onEnd(); }, 1000);
+    }
+  }, 100);
+}
+ttInit($("todTT"), () => $("tod-pass").click());
+ttInit($("cardTT"), () => $("btn-drink").click());
+["tod-did","tod-pass","btn-did","btn-drink"].forEach(id => $(id).addEventListener("click", ttStop, true));
+document.addEventListener("click", e => { if (e.target.closest("[data-hub]")) ttStop(); }, true);
 
 /* ============================================================
    EVENING STATS — per-player tally across every game.
