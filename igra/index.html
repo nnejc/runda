@@ -2305,7 +2305,9 @@ TOD.zur.dare.push(
   ["Pokaži svoj najbolj čuden obraz in naj ga nekdo fotografira.",2],
   ["Ti in @X: medvedji objem.",1],
   ["Izmisli si zdravico za vse in jo izreci.",1],
-  ["Pojdi na klop ali stol in govori kot politik 20 sekund.",2],
+  ["Stopi na stol in govori kot politik na predvolilnem shodu. Tvoj govor: {GOVOR}",2],
+  ["Kandidiraš za župana. Stopi na stol in predstavi svoj program: {GOVOR}",2],
+  ["Tiskovna konferenca! Ostali so novinarji in po govoru vsak postavi eno vprašanje. Preberi izjavo: {GOVOR}",2],
   ["Daj ocene od 1 do 10 vsem plesnim gibom, ki jih pokažejo ostali.",1],
   ["Izgovori ime vsakega v sobi nazaj.",2],
   ["Odigraj vremenarja med neurjem.",1],
@@ -2640,7 +2642,16 @@ const PROPS = {
     "Naj bo ta večer kot dober vic: kratek, glasen in vsi naj se smejijo!",
     "Za srečo, zdravje in da nas jutri ne boli glava!",
     "Na ta žur, ki ga bomo čez 10 let še vedno prepričevali, da se je res zgodil!"
-  ]}
+  ]},
+  GOVOR: { btn:"🎤 Izžrebaj govor", lead:"Preberi govor:", style:"🎤 KOT POLITIK na predvolilnem shodu, z dvignjeno pestjo", gen: () => {
+    const pick = a => a[rnd(a.length)];
+    const intro = ["Spoštovane državljanke in državljani!","Dragi volivci, dragi sosedje!","Ljudje moji!","Drage Slovenke in Slovenci in ti, ki si prišel samo po pivo!","Spoštovani kmetje, študenti in vsi, ki še niste spili kozarca!","Prijatelji, sovaščani, ljudje dobre volje!"];
+    const plan = ["zahtevam nižje davke na seme za koruzo","predlagam, da postane čevapčič uradna nacionalna jed vsak torek","obljubljam brezplačen Wi-Fi na vsaki kmetiji, tudi v hlevu","bom {uvedel|uvedla} štiridnevni delovni teden, peti dan pa obvezno kosilo pri babici","bom vsakemu študentu podaril{|a} lasten traktor","bom prepovedal{|a} ponedeljke, za vedno","zahtevam, da se Triglav zviša za tri metre, da bo višji od Avstrijcev","predlagam, da kurentovanje postane državni praznik vsak mesec","bom {uvedel|uvedla} subvencijo za kebab po polnoči","bom zgradil{|a} avtocesto naravnost do moje vikendice","zahtevam, da ima vsaka gostilna dva WC-ja: enega za nas in enega za opozicijo","predlagam, da postane krompir uradna valuta","zahtevam, da burek nikoli več ne stane več kot en evro","bom vsaki občini podaril{|a} semafor, tudi tistim brez cest","bom {uvedel|uvedla} davčno olajšavo za vse, ki imajo psa po imenu Rex","predlagam, da se šolska ura skrajša na 20 minut, odmor pa podaljša na dve uri","obljubljam, da bo vsak drugi vikend uradno podaljšan vikend","bom zakonsko prepovedal{|a} ananas na pici, razen ob nedeljah"];
+    const why = ["Zakaj? Ker koruza ne laže!","Kot je rekel moj stric na veselici: brez tega ni prihodnosti.","Opozicija tega ne razume, ker ni nikoli vstala ob petih zjutraj.","Študije kažejo, da imam prav. Katere študije? Moje.","To ni samo predlog, to je vizija!","Ker si to zasluži vsak državljan, še posebej jaz.","Če tega ne naredimo mi, bodo to naredili Hrvati!","O tem sem razmišljal{|a} celo noč. No, približno pet minut.","Strokovnjaki so proti, ampak strokovnjaki tudi niso bili na tem žuru."];
+    const end = ["Glasujte zame in naslednja runda gre na moj račun!","Hvala, hvala, ni treba ploskati… no, dajte, ploskajte!","Živela koruza, živela Slovenija!","Moj program je preprost: več piva, manj ponedeljkov!","Brez komentarja. Novinarji, vprašanja po treh pivih.","Skupaj zmoremo! In če ne zmoremo, gremo pa na pivo."];
+    const a = pick(plan); let b = pick(plan); while (b === a) b = pick(plan);
+    return pick(intro) + " Danes " + a + ". " + pick(why) + " Poleg tega " + b + "! " + pick(end);
+  } }
 };
 
 /* ============================================================
@@ -6103,12 +6114,12 @@ const READ_STYLES = [
   "😱 PANIČNO, kot da gori hiša"
 ];
 function propHTML(html){
-  return html.replace(/\{(VERZ|PICKUP|ZDRAVICA)\}/g, (_, k) =>
+  return html.replace(/\{(VERZ|PICKUP|ZDRAVICA|GOVOR)\}/g, (_, k) =>
     '<span class="propSlot"><button type="button" class="propBtn" data-prop="' + k + '">' + PROPS[k].btn + '</button></span>');
 }
 let propGender = "m";
 function drawProp(k){
-  const it = PROPS[k].items[rnd(PROPS[k].items.length)];
+  const it = PROPS[k].gen ? PROPS[k].gen() : PROPS[k].items[rnd(PROPS[k].items.length)];
   return esc(it).replace(/\{([^{}|]*)\|([^{}]*)\}/g, (_, m, f) => propGender === "f" ? f : m);
 }
 document.addEventListener("click", e => {
@@ -6117,7 +6128,7 @@ document.addEventListener("click", e => {
   e.stopPropagation(); e.preventDefault();
   const slot = b.closest(".propSlot");
   const k = b.dataset.prop;
-  const st = READ_STYLES[rnd(READ_STYLES.length)];
+  const st = PROPS[k].style || READ_STYLES[rnd(READ_STYLES.length)];
   slot.innerHTML = '<span class="propBox"><span class="propLead">' + PROPS[k].lead + '</span>' +
     '<span class="propStyle">' + st + '</span>' +
     '<span class="propTxt">»' + drawProp(k) + '«</span>' +
