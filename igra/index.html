@@ -1275,6 +1275,22 @@ html.dl #s-intro{visibility:hidden}
 .dlWeb{margin-top:4px;font-size:.82rem;color:#FBF1DC;opacity:.6;text-decoration:underline;background:none;border:0;cursor:pointer;font-family:inherit}
 .dlFree{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:#F2A93B}
 
+/* ---------- duel: Hitri prst ---------- */
+.ffOv{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:#7a1d12;touch-action:none;user-select:none;-webkit-user-select:none}
+.ffOv.on{display:flex}
+.ffOv.go{background:#1f9d55}
+.ffHalf{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#FBF1DC;border:0}
+.ffHalf.top{transform:rotate(180deg);border-bottom:4px dashed rgba(251,241,220,.35)}
+.ffName{font-family:var(--display);font-size:2.4rem;-webkit-text-stroke:2px #0B140F;paint-order:stroke fill}
+.ffMsg{font-weight:900;font-size:1.1rem;opacity:.85;min-height:1.4em}
+.ffHalf.win{background:rgba(242,169,59,.55)}
+.ffHalf.lose{background:rgba(0,0,0,.45)}
+.ffMid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--display);font-size:1.6rem;color:#FBF1DC;background:#0B140F;padding:10px 22px;border-radius:999px;pointer-events:none;white-space:nowrap}
+#duelStrip .reelItem{font-size:1.25rem;white-space:nowrap}
+#duelBtns{flex-wrap:wrap}
+#duelBtns .btn{flex:1}
+.duelQ{font-weight:900;font-size:1.15rem;line-height:1.35;margin-top:6px}
+.duelAns{font-family:var(--display);font-size:1.6rem;color:var(--amber);margin-top:10px}
 /* ============================================================
    EVENING STATS
    ============================================================ */
@@ -1817,9 +1833,18 @@ html.dl #s-intro{visibility:hidden}
   <div class="ovInner">
     <div class="eyebrow" style="text-align:center">Dvoboj</div>
     <div class="duelVs" id="duelVs"></div>
-    <div class="duelTask" id="duelTask"></div>
+    <div id="duelSpin">
+      <div class="reel"><div class="reelWin"><div class="reelStrip" id="duelStrip"></div></div></div>
+    </div>
+    <div class="duelTask" id="duelTask" hidden></div>
     <div class="ovBtns" id="duelBtns"></div>
   </div>
+</div>
+<!-- Hitri prst: split screen -->
+<div class="ffOv" id="ffOv">
+  <div class="ffHalf top" id="ffTop"><div class="ffName" id="ffTopName"></div><div class="ffMsg" id="ffTopMsg"></div></div>
+  <div class="ffHalf bot" id="ffBot"><div class="ffName" id="ffBotName"></div><div class="ffMsg" id="ffBotMsg"></div></div>
+  <div class="ffMid" id="ffMid">Pripravljeni …</div>
 </div>
 
 <!-- PARTNER PICKER -->
@@ -2824,11 +2849,117 @@ const BOMB_CATS = [
 
 /* dvoboji — kamen, papir, škarje */
 const DUELS = [
-  ["Kamen, papir, škarje. Na eno zmago.",3],
-  ["Kamen, papir, škarje. Na tri zmage.",4],
-  ["Kamen, papir, škarje. Na pet zmag.",6],
-  ["Kamen, papir, škarje. Na tri zmage. Poraženec pije dvojno.",8],
-  ["Kamen, papir, škarje. Ena poteza, brez razmisleka. Na tri.",3]
+  ["Kamen, papir, škarje. Ena poteza, na tri.",3]
+];
+const DUEL_SIPS = 3;
+const DUEL_GAMES = [
+  { id:"kps",   e:"✊", name:"Kamen, papir, škarje", d:"Ena poteza, na tri: kamen, papir, škarje … ZDAJ!" },
+  { id:"prst",  e:"⚡", name:"Hitri prst",          d:"Oba prst nad svojo polovico zaslona. Ko zasveti zeleno, kdor prvi tapne, zmaga. Prezgodaj = poraz." },
+  { id:"blizje",e:"🎯", name:"Kdo bližje",          d:"Oba na glas povejta odgovor. Kdor je bližje, zmaga." },
+  { id:"palci", e:"👍", name:"Palčna vojna",        d:"Primita se za prste, palca gor. Kdor prvi za 3 sekunde pritisne nasprotnikov palec, zmaga." }
+];
+/* Kdo bližje — [vprašanje, odgovor (število), prikaz odgovora] */
+const CLOSER = [
+  ["Koliko zrn ima povprečen storž koruze?",800,"približno 800 zrn"],
+  ["Kako visok je najvišji vrh Severne Koreje (Paektusan)?",2744,"2744 m"],
+  ["Katerega leta se je rodil kralj Matjaž (Matija Korvin)?",1443,"leta 1443"],
+  ["Kako visok je Triglav?",2864,"2864 m"],
+  ["Koliko kilometrov je dolga slovenska obala?",47,"približno 47 km"],
+  ["Koliko prebivalcev ima Slovenija?",2120000,"približno 2,1 milijona"],
+  ["Koliko kosti ima odrasel človek?",206,"206"],
+  ["Kako visok je Eifflov stolp?",330,"330 m"],
+  ["Katerega leta je Kolumb priplul v Ameriko?",1492,"leta 1492"],
+  ["Kako visok je Mount Everest?",8849,"8849 m"],
+  ["Katerega leta so ljudje prvič stopili na Luno?",1969,"leta 1969"],
+  ["Katerega leta se je rodil France Prešeren?",1800,"leta 1800"],
+  ["Kako visoka je Burj Khalifa v Dubaju?",828,"828 m"],
+  ["Koliko tipk ima klavir?",88,"88"],
+  ["Koliko src ima hobotnica?",3,"3"],
+  ["Koliko let je trajala stoletna vojna?",116,"116 let"],
+  ["Katerega leta je potonil Titanik?",1912,"leta 1912"],
+  ["Koliko kilogramov tehta odrasel samec afriškega slona?",6000,"približno 6000 kg"],
+  ["Kako dolg je Kitajski zid z vsemi kraki (km)?",21196,"21.196 km"],
+  ["Katerega leta se je rodil Napoleon?",1769,"leta 1769"],
+  ["Katerega leta je bil umorjen Julij Cezar?",-44,"leta 44 pr. n. št."],
+  ["Koliko let je bil star faraon Tutankamon, ko je umrl?",19,"približno 19 let"],
+  ["Katerega leta je začela vladati Marija Terezija?",1740,"leta 1740"],
+  ["Katerega leta se je rodil Leonardo da Vinci?",1452,"leta 1452"],
+  ["Približno katerega leta je bila zgrajena Keopsova piramida?",-2560,"okoli 2560 pr. n. št."],
+  ["Iz koliko kamnitih blokov je Keopsova piramida?",2300000,"približno 2,3 milijona"],
+  ["Koliko litrov krvi ima odrasel človek?",5,"približno 5 litrov"],
+  ["Kako hitro teče gepard (km/h)?",110,"do približno 110 km/h"],
+  ["Kako globoko je Blejsko jezero na najgloblji točki (m)?",31,"približno 31 m"],
+  ["Kako visok je Kip svobode s podstavkom?",93,"93 m"],
+  ["Koliko kilometrov rovov ima Postojnska jama?",24,"24 km"],
+  ["Kolikšna je najvišja izmerjena temperatura na Zemlji (°C)?",56.7,"56,7 °C"],
+  ["Kolikšna je najnižja izmerjena temperatura na Zemlji (°C)?",-89.2,"−89,2 °C"],
+  ["Koliko minut potuje svetloba od Sonca do Zemlje?",8,"približno 8 minut"],
+  ["Kolikšen je obseg Zemlje na ekvatorju (km)?",40075,"40.075 km"],
+  ["Koliko let je vladal francoski kralj Ludvik XIV.?",72,"72 let"],
+  ["Katerega leta je umrl Elvis Presley?",1977,"leta 1977"],
+  ["Koliko let je bil star Mozart, ko je umrl?",35,"35 let"],
+  ["Katerega leta je izšel prvi iPhone?",2007,"leta 2007"],
+  ["Katerega leta je nastal Facebook?",2004,"leta 2004"],
+  ["Koliko golov je Messi zabil na SP 2022?",7,"7 golov"],
+  ["Kolikokrat je Brazilija postala svetovni prvak v nogometu?",5,"5-krat"],
+  ["Koliko metrov je dolg maraton?",42195,"42.195 m"],
+  ["Koliko minut traja ena tretjina v hokeju?",20,"20 minut"],
+  ["Kako visoko je košarkarski koš (cm)?",305,"305 cm"],
+  ["Kolikšna je hitrost zvoka v zraku (m/s)?",343,"približno 343 m/s"],
+  ["Koliko sekund ima en dan?",86400,"86.400"],
+  ["Koliko jajc na leto znese dobra kokoš nesnica?",300,"približno 300"],
+  ["Koliko ur na dan prespi koala?",20,"približno 20 ur"],
+  ["Kako dolg zraste modri kit (m)?",30,"do približno 30 m"],
+  ["Koliko kilogramov tehta jezik modrega kita?",2700,"približno 2700 kg"],
+  ["Kako hitro strmoglavi sokol selec (km/h)?",390,"približno 390 km/h"],
+  ["Koliko let je doživela najstarejša znana oseba?",122,"122 let"],
+  ["Koliko jezikov se danes govori na svetu?",7000,"približno 7000"],
+  ["Koliko držav je v Afriki?",54,"54"],
+  ["Koliko prebivalcev ima Ljubljana?",295000,"približno 295.000"],
+  ["Katerega leta je Ptuj (Poetovio) prvič omenjen v zgodovini?",69,"leta 69"],
+  ["Kako visok je Črni vrh na Pohorju?",1543,"1543 m"],
+  ["Na kateri nadmorski višini je prelaz Vršič?",1611,"1611 m"],
+  ["Koliko serpentin ima cesta čez Vršič?",50,"50"],
+  ["Kako dolga je reka Soča (km)?",138,"138 km"],
+  ["Katerega leta je Slovenija uvedla evro?",2007,"leta 2007"],
+  ["Katerega leta je Slovenija vstopila v EU?",2004,"leta 2004"],
+  ["Na kateri višini običajno leti potniško letalo (m)?",11000,"približno 11.000 m"],
+  ["Koliko ljudi je doslej hodilo po Luni?",12,"12"],
+  ["Katerega leta je padel berlinski zid?",1989,"leta 1989"],
+  ["Koliko let je vladala kraljica Elizabeta II.?",70,"70 let"],
+  ["Katerega leta se je rodila Kleopatra?",-69,"leta 69 pr. n. št."],
+  ["Približno katerega leta se je rodil Džingiskan?",1162,"okoli leta 1162"],
+  ["Katerega leta je umrl Atila, vladar Hunov?",453,"leta 453"],
+  ["Katerega leta je bil Karel Veliki kronan za cesarja?",800,"leta 800"],
+  ["Katerega leta se je rodil angleški kralj Henrik VIII.?",1491,"leta 1491"],
+  ["Koliko žena je imel Henrik VIII.?",6,"6"],
+  ["Katerega leta je bila na grmadi sežgana Ivana Orleanska?",1431,"leta 1431"],
+  ["Približno katerega leta se je rodil Vlad III. Drakula?",1431,"okoli leta 1431"],
+  ["Katerega leta je faraon Ramzes II. začel vladati?",-1279,"leta 1279 pr. n. št."],
+  ["Koliko let je vladal faraon Ramzes II.?",66,"66 let"],
+  ["Katerega leta je umrl Aleksander Veliki?",-323,"leta 323 pr. n. št."],
+  ["Koliko let je bil star Aleksander Veliki, ko je umrl?",32,"32 let"],
+  ["Katerega leta je bila ustanovljena kobilarna Lipica?",1580,"leta 1580"],
+  ["Kako dolga je Ljubljanica (km)?",41,"41 km"],
+  ["Koliko gledalcev sprejme Arena Stožice?",12480,"12.480"],
+  ["Koliko nadstropij ima Burj Khalifa?",163,"163"],
+  ["Kako visok je Empire State Building z anteno?",443,"443 m"],
+  ["Kako dolga je Donava (km)?",2850,"približno 2850 km"],
+  ["Kako dolg je Nil (km)?",6650,"približno 6650 km"],
+  ["Kako globok je Marianski jarek (m)?",10935,"približno 10.935 m"],
+  ["Koliko barvnih kvadratkov ima Rubikova kocka?",54,"54"],
+  ["Koliko gramov tehtajo človeški možgani?",1400,"približno 1400 g"],
+  ["Koliko las ima povprečen človek na glavi?",100000,"približno 100.000"],
+  ["Koliko litrov vode je v olimpijskem bazenu?",2500000,"približno 2,5 milijona"],
+  ["Koliko čebel živi poleti v enem panju?",50000,"približno 50.000"],
+  ["Koliko let je stara najstarejša trta na svetu (Stara trta v Mariboru)?",400,"več kot 400 let"],
+  ["Katerega leta je bil izumljen telefon (Bellov patent)?",1876,"leta 1876"],
+  ["Katerega leta se je rodil Nikola Tesla?",1856,"leta 1856"],
+  ["Kolikšna je najvišja dovoljena hitrost na slovenski avtocesti?",130,"130 km/h"],
+  ["Kako dolga je slovenska avtocesta od Ljubljane do Maribora (km)?",128,"približno 128 km"],
+  ["Koliko kart je v standardnem kompletu brez jokerjev?",52,"52"],
+  ["Koliko kilometrov na uro leti čebela?",25,"približno 25 km/h"],
+  ["Koliko zob ima odrasel človek?",32,"32"]
 ];
 
 /* ============================================================
@@ -4347,39 +4478,108 @@ $("btn-bomb-start").addEventListener("click", () => {
   }, 15000 + Math.random()*30000);
 });
 
-/* ---------- duel ---------- */
+/* ---------- duel: slot picks one of four mini duels ---------- */
+let DU = { a:0, b:0, game:null };
 function openDuel(){
   const others = S.players.map((_,i)=>i).filter(i => i !== S.turn);
-  const opp = others[Math.floor(Math.random()*others.length)];
-  const d = DUELS[drawIndex("duel", DUELS.length)];
-  const a = cur(), b = S.players[opp];
-
+  DU.a = S.turn; DU.b = others[Math.floor(Math.random()*others.length)];
+  const A = S.players[DU.a], B = S.players[DU.b];
   $("duelVs").innerHTML =
-    '<span style="color:'+a.color+'">'+esc(a.name)+'</span>' +
-    '<span class="vs">PROTI</span>' +
-    '<span style="color:'+b.color+'">'+esc(b.name)+'</span>';
-  $("duelTask").innerHTML =
-    esc(d[0]) +
-    '<div style="color:var(--moss);font-size:.84rem;margin-top:8px">Poraženec pije '+d[1]+'. Kdo je zmagal?</div>';
-
-  const wrap = $("duelBtns");
-  wrap.innerHTML = "";
-  [[S.turn, a], [opp, b]].forEach(([idx, p]) => {
+    '<span style="color:'+A.color+'">'+esc(A.name)+'</span><span class="vs">PROTI</span><span style="color:'+B.color+'">'+esc(B.name)+'</span>';
+  $("duelTask").hidden = true; $("duelBtns").innerHTML = ""; $("duelSpin").hidden = false;
+  DU.game = DUEL_GAMES[rnd(DUEL_GAMES.length)];
+  const seq = [];
+  for (let c = 0; c < 5; c++) shuffle(DUEL_GAMES.slice()).forEach(g => seq.push(g));
+  seq.push(DU.game);
+  const strip = $("duelStrip");
+  strip.innerHTML = seq.map((g, i) => '<div class="reelItem'+(i === seq.length-1 ? ' last' : '')+'"><span class="e">'+g.e+'</span>'+g.name+'</div>').join("");
+  strip.style.transition = "none"; strip.style.transform = "translateY(0)";
+  $("ov-duel").classList.add("on");
+  void strip.offsetWidth;
+  strip.style.transition = "transform 2.2s cubic-bezier(.15,.75,.2,1)";
+  strip.style.transform = "translateY(" + (-(seq.length-1) * 96) + "px)";
+  let ticks = 0; const tk = setInterval(() => { SFX.tick(); if (++ticks > 13) clearInterval(tk); }, 120);
+  setTimeout(() => { strip.querySelector(".last").classList.add("hit"); vibOnly(60); SFX.pop(); setTimeout(duelShow, 650); }, 2250);
+}
+function duelWinBtns(label){
+  const wrap = $("duelBtns"); wrap.innerHTML = "";
+  if (label){ const l = document.createElement("div"); l.className = "duelWho"; l.style.cssText = "width:100%;text-align:center;font-weight:800;color:var(--moss);font-size:.9rem"; l.textContent = label; wrap.appendChild(l); }
+  [DU.a, DU.b].forEach(idx => {
+    const p = S.players[idx];
     const btn = document.createElement("button");
-    btn.className = "btn";
-    btn.style.background = p.color;
-    btn.style.color = "#12180F";
+    btn.className = "btn"; btn.style.background = p.color; btn.style.color = "#12180F";
     btn.textContent = p.name;
-    btn.addEventListener("click", () => {
-      const loser = S.players[idx === S.turn ? opp : S.turn];
-      loser.sips += d[1]; stDrink(loser.name, d[1]); stat(loser.name, "duelLost");
-      $("ov-duel").classList.remove("on");
-      nextTurn();
-    });
+    btn.addEventListener("click", () => duelEnd(idx));
     wrap.appendChild(btn);
   });
-  $("ov-duel").classList.add("on");
 }
+function duelShow(){
+  $("duelSpin").hidden = true;
+  const t = $("duelTask"); t.hidden = false;
+  const g = DU.game, unit = PREFS.water ? " vode" : "";
+  const pen = '<div style="color:var(--moss);font-size:.84rem;margin-top:8px">Poraženec pije ' + DUEL_SIPS + unit + '.</div>';
+  if (g.id === "blizje"){
+    const q = CLOSER[drawIndex("closer", CLOSER.length)];
+    t.innerHTML = '<div class="eyebrow">' + g.e + ' ' + g.name + '</div><div class="duelQ">' + esc(q[0]) + '</div>' +
+      '<div style="font-size:.85rem;color:var(--paper-dim);margin-top:8px">Oba na glas povejta številko, potem odkrijte odgovor.</div>' + pen;
+    const wrap = $("duelBtns"); wrap.innerHTML = "";
+    const rev = document.createElement("button"); rev.className = "btn"; rev.textContent = "Pokaži odgovor";
+    rev.addEventListener("click", () => {
+      t.insertAdjacentHTML("beforeend", '<div class="duelAns">' + esc(q[2]) + '</div>');
+      SFX.ding(); duelWinBtns("Kdo je bil bližje?");
+    });
+    wrap.appendChild(rev);
+  } else if (g.id === "prst"){
+    t.innerHTML = '<div class="eyebrow">' + g.e + ' ' + g.name + '</div><div class="duelQ">' + esc(g.d) + '</div>' + pen;
+    const wrap = $("duelBtns"); wrap.innerHTML = "";
+    const go = document.createElement("button"); go.className = "btn"; go.textContent = "Začni";
+    go.addEventListener("click", ffStart);
+    wrap.appendChild(go);
+  } else {
+    t.innerHTML = '<div class="eyebrow">' + g.e + ' ' + g.name + '</div><div class="duelQ">' + esc(g.d) + '</div>' + pen;
+    duelWinBtns("Kdo je zmagal?");
+  }
+}
+function duelEnd(winIdx){
+  const loser = S.players[winIdx === DU.a ? DU.b : DU.a];
+  loser.sips += DUEL_SIPS; stDrink(loser.name, DUEL_SIPS); stat(loser.name, "duelLost");
+  $("ov-duel").classList.remove("on");
+  nextTurn();
+}
+/* Hitri prst — bottom half = player who rolled, top half = opponent */
+const FF = { phase:"idle", timer:null };
+function ffStart(){
+  const A = S.players[DU.a], B = S.players[DU.b];
+  $("ffBotName").textContent = A.name; $("ffTopName").textContent = B.name;
+  $("ffBotMsg").textContent = $("ffTopMsg").textContent = "Prst nad zaslon …";
+  ["ffTop","ffBot"].forEach(id => $(id).classList.remove("win","lose"));
+  const ov = $("ffOv"); ov.classList.remove("go"); ov.classList.add("on");
+  $("ffMid").textContent = "Pripravljeni …";
+  FF.phase = "wait";
+  clearTimeout(FF.timer);
+  FF.timer = setTimeout(() => {
+    FF.phase = "go"; ov.classList.add("go"); $("ffMid").textContent = "ZDAJ!"; SFX.horn(); vibOnly(80);
+    $("ffBotMsg").textContent = $("ffTopMsg").textContent = "TAPNI!";
+  }, 1800 + Math.random() * 3200);
+}
+function ffTap(top){
+  if (FF.phase !== "wait" && FF.phase !== "go") return;
+  const early = FF.phase === "wait";
+  clearTimeout(FF.timer); FF.phase = "done";
+  const tapper = top ? DU.b : DU.a;
+  const winIdx = early ? (top ? DU.a : DU.b) : tapper;
+  const winTop = winIdx === DU.b;
+  $(winTop ? "ffTop" : "ffBot").classList.add("win");
+  $(winTop ? "ffBot" : "ffTop").classList.add("lose");
+  $(winTop ? "ffTopMsg" : "ffBotMsg").textContent = "ZMAGA! 🏆";
+  $(winTop ? "ffBotMsg" : "ffTopMsg").textContent = early ? "Prezgodaj! Piješ " + DUEL_SIPS : "Prepočasi! Piješ " + DUEL_SIPS;
+  $("ffMid").textContent = early ? "Prehiter start!" : "🏆 " + S.players[winIdx].name;
+  if (early) SFX.buzzer(); else SFX.win();
+  vibOnly([60,40,120]);
+  setTimeout(() => { $("ffOv").classList.remove("on","go"); duelEnd(winIdx); }, 2200);
+}
+$("ffTop").addEventListener("pointerdown", e => { e.preventDefault(); ffTap(true); });
+$("ffBot").addEventListener("pointerdown", e => { e.preventDefault(); ffTap(false); });
 
 /* ---------- leaderboard -> evening stats ---------- */
 $("btn-lb").addEventListener("click", () => openStats());
