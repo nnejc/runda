@@ -1274,8 +1274,38 @@ html.dl #s-intro{visibility:hidden}
   font-size:.85rem;align-items:center;justify-content:center;margin-right:8px;border:2px solid #0B140F}
 .dlWeb{margin-top:4px;font-size:.82rem;color:#FBF1DC;opacity:.6;text-decoration:underline;background:none;border:0;cursor:pointer;font-family:inherit}
 .dlFree{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:#F2A93B}
+
+/* ============================================================
+   EVENING STATS
+   ============================================================ */
+.stH{font-family:var(--display);font-size:2rem;line-height:1;margin:0;text-align:center}
+.stList{display:flex;flex-direction:column;gap:8px;max-height:52svh;overflow-y:auto;padding:2px 2px 6px}
+.stRow{display:block;width:100%;text-align:left;background:var(--surface);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:12px 14px;color:var(--paper);font:inherit;cursor:pointer}
+.stRow .top{display:flex;align-items:center;gap:10px}
+.stRow .rk{font-family:var(--display);font-size:1.2rem;width:30px;text-align:center}
+.stRow .sw{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);flex:0 0 auto}
+.stRow .n{flex:1;font-weight:900;font-size:1.08rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stRow .v{font-family:var(--display);font-size:1.3rem;color:var(--amber);white-space:nowrap}
+.stRow .chev{opacity:.6;transition:transform .2s;font-size:.9rem}
+.stRow.open .chev{transform:rotate(180deg)}
+.stRow .det{display:none;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:10px;padding-top:10px;border-top:2px dashed rgba(251,241,220,.25);font-size:.9rem}
+.stRow.open .det{display:grid}
+.stRow .det span{display:flex;justify-content:space-between;gap:8px;color:var(--paper-dim)}
+.stRow .det b{color:var(--paper);font-weight:900}
+.stRow.first{background:linear-gradient(135deg,#2a6a43,#1B5A37);border-color:var(--ink)}
+.stTitles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.stTitles span{background:rgba(0,0,0,.25);border-radius:999px;padding:6px 12px;font-size:.84rem;font-weight:800}
+.stTitles b{color:var(--amber)}
+.stEmpty{text-align:center;color:var(--paper-dim);padding:18px 8px;line-height:1.5}
+.stBtns{display:flex;gap:10px}.stBtns .btn{flex:1}
+.stHint{text-align:center;font-size:.8rem;color:var(--paper-dim);margin-top:-6px}
+.statBtn{width:36px;height:36px;font-size:1rem;flex:0 0 auto}
+.drinkPick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+.drinkPick .lbl{width:100%;text-align:center;font-size:.8rem;color:var(--paper-dim);font-weight:800}
+.drinkPick button{border:2.5px solid var(--ink);border-radius:999px;padding:7px 13px;font-weight:900;background:var(--surface);color:var(--paper);box-shadow:0 3px 0 var(--ink);font-size:.9rem}
+.drinkPick button.on{background:var(--amber);color:var(--ink)}
+.shareImg{width:100%;max-height:62svh;object-fit:contain;border-radius:14px;border:3px solid var(--ink)}
 </style>
-</head>
 <body>
 <!-- DOWNLOAD GATE: shown in a normal browser tab, hidden in the installed app -->
 <section id="s-dl" aria-label="Prenesi RUNDO">
@@ -1349,7 +1379,7 @@ html.dl #s-intro{visibility:hidden}
   <!-- HUB -->
   <section class="screen" id="s-hub">
     <div class="head">
-      <div class="hubTools"><button class="roundBtn" id="btn-help" aria-label="Navodila">?</button><span class="toolsR"><button class="roundBtn installBtn" id="btn-install" aria-label="Namesti" hidden>📲</button><button class="roundBtn" id="btn-sound" aria-label="Zvok">🔊</button></span></div>
+      <div class="hubTools"><button class="roundBtn" id="btn-help" aria-label="Navodila">?</button><span class="toolsR"><button class="roundBtn installBtn" id="btn-install" aria-label="Namesti" hidden>📲</button><button class="roundBtn" id="btn-stats" aria-label="Statistika večera">📊</button><button class="roundBtn" id="btn-sound" aria-label="Zvok">🔊</button></span></div>
       <img class="hubLogo" src="logo.webp" alt="RUNDA">
       <h1 class="hubQ">Kaj bo nocoj?</h1>
     </div>
@@ -1539,6 +1569,7 @@ html.dl #s-intro{visibility:hidden}
         <div class="q" id="whoQ">—</div>
         <div class="whoCount" id="whoCount"></div>
       </div>
+      <div class="drinkPick" id="whoPick" hidden></div>
       <button class="btn" id="who-go">Odštevaj</button>
       <div class="nhieCount">Na "ZDAJ" vsi hkrati pokažete na nekoga. Največ glasov pije 2.</div>
     </div>
@@ -1618,6 +1649,7 @@ html.dl #s-intro{visibility:hidden}
         <div class="q" id="nhieQ">—</div>
         <div class="rule">Kdor je že, pije 1</div>
       </div>
+      <div class="drinkPick" id="nhiePick"></div>
       <button class="btn" id="nhie-next">Naslednja</button>
       <div class="nhieCount" id="nhieCount"></div>
     </div>
@@ -1798,6 +1830,27 @@ html.dl #s-intro{visibility:hidden}
       Ti izbereš, s kom greš v to. Če ta ne bo za, pijeta oba.
     </p>
     <div class="pickGrid" id="pickGrid"></div>
+  </div>
+</div>
+
+<!-- EVENING STATS -->
+<div class="ov" id="ov-stats">
+  <div class="ovInner">
+    <div class="eyebrow" style="text-align:center">Statistika večera</div>
+    <h1 class="stH">Lestvica 🍻</h1>
+    <div class="stList" id="stList"></div>
+    <div class="stHint" id="stHint">Tapni ime za podrobnosti</div>
+    <div class="stTitles" id="stTitles"></div>
+    <button class="btn" id="st-share">📲 Deli na Story</button>
+    <div class="stBtns"><button class="btn ghost" id="st-close">Nazaj</button><button class="btn ghost" id="st-reset">Nov večer</button></div>
+  </div>
+</div>
+<div class="ov" id="ov-shareimg">
+  <div class="ovInner" style="align-items:center">
+    <div class="eyebrow">Pridrži sliko in jo shrani, potem jo objavi v Story</div>
+    <img class="shareImg" id="shareImg" alt="Statistika večera">
+    <a class="btn" id="shareDl" download="runda-vecer.png" style="width:100%;text-align:center">⬇️ Prenesi sliko</a>
+    <button class="btn ghost" id="shareClose" style="width:100%">Zapri</button>
   </div>
 </div>
 
@@ -4078,7 +4131,7 @@ function showCard(forceCat, forcedPartner){
   } else if (cat === "pair" && S.players.length > 1){
     partner = pickPartner(S.players, S.turn);
   }
-  pending = { ...c, partner };
+  pending = { ...c, partner, cat };
 
   const card = $("card3d");
   card.classList.remove("flipped");
@@ -4125,10 +4178,20 @@ $("btn-did").addEventListener("click", () => closeCard(false));
 $("btn-drink").addEventListener("click", () => closeCard(true));
 
 function closeCard(drank){
+  if (pending){
+    const kind = pending.cat === "truth" ? "truth" : "dare";
+    stat(cur().name, kind);
+    if (pending.partner !== null) stat(S.players[pending.partner].name, kind);
+  }
   if (drank && pending){
     const n = pending.pen === "ex" ? EX_SIPS : pending.pen;
     cur().sips += n; cur().chicken += 1;
-    if (pending.partner !== null){ S.players[pending.partner].sips += n; }
+    stat(cur().name, "pass"); stDrink(cur().name, pending.pen === "ex" ? "ex" : n);
+    if (pending.partner !== null){ S.players[pending.partner].sips += n; stDrink(S.players[pending.partner].name, pending.pen === "ex" ? "ex" : n); }
+    SFX.glug();
+  } else if (pending){
+    stat(cur().name, "did");
+    if (pending.partner !== null) stat(S.players[pending.partner].name, "did");
   }
   pending = null;
   $("ov-card").classList.remove("on");
@@ -4137,12 +4200,12 @@ function closeCard(drank){
 
 /* ---------- special fields ---------- */
 $("btn-runda-ok").addEventListener("click", () => {
-  S.players.forEach(p => p.sips += EX_SIPS);
+  S.players.forEach(p => { p.sips += EX_SIPS; stDrink(p.name, "ex"); });
   $("ov-runda").classList.remove("on");
   nextTurn();
 });
 $("btn-start-ok").addEventListener("click", () => {
-  cur().sips += 1;
+  cur().sips += 1; stDrink(cur().name, 1);
   $("ov-start").classList.remove("on");
   nextTurn();
 });
@@ -4225,10 +4288,11 @@ $("btn-bomb-start").addEventListener("click", () => {
   $("bombIdle").hidden = true;
   $("bombRun").hidden = false;
   clearTimeout(bombTimer);
+  SFX.startTick();
   bombTimer = setTimeout(() => {
     $("bombRun").hidden = true;
     $("bombBoom").hidden = false;
-    buzz([90,60,90,60,240]);
+    vibOnly([90,60,90,60,240]); SFX.stopTick(); SFX.explode();
     const g = $("bombWho");
     g.innerHTML = "";
     S.players.forEach((p, i) => {
@@ -4236,7 +4300,7 @@ $("btn-bomb-start").addEventListener("click", () => {
       b.className = "pickBtn";
       b.innerHTML = '<span class="swatch" style="background:'+p.color+'"></span>'+esc(p.name);
       b.addEventListener("click", () => {
-        S.players[i].sips += 5;
+        S.players[i].sips += 5; stDrink(S.players[i].name, 5); stat(S.players[i].name, "bomb");
         $("ov-bomb").classList.remove("on");
         nextTurn();
       });
@@ -4269,7 +4333,8 @@ function openDuel(){
     btn.style.color = "#12180F";
     btn.textContent = p.name;
     btn.addEventListener("click", () => {
-      S.players[idx === S.turn ? opp : S.turn].sips += d[1];
+      const loser = S.players[idx === S.turn ? opp : S.turn];
+      loser.sips += d[1]; stDrink(loser.name, d[1]); stat(loser.name, "duelLost");
       $("ov-duel").classList.remove("on");
       nextTurn();
     });
@@ -4278,25 +4343,11 @@ function openDuel(){
   $("ov-duel").classList.add("on");
 }
 
-/* ---------- leaderboard ---------- */
-$("btn-lb").addEventListener("click", () => {
-  const sorted = [...S.players].sort((a,b) => b.sips - a.sips);
-  $("lbList").innerHTML = sorted.map(p =>
-    '<div class="lbRow"><span class="swatch" style="background:'+p.color+'"></span>' +
-    '<span class="n">'+esc(p.name)+'</span><span class="v">'+p.sips+'</span></div>'
-  ).join("");
-  const most = sorted[0], least = sorted[sorted.length-1];
-  const chick = [...S.players].sort((a,b) => b.chicken - a.chicken)[0];
-  $("lbTitles").innerHTML =
-    '<div>Kralj runde: <b>'+esc(most.name)+'</b></div>' +
-    '<div>Najbolj trezen: <b>'+esc(least.name)+'</b></div>' +
-    '<div>Največja mevža: <b>'+esc(chick.name)+'</b></div>';
-  $("ov-lb").classList.add("on");
-});
-$("btn-lb-close").addEventListener("click", () => $("ov-lb").classList.remove("on"));
+/* ---------- leaderboard -> evening stats ---------- */
+$("btn-lb").addEventListener("click", () => openStats());
 
 $("btn-reset").addEventListener("click", () => {
-  clearTimeout(bombTimer);
+  clearTimeout(bombTimer); SFX.stopTick();
   clearSave(); S = null;
   document.querySelectorAll(".ov").forEach(o => o.classList.remove("on"));
   goHub();
@@ -4572,7 +4623,7 @@ function spinReel(){
 $("reel-go").addEventListener("click", () => runMini(reelPick.id));
 
 function runMini(id){
-  const done = (i, lbl) => { T.who = i; showTodPick(lbl, true); };
+  const done = (i, lbl) => { T.who = i; stat(PLAYERS[i].name, "picked"); showTodPick(lbl, true); };
   if (id === "bottle")  openBottle(i => done(i, "Steklenička kaže na"));
   if (id === "mine")    openMine(i => done(i, "Bomba je počila pri"));
   if (id === "wheel")   openNameWheel(i => done(i, "Kolo je izbralo"));
@@ -4630,6 +4681,7 @@ function showTodCard(kind){
   $("todQ").innerHTML = "<span>" + q + "</span>";
   $("todQ").classList.toggle("sm", it[0].length > 90);
   const ex = it[1] === "ex";
+  T.card = { name: PLAYERS[T.who].name, kind, pen: it[1] };
   $("todPenN").textContent = ex ? "EX" : it[1];
   $("todPenL").textContent = ex ? "na ex, če rečeš pas" : sipsLabel() + ", če rečeš pas";
   $("tod-pass").textContent = ex ? "Pas · pijem na ex" : "Pas · pijem " + it[1];
@@ -4640,11 +4692,19 @@ function showTodCard(kind){
 }
 $("pick-truth").addEventListener("click", () => showTodCard("truth"));
 $("pick-dare").addEventListener("click", () => showTodCard("dare"));
-$("tod-did").addEventListener("click", todNextRound);
-$("tod-pass").addEventListener("click", () => { buzz(50); todNextRound(); });
+$("tod-did").addEventListener("click", () => {
+  if (T.card){ stat(T.card.name, T.card.kind); stat(T.card.name, "did"); T.card = null; }
+  todNextRound();
+});
+$("tod-pass").addEventListener("click", () => {
+  if (T.card){ stat(T.card.name, T.card.kind); stat(T.card.name, "pass"); stDrink(T.card.name, T.card.pen); T.card = null; }
+  vibOnly(50); todNextRound();
+});
 
 /* ---------- confetti ---------- */
+let _confT = 0;
 function confetti(main){
+  if (Date.now() - _confT > 600){ _confT = Date.now(); SFX.win(); }
   const box = document.createElement("div");
   box.className = "confetti";
   const cols = [main, "#E8A33D", "#F0E6D2", "#D4452F", "#2FBFA8"];
@@ -4700,6 +4760,7 @@ function placeSeats(){
 }
 window.addEventListener("resize", () => { if (!$("todBottle").hidden) placeSeats(); });
 $("bottle-spin").addEventListener("click", () => {
+  SFX.whoosh();
   if (bottleBusy) return;
   if ($("bottle-spin").textContent === "Naprej"){ bottleCb && bottleCb(bottleIdx); return; }
   bottleBusy = true;
@@ -4757,7 +4818,7 @@ function mineTap(t, el){
     el.className = "tile boom";
     el.textContent = "💥";
     $("mineGrid").classList.add("over");
-    buzz([120,50,200]);
+    vibOnly([120,50,200]); SFX.explode();
     setTimeout(() => MN.cb && MN.cb(pi), 1100);
     return;
   }
@@ -4799,6 +4860,7 @@ function nwFlipLabels(rot){
   });
 }
 $("nwheel-spin").addEventListener("click", () => {
+  SFX.whoosh();
   if (nwBusy) return;
   if ($("nwheel-spin").textContent === "Naprej"){ nwCb && nwCb(nwIdx); return; }
   nwBusy = true;
@@ -5106,6 +5168,7 @@ function nhieNext(){
   NH.n++;
   $("nhieCount").textContent = NH.n + " · " + NHIE[lvl].length;
   $("nhieCard").querySelector(".rule").textContent = "Kdor je že, pije 1" + (PREFS.water ? " (vode)" : "");
+  drinkPick("nhiePick", "Kdo je že? Tapni, kdor pije", 1);
 }
 $("go-nhie").addEventListener("click", () => {
   lvlTag("nhieLvl");
@@ -5161,6 +5224,7 @@ function whoNext(){
   card.classList.toggle("hot", lvl === "hot");
   card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
   $("whoCount").className = "whoCount";
+  $("whoPick").hidden = true;
   $("who-go").textContent = "Odštevaj";
   WH.state = "q";
 }
@@ -5171,12 +5235,13 @@ $("who-go").addEventListener("click", () => {
   WH.state = "count";
   const c = $("whoCount");
   let k = 3;
-  c.className = "whoCount on"; c.textContent = k; buzz(20);
+  c.className = "whoCount on"; c.textContent = k; vibOnly(20); SFX.beep();
   const iv = setInterval(() => {
     k--;
-    if (k > 0){ c.textContent = k; buzz(20); return; }
+    if (k > 0){ c.textContent = k; vibOnly(20); SFX.beep(); return; }
     clearInterval(iv);
-    c.className = "whoCount on now"; c.textContent = "ZDAJ!"; buzz([60,30,120]);
+    c.className = "whoCount on now"; c.textContent = "ZDAJ!"; vibOnly([60,30,120]); SFX.horn();
+    drinkPick("whoPick", "Kdo je dobil največ prstov?", 2, true); $("whoPick").hidden = false;
     WH.state = "done";
     $("who-go").textContent = "Naslednje";
   }, 800);
@@ -5232,21 +5297,24 @@ function hlGuess(up){
     msg.className = "hiloMsg";
     msg.innerHTML = "<b>Enaka!</b> Vsi razen " + name + " pijejo 1.";
     HL.after = "same";
-    buzz(40);
+    PLAYERS.forEach((p, i) => { if (i !== HL.who) stDrink(p.name, 1); });
+    vibOnly(40); SFX.sting();
   } else if ((nx.r > HL.cur.r) === up){
     HL.pot++; HL.streak++;
     msg.className = "hiloMsg";
     msg.innerHTML = "<b>Pravilno!</b> Kup je zdaj " + HL.pot + "." + (HL.streak >= 3 ? " Lahko ga predaš naprej." : "");
     $("hilo-pass").hidden = HL.streak < 3;
     HL.after = "same";
-    buzz(25);
+    stMax(PLAYERS[HL.who].name, "streak", HL.streak);
+    vibOnly(25); SFX.ding();
   } else {
     const n = Math.max(1, HL.pot);
     msg.className = "hiloMsg bad";
     msg.innerHTML = "<b>Narobe!</b> " + name + " pije " + n + " " + (n === 1 ? "požirek" : "požirkov") + (PREFS.water ? " vode" : "") + ".";
+    stDrink(PLAYERS[HL.who].name, n);
     HL.pot = 0; HL.streak = 0;
     HL.after = "next";
-    buzz([80,40,160]);
+    vibOnly([80,40,160]); SFX.buzzer();
   }
   $("hiloPot").textContent = "Kup: " + HL.pot;
   HL.cur = nx;
@@ -5409,8 +5477,11 @@ function spyResult(){
       ? '<div class="big" style="font-size:1.6rem;color:var(--amber)">Ujet! 🎯</div><div class="sub">'+spyName+' pije 3'+unit+'.</div>'
       : '<div class="big" style="font-size:1.6rem;color:var(--verm)">Vohun je zmagal! 🕵️</div><div class="sub">Vsi ostali pijejo 2'+unit+'.</div>') +
     '<div class="tally">'+rows+'</div>';
-  buzz([80,40,160]);
-  if (caught) confetti(pColor(SP.spy));
+  stat(PLAYERS[SP.spy].name, "spy");
+  if (caught) stDrink(PLAYERS[SP.spy].name, 3);
+  else { stat(PLAYERS[SP.spy].name, "spyWin"); PLAYERS.forEach((p, i) => { if (i !== SP.spy) stDrink(p.name, 2); }); }
+  vibOnly([80,40,160]);
+  if (caught) confetti(pColor(SP.spy)); else SFX.evil();
   spyStep("spyResult");
 }
 $("spy-again").addEventListener("click", spyNew);
@@ -5545,6 +5616,178 @@ Object.entries(ICON_MAP).forEach(([btn, key]) => {
 });
 
 
+
+/* ============================================================
+   EVENING STATS — per-player tally across every game.
+   An evening resets after 10 h of inactivity or on "Nov večer".
+   ============================================================ */
+const ST_KEY = "runda_stats";
+const ST_ZERO = { drinks:0, sips:0, ex:0, truth:0, dare:0, did:0, pass:0, picked:0, spy:0, spyWin:0, streak:0, bomb:0, duelLost:0 };
+function statsFresh(){ return { start: Date.now(), last: Date.now(), p: {} }; }
+let STATS = lsGet(ST_KEY, null);
+if (!STATS || !STATS.p || Date.now() - (STATS.last || 0) > 10 * 3600 * 1000) STATS = statsFresh();
+function stP(name){ if (!STATS.p[name]) STATS.p[name] = Object.assign({}, ST_ZERO); return Object.assign(STATS.p[name], Object.assign({}, ST_ZERO, STATS.p[name])); }
+function stSave(){ STATS.last = Date.now(); lsSet(ST_KEY, STATS); }
+function stat(name, key, n){ if (!name) return; stP(name)[key] += (n === undefined ? 1 : n); stSave(); }
+function stDrink(name, n){
+  if (!name) return;
+  const p = stP(name); p.drinks++;
+  if (n === "ex"){ p.ex++; p.sips += EX_SIPS; } else p.sips += (+n || 1);
+  stSave();
+}
+function stMax(name, key, v){ const p = stP(name); if (v > p[key]){ p[key] = v; stSave(); } }
+
+/* name chips under a card: tap who drank (single = only one can be picked) */
+function drinkPick(boxId, label, sips, single){
+  const box = $(boxId); if (!box) return;
+  box.innerHTML = '<div class="lbl">' + label + '</div>';
+  PLAYERS.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.innerHTML = esc(p.name);
+    b.addEventListener("click", () => {
+      if (b.classList.contains("on")) return;
+      if (single) box.querySelectorAll("button").forEach(x => x.disabled = true);
+      b.classList.add("on"); stDrink(p.name, sips); SFX.glug(); vibOnly(15);
+    });
+    box.appendChild(b);
+  });
+}
+
+function stRows(){
+  const names = PLAYERS.map(p => p.name);
+  Object.keys(STATS.p).forEach(n => { if (!names.includes(n)) names.push(n); });
+  return names.map(n => {
+    const i = PLAYERS.findIndex(p => p.name === n);
+    return Object.assign({ name: n, color: i >= 0 ? pColor(i) : "#A9D49B", g: i >= 0 ? PLAYERS[i].g : "m" }, stP(n));
+  }).sort((a, b) => b.drinks - a.drinks || b.sips - a.sips);
+}
+function stTitles(rows){
+  const any = rows.some(r => r.drinks || r.truth || r.dare);
+  if (!any) return [];
+  const best = (k, min) => { const r = [...rows].sort((a, b) => b[k] - a[k])[0]; return r && r[k] >= (min || 1) ? r : null; };
+  const t = [];
+  const k = best("drinks"); if (k) t.push(["👑", "Kralj večera", k.name]);
+  const m = best("pass"); if (m) t.push(["🐔", "Največja mevža", m.name]);
+  const tr = best("truth"); if (tr) t.push(["😇", "Najbolj iskren", tr.name]);
+  const d = best("did"); if (d) t.push(["🔥", "Najbolj drzen", d.name]);
+  const sp = best("spyWin"); if (sp) t.push(["🕵️", "Mojster vohun", sp.name]);
+  const st = best("streak", 3); if (st) t.push(["🃏", "Srečna roka", st.name]);
+  if (rows.length > 1){ const s = rows[rows.length - 1]; if (s.name !== (k && k.name)) t.push(["🍀", "Najbolj trezen", s.name]); }
+  return t;
+}
+function openStats(){
+  const rows = stRows();
+  const list = $("stList");
+  const any = rows.some(r => r.drinks || r.truth || r.dare || r.picked || r.spy);
+  if (!any){
+    list.innerHTML = '<div class="stEmpty">Še ni statistike za ta večer.<br>Igrajte, pa se bo tu nabiralo, kdo pije največ 🍻</div>';
+    $("stHint").hidden = true; $("st-share").hidden = true;
+  } else {
+    $("stHint").hidden = false; $("st-share").hidden = false;
+    const medal = ["🥇","🥈","🥉"];
+    list.innerHTML = rows.map((r, i) => {
+      const f = r.g === "f";
+      const det = [
+        ["🍺 Požirki", r.sips], ["⚡ Na ex", r.ex], ["💬 Resnice", r.truth], ["🎯 Izzivi", r.dare],
+        ["✅ " + (f ? "Naredila" : "Naredil"), r.did], ["🐔 Pas", r.pass]
+      ];
+      if (r.picked) det.push(["🎰 Izbran" + (f ? "a" : "") + " v žrebu", r.picked]);
+      if (r.spy) det.push(["🕵️ Vohun", r.spy + "×" + (r.spyWin ? " (" + r.spyWin + " zmag)" : "")]);
+      if (r.streak) det.push(["🃏 Najdaljši niz", r.streak]);
+      if (r.bomb) det.push(["💣 Bomba počila", r.bomb + "×"]);
+      if (r.duelLost) det.push(["⚔️ Izgubljeni dvoboji", r.duelLost]);
+      return '<button class="stRow' + (i === 0 && r.drinks ? ' first' : '') + '"><div class="top">' +
+        '<span class="rk">' + (medal[i] || (i + 1) + ".") + '</span>' +
+        '<span class="sw" style="background:' + r.color + '"></span>' +
+        '<span class="n">' + esc(r.name) + '</span>' +
+        '<span class="v">🍺 ' + r.drinks + '×</span><span class="chev">▾</span></div>' +
+        '<div class="det">' + det.map(d => '<span>' + d[0] + ' <b>' + d[1] + '</b></span>').join("") + '</div></button>';
+    }).join("");
+    list.querySelectorAll(".stRow").forEach(b => b.addEventListener("click", () => b.classList.toggle("open")));
+  }
+  $("stTitles").innerHTML = stTitles(rows).map(t => '<span>' + t[0] + ' ' + t[1] + ': <b>' + esc(t[2]) + '</b></span>').join("");
+  $("st-reset").textContent = "Nov večer";
+  $("ov-stats").classList.add("on");
+}
+$("btn-stats").addEventListener("click", e => { e.stopPropagation(); openStats(); });
+$("st-close").addEventListener("click", () => $("ov-stats").classList.remove("on"));
+$("st-reset").addEventListener("click", () => {
+  const b = $("st-reset");
+  if (b.dataset.sure !== "1"){ b.dataset.sure = "1"; b.textContent = "Res? Tapni še enkrat"; setTimeout(() => { b.dataset.sure = ""; b.textContent = "Nov večer"; }, 3000); return; }
+  b.dataset.sure = ""; STATS = statsFresh(); stSave(); openStats();
+});
+
+/* ---------- share image for Instagram Story (1080×1920) ---------- */
+function cssCol(v){ const m = /var\((--[^)]+)\)/.exec(v || ""); return m ? (getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim() || "#A9D49B") : v; }
+function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function stkText(c, txt, x, y, size, fill, stroke){
+  c.font = size + 'px "Titan One", "Arial Rounded MT Bold", sans-serif';
+  c.lineJoin = "round"; c.lineWidth = Math.max(6, size * 0.16); c.strokeStyle = "#0B140F";
+  c.fillStyle = "#0B140F"; c.fillText(txt, x, y + size * 0.09);
+  if (stroke !== false) c.strokeText(txt, x, y);
+  c.fillStyle = fill; c.fillText(txt, x, y);
+}
+async function statsImage(){
+  try{ await Promise.all([document.fonts.load('80px "Titan One"'), document.fonts.load('900 40px "Nunito"')]); }catch(e){}
+  const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const c = cv.getContext("2d");
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#22663F"); g.addColorStop(1, "#0F3A24");
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.save(); c.translate(W / 2, 520); c.fillStyle = "rgba(232,163,61,.09)";
+  for (let a = 0; a < 360; a += 16){ c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 2400, a * Math.PI / 180, (a + 8) * Math.PI / 180); c.closePath(); c.fill(); }
+  c.restore();
+  const logo = new Image(); logo.src = "logo.webp";
+  try{ await logo.decode(); const lw = 640, lh = lw * logo.naturalHeight / logo.naturalWidth; c.drawImage(logo, (W - lw) / 2, 70, lw, lh); }catch(e){}
+  c.textAlign = "center";
+  stkText(c, "STATISTIKA VEČERA", W / 2, 470, 84, "#FBF1DC");
+  const dt = new Date(STATS.start || Date.now());
+  c.font = '900 40px "Nunito", sans-serif'; c.fillStyle = "#F2A93B";
+  c.fillText(dt.getDate() + ". " + (dt.getMonth() + 1) + ". " + dt.getFullYear(), W / 2, 540);
+  const rows = stRows().filter(r => r.drinks || r.truth || r.dare).slice(0, 8);
+  const top = 600, rh = Math.min(118, 720 / Math.max(rows.length, 1));
+  const medal = ["🥇","🥈","🥉"];
+  rows.forEach((r, i) => {
+    const y = top + i * (rh + 14);
+    c.fillStyle = "#0B140F"; rr(c, 90, y + 8, W - 180, rh, 30); c.fill();
+    c.fillStyle = i === 0 ? "#F2A93B" : "#FBF1DC"; rr(c, 90, y, W - 180, rh, 30); c.fill();
+    c.lineWidth = 6; c.strokeStyle = "#0B140F"; c.stroke();
+    const cy = y + rh / 2 + 16;
+    c.textAlign = "left"; c.font = '48px "Titan One", sans-serif'; c.fillStyle = "#0B140F";
+    c.fillText(medal[i] || (i + 1) + ".", 120, cy);
+    c.beginPath(); c.arc(220, cy - 16, 15, 0, Math.PI * 2); c.fillStyle = cssCol(r.color); c.fill(); c.lineWidth = 4; c.stroke();
+    c.fillStyle = "#0B140F"; c.font = '900 48px "Nunito", sans-serif';
+    let nm = r.name; while (c.measureText(nm).width > 430 && nm.length > 2) nm = nm.slice(0, -1);
+    c.fillText(nm + (nm !== r.name ? "…" : ""), 255, cy);
+    c.textAlign = "right"; c.font = '52px "Titan One", sans-serif'; c.fillText("🍺 " + r.drinks + "×", W - 125, cy);
+  });
+  const titles = stTitles(stRows()).slice(0, 3);
+  let ty = top + rows.length * (rh + 14) + 70;
+  c.textAlign = "center";
+  titles.forEach(t => { c.font = '900 44px "Nunito", sans-serif'; c.fillStyle = "#FBF1DC"; c.fillText(t[0] + " " + t[1] + ": " + t[2], W / 2, ty); ty += 66; });
+  stkText(c, "IGRAJ RUNDO", W / 2, H - 250, 76, "#F2A93B");
+  c.font = '900 44px "Nunito", sans-serif'; c.fillStyle = "#FBF1DC";
+  c.fillText("runda-igra.netlify.app · @igraj.runda", W / 2, H - 170);
+  return new Promise(res => cv.toBlob(res, "image/png"));
+}
+$("st-share").addEventListener("click", async () => {
+  const b = $("st-share"); b.disabled = true; b.textContent = "Pripravljam sliko …";
+  try{
+    const blob = await statsImage();
+    const file = new File([blob], "runda-vecer.png", { type: "image/png" });
+    let shared = false;
+    if (navigator.canShare && navigator.canShare({ files: [file] })){
+      try{ await navigator.share({ files: [file], title: "RUNDA · statistika večera" }); shared = true; }
+      catch(e){ if (e && e.name === "AbortError") shared = true; }
+    }
+    if (!shared){
+      const url = URL.createObjectURL(blob);
+      $("shareImg").src = url; $("shareDl").href = url;
+      $("ov-shareimg").classList.add("on");
+    }
+  } finally { b.disabled = false; b.textContent = "📲 Deli na Story"; }
+});
+$("shareClose").addEventListener("click", () => $("ov-shareimg").classList.remove("on"));
+
 /* ============================================================
    SOUND FX — synthesized with WebAudio, no files needed
    ============================================================ */
@@ -5590,15 +5833,60 @@ const SFX = (() => {
     win(){ [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.18, "triangle", 0.16, null, i * 0.09)); },
     lose(){ tone(330, 0.22, "sawtooth", 0.08, 160); tone(250, 0.3, "sawtooth", 0.07, 110, 0.18); },
     boom(){ noise(0.6, 0.45, 60); tone(90, 0.5, "sine", 0.4, 30); },
-    dice(){ for (let i = 0; i < 6; i++) noise(0.04, 0.12, 1800, i * 0.07); }
+    dice(){ for (let i = 0; i < 6; i++) noise(0.04, 0.12, 1800, i * 0.07); },
+    /* big explosion: filtered noise blast + sub thump + distortion + debris */
+    explode(){
+      const a = ac(); if (!a || !on()) return;
+      const t = a.currentTime;
+      const out = a.createGain(); out.gain.value = 0.9;
+      const ws = a.createWaveShaper(); const cv = new Float32Array(1024);
+      for (let i = 0; i < 1024; i++){ const x = i / 512 - 1; cv[i] = Math.tanh(x * 3); }
+      ws.curve = cv; ws.connect(out); out.connect(a.destination);
+      const len = Math.floor(a.sampleRate * 2.2);
+      const buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      const src = a.createBufferSource(); src.buffer = buf;
+      const lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.7;
+      lp.frequency.setValueAtTime(6000, t); lp.frequency.exponentialRampToValueAtTime(140, t + 1.6);
+      const g = a.createGain();
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1.0, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.25, t + 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.1);
+      src.connect(lp).connect(g).connect(ws); src.start(t); src.stop(t + 2.2);
+      const o = a.createOscillator(), og = a.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(28, t + 0.9);
+      og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(1.2, t + 0.01); og.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      o.connect(og).connect(ws); o.start(t); o.stop(t + 1.2);
+      for (let k = 0; k < 14; k++) noise(0.03 + Math.random() * 0.05, 0.05 + Math.random() * 0.08, 1500 + Math.random() * 3000, 0.25 + Math.random() * 1.1);
+    },
+    /* ticking bomb that speeds up until stopTick() */
+    startTick(){
+      this.stopTick(); const t0 = Date.now(); let hi = true;
+      const step = () => {
+        const el = (Date.now() - t0) / 1000;
+        tone(hi ? 1800 : 1350, 0.035, "square", 0.05); hi = !hi;
+        this._tk = setTimeout(step, Math.max(110, 560 - el * 11));
+      };
+      step();
+    },
+    stopTick(){ clearTimeout(this._tk); this._tk = null; },
+    beep(){ tone(880, 0.12, "square", 0.08); },
+    horn(){ [392, 494, 587].forEach(f => tone(f, 0.45, "sawtooth", 0.07)); noise(0.2, 0.15, 3000); },
+    ding(){ tone(1046, 0.16, "triangle", 0.14); tone(1568, 0.22, "triangle", 0.12, null, 0.08); },
+    buzzer(){ tone(140, 0.45, "sawtooth", 0.14, 120); tone(147, 0.45, "square", 0.06, 118); },
+    sting(){ [784, 622].forEach((f, i) => tone(f, 0.18, "triangle", 0.12, null, i * 0.12)); },
+    evil(){ [392, 370, 349, 311].forEach((f, i) => tone(f, 0.28, "sawtooth", 0.07, null, i * 0.16)); },
+    whoosh(){ const a = ac(); if (!a || !on()) return; noise(0.5, 0.18, 400); tone(300, 0.5, "sine", 0.06, 900); },
+    glug(){ [0, 0.13, 0.26, 0.4].forEach(dl => tone(180 + Math.random() * 60, 0.09, "sine", 0.2, 520, dl)); },
+    hit(){ tone(160, 0.18, "sine", 0.3, 60); tone(660, 0.15, "triangle", 0.08, null, 0.04); }
   };
 })();
+function vibOnly(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} }
 
 /* vibration + matching sound */
 const _vib = buzz;
 buzz = function(p){
   _vib(p);
-  if (Array.isArray(p)) SFX.win();
+  if (Array.isArray(p)) SFX.hit();
   else if (p >= 100) SFX.boom();
   else if (p >= 40) SFX.thud();
   else if (p >= 20) SFX.pop();
@@ -5612,9 +5900,8 @@ document.addEventListener("click", e => {
 /* specific moments */
 $("pick-truth").addEventListener("click", () => SFX.flip());
 $("pick-dare").addEventListener("click", () => SFX.flip());
-$("tod-pass").addEventListener("click", () => SFX.lose());
-$("hilo-hi").addEventListener("click", () => SFX.flip());
-$("hilo-lo").addEventListener("click", () => SFX.flip());
+$("tod-pass").addEventListener("click", () => SFX.glug());
+
 if ($("btn-roll")) $("btn-roll").addEventListener("click", () => SFX.dice());
 
 /* sound toggle */
@@ -5745,12 +6032,16 @@ document.querySelector(".hubLogo").addEventListener("click", e => {
   b.setAttribute("aria-label", "Pravila igre");
   b.textContent = "?";
   b.addEventListener("click", e => { e.stopPropagation(); openTut(key); });
+  const sb = document.createElement("button");
+  sb.className = "roundBtn statBtn"; sb.setAttribute("aria-label", "Statistika večera"); sb.textContent = "📊";
+  sb.addEventListener("click", e => { e.stopPropagation(); openStats(); });
   const top = sec.querySelector(".gTop");
   if (top){
     const right = document.createElement("div");
     right.className = "gTopR";
     const tag = top.querySelector(".lvlTag");
     if (tag) right.appendChild(tag);
+    if (sid !== "s-board") right.appendChild(sb);
     right.appendChild(b);
     top.appendChild(right);
   } else {
@@ -5784,7 +6075,8 @@ function superFire(){
   $("superX").textContent = PREFS.water ? "Vsi popijte, kar imate v kozarcu (vode)!" : "Vsi popijte, kar imate v kozarcu!";
   const ov = $("ov-super");
   ov.classList.remove("on"); void ov.offsetWidth; ov.classList.add("on");
-  SFX.boom(); setTimeout(() => SFX.win(), 350);
+  SFX.explode(); setTimeout(() => SFX.win(), 450);
+  (S && S.players ? S.players.map(p => p.name) : PLAYERS.map(p => p.name)).forEach(n => stDrink(n, "ex"));
   try{ navigator.vibrate && navigator.vibrate([200,80,200,80,400]); }catch(e){}
   confetti("#FFE36E");
   setTimeout(() => confetti("#E2503A"), 400);
