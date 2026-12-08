@@ -1275,13 +1275,18 @@ html.dl #s-intro{visibility:hidden}
 .dlWeb{margin-top:4px;font-size:.82rem;color:#FBF1DC;opacity:.6;text-decoration:underline;background:none;border:0;cursor:pointer;font-family:inherit}
 .dlFree{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:#F2A93B}
 
+/* ---------- glossary words on cards ---------- */
+.gl{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-decoration:underline dotted 2px;text-underline-offset:4px;cursor:help}
+.gl::after{content:"ⓘ";font-size:.6em;vertical-align:super;margin-left:1px;opacity:.6}
+.glTip{position:fixed;z-index:90;max-width:290px;background:#0B140F;color:#FBF1DC;padding:10px 14px;border-radius:14px;font-size:.92rem;font-weight:700;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.45);border:2px solid var(--amber)}
+.glTip b{color:var(--amber)}
 /* ---------- truth timer ---------- */
 .ttBox{display:flex;justify-content:center;margin:4px 0 2px}
 .ttBtn{border:2.5px solid var(--ink);border-radius:999px;padding:9px 16px;font-weight:900;background:var(--surface);color:var(--paper);box-shadow:0 3px 0 var(--ink);font-size:.92rem;font-family:var(--body)}
 .ttRun{display:flex;align-items:center;gap:12px;width:100%}
 .ttBar{flex:1;height:16px;border-radius:999px;background:rgba(0,0,0,.35);border:2.5px solid var(--ink);overflow:hidden}
 .ttBar i{display:block;height:100%;width:100%;background:var(--amber)}
-.ttNum{font-family:var(--display);font-size:1.8rem;min-width:70px;text-align:center;color:var(--paper);padding-right:6px}
+.ttNum{font-family:var(--display);font-size:1.8rem;min-width:96px;text-align:center;color:var(--paper);padding-right:6px}
 .ttRun.hurry .ttBar i{background:#E2503A}
 .ttRun.hurry .ttNum{color:#FF7A5C;animation:ttp .5s infinite alternate}
 @keyframes ttp{to{transform:scale(1.15)}}
@@ -2689,6 +2694,29 @@ const PROPS = {
     const end = ["Glasujte zame in naslednja runda gre na moj račun!","Hvala, hvala, ni treba ploskati… no, dajte, ploskajte!","Živela koruza, živela Slovenija!","Moj program je preprost: več piva, manj ponedeljkov!","Brez komentarja. Novinarji, vprašanja po treh pivih.","Skupaj zmoremo! In če ne zmoremo, gremo pa na pivo."];
     const a = pick(plan); let b = pick(plan); while (b === a) b = pick(plan);
     return pick(intro) + " Danes " + a + ". " + pick(why) + " Poleg tega " + b + "! " + pick(end);
+  } },
+  REKLAMA: { btn:"🌸 Izžrebaj reklamo", lead:"Preberi reklamo:", style:"🌸 POČASI in ZAPELJIVO, kot v TV reklami", gen: () => {
+    const pick = a => a[rnd(a.length)];
+    const name = pick(["Noir de Ptuj","Eau de Veselica","Sweet Kebab","Ob treh zjutraj","Bivša No. 5","Last Call","Šank Intense","Mačka Absolu"]);
+    const notes = pick(["vonj po poletni noči in rahlo po čevapčičih","note mošta, dima s kresa in drage napake","aroma usnja, vanilije in nedeljskega mačka","svež kot prvi požirek, nevaren kot zadnji","kanček skrivnosti in veliko prepozno poslanih sporočil"]);
+    const claim = pick(["Ko ga enkrat povohaš, ne greš več domov {sam|sama}.","Zanj se obrnejo vsi. Tudi natakar.","Ker si nekdo zasluži, da te pogreša.","Za tiste, ki se ne vračajo pred zoro.","Diši po odločitvah, ki jih jutri ne boš {obžaloval|obžalovala}."]);
+    return name + ". " + notes[0].toUpperCase() + notes.slice(1) + ". " + claim + " " + name + "… samo na tem žuru.";
+  } },
+  NAPOVED: { btn:"🎬 Izžrebaj napoved", lead:"Preberi napoved:", style:"🎬 KOT GLAS IZ FILMSKEGA TRAILERJA", gen: () => {
+    const pick = a => a[rnd(a.length)];
+    const title = pick(["Ljubezen na Ptuju","Zadnji avtobus","Burek za dva","Moja bivša, tvoja sestra","Poljub na veselici","Ob treh zjutraj"]);
+    const setup = pick(["V svetu, kjer nihče več ne odgovarja na sporočila …","Eno poletje. En šank. Dve zelo slabi odločitvi.","Ona je prišla samo po pivo. On samo po pomfri.","Dva soseda, eno parkirno mesto in nič potrpljenja."]);
+    const twist = pick(["Ampak ena skrivnost bo spremenila vse.","Dokler ne izgubita telefona na istem žuru.","Toda njegova mama ima druge načrte.","Potem pa nekdo pošlje sporočilo napačni osebi."]);
+    const tag = pick(["Ljubezen ne pozna parkirnih kazni.","Nekatere stvari se zgodijo šele po tretjem pivu.","Ta zima bo vroča.","Pripravite robčke. In zdravila za maček."]);
+    return setup + " " + twist + " " + tag + " " + title + ". Od petka v vseh kinih.";
+  } },
+  FLIRT: { btn:"💌 Izžrebaj sporočilo", lead:"Pošlji točno to:", style:"💌 Pošlji brez sprememb in brez razlage", gen: () => {
+    const pick = a => a[rnd(a.length)];
+    return pick(["Ne morem nehat mislit nate","Ravno sem {pomislil|pomislila} nate","Iskreno … pogrešam tvoj nasmeh","Kaj bi rekel_a, če bi zdaj prišla na pijačo?".replace("rekel_a","{rekel|rekla}").replace("prišla","{prišel|prišla}"),"Nocoj izgledaš nevarno dobro, to vem, čeprav te ne vidim","Imaš jutri čas? Ali raje nocoj?","Ugani, kdo je sanjal o tebi"]) + " " + pick(["😏","🙈","😉","🔥","❤️‍🔥"]);
+  } },
+  GLASOVNO: { btn:"🎙️ Izžrebaj besedilo", lead:"Na glasovno sporoči:", style:"🎙️ Šepetaje, z dolgimi pavzami", gen: () => {
+    const pick = a => a[rnd(a.length)];
+    return pick(["Hej … samo da veš, še vedno imam tvoj pulover.","{Videl|Videla} sem tvojo story. Lepo izgledaš. To je vse.","Kaj bi rekel_a, če bi rekel_a, da te pogrešam? Hipotetično.".replace(/rekel_a/g,"{rekel|rekla}"),"Ravno igramo eno igro in vsi pravijo, da te moram poklicat.","Slišal_a sem pesem, ki sva jo poslušala. Ne bom povedal_a, katero.".replace("Slišal_a","{Slišal|Slišala}").replace("povedal_a","{povedal|povedala}")]) + " " + pick(["Lahko noč.","Pa nič, pozabi.","Odgovori, če si upaš.","Se vidiva?"]);
   } }
 };
 
@@ -2763,7 +2791,7 @@ const CONTENT = {
     ["Kaj te je nazadnje osramotilo tako, da še vedno razmišljaš o tem?",3],
     ["Kdo je bil tvoj najslabši zmenek in kaj je šlo narobe?",2],
     ["Kaj je najbolj sebična stvar, ki si jo naredil zadnji mesec?",3],
-    ["Če bi moral jutri zapustiti Slovenijo, koga bi vzel s sabo?",2],
+    ["Če bi moral jutri zapustiti Slovenijo, koga bi {vzel|vzela} s sabo?",2],
     ["Kaj je tvoj največji strah, ki ga nikoli ne poveš na glas?",3],
     ["Si kdaj goljufal na izpitu ali v službi in se izmazal?",2],
     ["Katero osebo v tej sobi bi prvo poklical, če bi bil v resnih težavah?",2],
@@ -2775,7 +2803,7 @@ const CONTENT = {
     ["Kdaj si nazadnje nekomu rekel ni problema, pa je bil ogromen problem?",2],
     ["Katera oseba v tvojem življenju te najbolj živcira, pa je ne moreš odrezati?",3],
     ["Kaj si januarja obljubil sebi in nisi naredil?",2],
-    ["Kdo je zadnji, s katerim si flirtal, čeprav ne bi smel?","ex"],
+    ["Kdo je zadnji, s katerim si flirtal, čeprav ne bi {smel|smela}?","ex"],
     ["Kaj je najbolj čudna stvar v tvoji zgodovini brskanja ta teden?",4],
     ["Če bi vsi v tej sobi izvedeli eno tvojo skrivnost, katera bi bila najmanj huda?",3],
     ["Zaradi česa si nehal govoriti s prijateljem?",3],
@@ -2822,7 +2850,7 @@ const CONTENT = {
     ["Sleci eno oblačilo. Katero, določi oseba na tvoji levi.","ex"],
     ["Izberi nekoga in mu sedi v naročje za naslednji dve rundi.",5],
     ["Naredi najbolj zapeljivo pozo, ki jo znaš, in jo drži deset sekund.",3],
-    ["Povej, s kom od prisotnih bi bil najraje eno uro zaprt v dvigalu. In zakaj.",4],
+    ["Povej, s kom od prisotnih bi bil najraje eno uro {zaprt|zaprta} v dvigalu. In zakaj.",4],
     ["Odigraj, kako flirtaš, ko si pijan. Na nekom iz družbe.",4],
     ["Povej najbolj vroč spomin, ki ga imaš. Brez imen, če hočeš.","ex"],
     ["Izberi dva iz družbe in povej, kateri od njiju bi bil boljši v postelji.",5]
@@ -4071,6 +4099,21 @@ addNew(WHO.zur, ["zamudil zadnji avtobus in šel domov peš", "jedel burek ob š
 dropCards(WHO.hot, ["se poročil v Las Vegasu", "stalkal bivšega na Facebooku", "imel najbolj romantično sobo", "šel na zmenek z nekom, ki ga je spoznal v trgovini", "pisal 3 simpatijam isto sporočilo", "se zaljubil v glas iz radia", "šel na zmenek z nekom iz aplikacije v drugem mestu", "prvi ostal brez partnerja na plesu", "se vrnil k bivši ali bivšemu", "pošiljal pikantne selfije", "spal z nekom na prvem zmenku"]);
 fixCards(WHO.hot, {"zaljubil se v sodelavca": "se zaljubil v sodelavca"});
 
+/* ============================================================
+   CONTENT PACK 5 — fixes from the card review sheet + board cards
+   reused in Truth or Dare
+   ============================================================ */
+fixCards(TOD.hot.truth, {"Si kdaj {flirtal|flirtala} z nekom pred njegovim partnerjem?": "Si kdaj {flirtal|flirtala} z nekom, ko je bil zraven njegov partner ali partnerka?", "Si kdaj {spoznal|spoznala} nekoga na aplikaciji v živo? Kako je šlo?": "Si kdaj {šel|šla} na zmenek z nekom s Tinderja? Kako je šlo?", "Kakšna je bila tvoja najdaljša simpatija brez akcije?": "Katera je bila tvoja najdaljša simpatija brez napredovanja?", "Kje je najbolj čuden kraj, kjer si {imel|imela} seks?": "Kje je najbolj čuden kraj, kjer si {imel|imela} spolni odnos?", "Katera je najbolj nerodna pesem, ki je kdaj igrala med seksom?": "Katera je najbolj nerodna pesem, ki si jo kdaj {poslušal|poslušala} med seksom?", "Kdo je najboljši poljubljač, ki si ga kdaj {poljubil|poljubila}?": "Kdo je najboljši kisser, ki si ga kdaj {poljubil|poljubila}?"});
+fixCards(TOD.hot.dare, {"Ti in @S zamenjata sedeža. Do naslednjega kroga se nasloniš nanj/nanjo.": "Usedi se zraven @S in do naslednjega kroga drži glavo na rami te osebe.", "@S je novi obraz parfuma. Odigraj reklamo.": "@S je novi obraz parfuma. Z zapeljivim glasom preberi reklamo: {REKLAMA}", "Kot napovedovalec v kinu napovej romantično komedijo, v kateri glavno vlogo igra @S.": "Kot napovedovalec v kinu napovej romantično komedijo, v kateri glavno vlogo igra @S: {NAPOVED}", "Pokaži svoj najbolj zapeljiv pogled v kamero.": "Vsem pokaži svoj najbolj zapeljiv pogled.", "Ti in @S: držita se za roke in skupaj povejta zdravico.": "Ti in @S: držita se za roke in skupaj preberita zdravico: {ZDRAVICA}", "Zadnji osebi, ki si ji {pisal|pisala}, pošlji flirtavo sporočilo (družina ne šteje).": "Zadnji osebi, ki si ji {pisal|pisala}, pošlji flirtavo sporočilo (družina ne šteje): {FLIRT}", "Bivšemu ali bivši pusti flirtavo glasovno sporočilo.": "Bivšemu ali bivši pusti flirtavo glasovno sporočilo: {GLASOVNO}"});
+dropCards(TOD.hot.dare, ["@S ti z zaprtimi očmi nariše make-up. Ostane do konca kroga."]);
+fixCards(WHO.hot, {"šel na zmenek z aplikacije in ga ghostal": "šel na zmenek s Tinderja in osebo potem ghostal", "imel zmenek z dvojčkom": "po pomoti poljubil dvojčka svoje simpatije", "bil najboljši poljubljač": "bil razglašen za najboljšega kisserja"});
+dropCards(WHO.hot, ["postal cougar ali sugar daddy"]);
+addNew(TOD.zur.truth, [["Kdaj si nazadnje {lagal|lagala} nekomu v tej sobi in zakaj?", 4], ["Koga si nazadnje {googlal|googlala}, ker te je zanimalo, kaj počne?", 2], ["Kaj je najdražja stvar, ki si jo {kupil|kupila} in takoj {obžaloval|obžalovala}?", 2], ["Si kdaj {bral|brala} partnerjeva sporočila brez njegove vednosti?", 3], ["Kaj je največja laž, ki si jo {povedal|povedala} na razgovoru za službo?", 3], ["Katera oseba v tej sobi te je najbolj presenetila, odkar jo poznaš?", 2], ["Kaj je stvar, ki jo počneš {sam|sama} doma in je nihče ne ve?", 4], ["Kdo je zadnja oseba, ki si ji {poslal|poslala} sporočilo, za katerega ne bi {hotel|hotela}, da ga kdo prebere?", 4], ["Kaj je najslabša stvar, ki si jo {naredil|naredila} nekomu, ki te je imel rad?", 5], ["Kdaj si nazadnje {prosil|prosila} starše za denar?", 2], ["Kaj te je nazadnje osramotilo tako, da še vedno razmišljaš o tem?", 3], ["Kdo je bil tvoj najslabši zmenek in kaj je šlo narobe?", 2], ["Kaj je najbolj sebična stvar, ki si jo {naredil|naredila} zadnji mesec?", 3], ["Če bi {moral|morala} jutri zapustiti Slovenijo, koga bi {vzel|vzela} s sabo?", 2], ["Kaj je tvoj največji strah, ki ga nikoli ne poveš na glas?", 3], ["Si kdaj {goljufal|goljufala} na izpitu ali v službi in se {izmazal|izmazala}?", 2], ["Katero osebo v tej sobi bi prvo {poklical|poklicala}, če bi {bil|bila} v resnih težavah?", 2], ["Kaj je bila tvoja najbolj neumna odločitev pod vplivom alkohola?", 3], ["Kaj je stvar, za katero se pretvarjaš, da ti je všeč, pa ti sploh ni?", 2], ["Koga si nazadnje {blokiral|blokirala} in zakaj?", 2], ["Kaj bi na sebi spremenil, če bi lahko takoj?", 3], ["Si že kdaj {poslal|poslala} sporočilo napačni osebi? Kaj je pisalo?", 3], ["Kdaj si nazadnje nekomu {rekel|rekla} ni problema, pa je bil ogromen problem?", 2], ["Katera oseba v tvojem življenju te najbolj živcira, pa je ne moreš odrezati?", 3], ["Kaj si januarja {obljubil|obljubila} sebi in nisi {naredil|naredila}?", 2], ["Kaj je najbolj čudna stvar v tvoji zgodovini brskanja ta teden?", 4], ["Če bi vsi v tej sobi izvedeli eno tvojo skrivnost, katera bi bila najmanj huda?", 3], ["Zaradi česa si {nehal|nehala} govoriti s prijateljem?", 3], ["Koga v tej sobi najbolje poznaš in koga najmanj?", 2], ["Kaj je stvar, ki jo obžaluješ, pa je nihče v tej sobi ne ve?", 4]]);
+addNew(TOD.hot.truth, [["Koliko ljudi v tej sobi bi {poljubil|poljubila}, če ne bi bilo nobenih posledic? Samo številka.", 3], ["Kaj je najbolj nenavadna stvar, ki te vzburi?", "ex"], ["Kje je najbolj nenavaden kraj, kjer si {imel|imela} spolne odnose?", "ex"], ["Si kdaj {bil|bila} {zaljubljen|zaljubljena} v nekoga iz te družbe?", "ex"], ["Kdo je zadnji, s katerim si {flirtal|flirtala}, čeprav ne bi {smel|smela}?", "ex"]]);
+addNew(TOD.zur.dare, [["Pokliči zadnjo osebo v seznamu klicev in ji povej, da si ravnokar {razmišljal|razmišljala} o njej. Ne razloži zakaj.", 4], ["Odpri Instagram in všečkaj prvih pet objav prve osebe v predlogih. Brez brisanja.", 3], ["Naslednjih deset minut govori o sebi izključno v tretji osebi.", 3], ["Pokaži zadnje tri fotografije v galeriji. Brez izgovorov.", 5], ["Odigraj, kako si videti zjutraj po tem, ko si {prespal|prespala} pri nekom, ki ti ni bil všeč.", 3], ["Preberi na glas zadnje sporočilo, ki si ga {poslal|poslala} mami. Z zapeljivim glasom.", 4], ["Naredi imitacijo nekoga iz družbe. Ostali ugibajo. Če ne uganejo v tridesetih sekundah, piješ 3.", 3], ["Odpri prvi pogovor v sporočilih in preberi na glas zadnjih pet sporočil.", "ex"], ["Zapoj refren pesmi, ki jo najbolj skrivaj poslušaš. Na glas in do konca.", 4], ["Naslednjih petnajst minut si nem. Vsakič, ko spregovoriš, piješ 2.", 3], ["Vzemi telefon osebe na svoji levi in ji objavi story. Karkoli hočeš. Ona ne gleda.", "ex"], ["Daj nekomu iz družbe tridesetsekundno masažo ramen. Koga, določi oseba na tvoji desni.", 2], ["Pokaži plesni gib, ki ga delaš, ko misliš, da te nihče ne gleda.", 2], ["Pošlji glasovno sporočilo prijatelju, ki ga ni tukaj, in mu razloži, kaj ravno zdaj počneš. Brez ponovnega snemanja.", 3], ["Do konca igre te vsi kličejo z vzdevkom, ki ti ga izbere oseba na tvoji levi.", 3], ["Povej tri stvari, ki jih iščeš pri partnerju. Družba glasuje, ali si iskren. Če rečejo ne, piješ 3.", 3], ["Zamenjaj majico z osebo nasproti tebe do konca kroga.", "ex"], ["Odigraj svoj obraz, ko dobiš račun v lokalu, kjer si {mislil|mislila}, da bo poceni.", 2], ["Pokaži zaslon telefona z odprtim zadnjim iskanjem v brskalniku.", "ex"], ["Trideset sekund plank. Med tem odgovarjaj na vprašanja družbe.", 3], ["Povej, koga v tej sobi bi {poklical|poklicala} ob treh zjutraj in zakaj ravno njega.", 3], ["Naslednjih pet minut moraš vsak stavek končati z besedo ljubica.", 2], ["Pokliči prijatelja, ki ga ni tukaj, in ga na zvočniku vprašaj, kaj si v resnici misli o tebi.", 4], ["Povej ime osebe, ki si jo nazadnje {stalkal|stalkala} na Instagramu.", 3], ["Naslednji dve rundi si natakar. Vsem doliješ, ko rečejo.", 3], ["Odigraj sceno iz filma, ki te je najbolj zjokala. Resno, brez smeha.", 3], ["Popij nekaj, kar ti iz stvari na mizi sestavi oseba na tvoji desni.", "ex"], ["Naredi tri kroge okoli mize in pri vsakem krogu nekomu drugemu reci kompliment.", 2], ["Povej, kdaj si nazadnje {jokal|jokala} in zakaj.", 4], ["Do konca kroga ne smeš uporabljati rok, ko govoriš. Vsak premik je 1 požirek.", 3], ["Pokaži svojo najstarejšo profilno sliko na Facebooku.", 3], ["Odigraj, kako si {prosil|prosila} za prvi zmenek v življenju. Točno tako, kot je res šlo.", 3], ["Objavi story z napisom: sprejemam predloge. Pusti ga petnajst minut.", "ex"], ["Do konca kroga govoriš samo angleško. Vsaka slovenska beseda je 1 požirek.", 3], ["Povej najbolj sramotno stvar, ki si jo {naredil|naredila} pijan{|a}.", 4], ["Izberi nekoga in mu glej v oči trideset sekund. Kdor prvi pogleda stran, pije 3.", 2], ["Pokaži svoje najbolj poslušane izvajalce na Spotifyju.", 2], ["Naredi trideset sekund dolg govor o tem, zakaj si najboljša oseba v tej sobi. Prepričljivo.", 3], ["Ti in @X: trideset sekund se gledata v oči. Kdor prvi pogleda stran ali se zasmeje, pije 3.", 3], ["Ti in @X: povejta si eno stvar, ki vaju je pri drugem najbolj pritegnila, ko sta se spoznala.", 3], ["Ti in @X: skupaj zapojta refren pesmi, ki jo oba znata. Če ne najdeta iste pesmi, pijeta oba.", 3], ["Ti in @X: če sta oba za: poljub na lice. Če ne, pijeta oba.", 4], ["Ti in @X: zamenjajta majici do konca kroga.", "ex"], ["Ti in @X: eden zaveže drugemu oči. Ta mora po dotiku roke ugotoviti, kdo iz družbe mu jo drži.", 3], ["Ti in @X: papir, kamen, škarje na tri zmage. Poraženec pije 4.", 4], ["Ti in @X: vsak pove eno stvar, ki jo o drugem ve, ostali pa ne.", 4], ["Ti in @X: hkrati pokažita, kdo od vaju je bolj pijan. Če ne pokažeta istega, pijeta oba 3.", 3], ["Ti in @X: trideset sekund plesa skupaj. Brez glasbe.", 3], ["Ti in @X: eden opiše drugega v treh besedah. Če drugi ni zadovoljen, prvi pije 4.", 4], ["Ti in @X: če sta oba za: naslednjo rundo se držita za roke. Če ne, pijeta oba 2.", 2], ["Ti in @X: najdita eno stvar, ki sta jo oba počela in je nihče drug v družbi ni. Ena minuta časa.", 3], ["Ti in @X: eden postavi drugemu eno vprašanje. Odgovor mora biti popolnoma iskren.", "ex"], ["Ti in @X: postavita se hrbet ob hrbet. Družba postavlja vprašanja o vaju. Za vsak neusklajen odgovor pijeta 1.", 3], ["Ti in @X: vsak pošlje drugemu en emoji, ki ga najbolje opiše. Potem oba pokažeta.", 2], ["Ti in @X: če sta oba za: trideset sekund masaže ramen, potem zamenjata. Če ne, pijeta oba 3.", 3], ["Ti in @X: povejta si po eno stvar, ki vaju je pri drugem že kdaj zmotila.", 4], ["Ti in @X: ena minuta pogovora, med katerim se ne smeta smejati. Kdor prvi poči, pije 4.", 4], ["Ti in @X: eden izbere pijačo za drugega izmed vsega, kar je na mizi.", "ex"], ["Ti in @X: naredita skupno fotko, ki gre takoj na story enega od vaju.", 4], ["Ti in @X: če sta oba za: naslednji izziv opravita skupaj, karkoli že pride. Če ne, pijeta oba 3.", 3], ["Ti in @X: do konca runde zamenjajta oblačila (kolikor si upata).", "ex"], ["Ti in @X: do naslednjega kroga se držita za roke.", 1], ["Ti in @X: strmenje v oči – kdor se prvi zasmeje, pije.", 3], ["Ti in @X: nahranita drug drugega s prigrizkom – eden z zaprtimi očmi.", 2], ["Ti in @X: 30 sekund plešita počasni ples ob pesmi, ki jo izbere družba.", 2], ["Ti in @X: rdeča preproga: 30 sekund se intervjuvajta kot zvezdnika.", 1], ["Ti in @X: skupaj odigrajta znan prizor iz filma – družba ugiba.", 2], ["Ti in @X: dajta si vsak po 3 komplimente – brez ponavljanja.", 1], ["Ti in @X: eden nese drugega štuporamo okoli mize.", 2], ["Ti in @X: zamenjajta telefona – vsak pošlje eno sporočilo z drugega (družba ga odobri).", "ex"], ["Ti in @X: 30 sekund si masirajta glavo.", 1], ["Ti in @X: eden zasnubi drugega na enem kolenu – drugi odgovori dramatično.", 2], ["Ti in @X: rokoborba – kdor izgubi, pije.", 2], ["Ti in @X: do konca runde zamenjajta pijači.", 1], ["Ti in @X: palčna vojna – poraženec pije.", 2], ["Ti in @X: izmislita si skrivni pozdrav.", 1], ["Ti in @X: do konca igre si dajta vzdevka.", 1], ["Ti in @X: s kulijem si narišita lažna tatuja.", 1], ["Ti in @X: zavežita si vezalke skupaj in prehodita sobo.", 2], ["Ti in @X: 30 sekund plešita tango.", 1], ["Ti in @X: uredita si frizure.", 1], ["Ti in @X: opišita drug drugega s 3 besedami.", 1], ["Ti in @X: padec zaupanja – eden pade nazaj, drugi ga ujame.", 2], ["Ti in @X: plesni dvoboj – zmagovalca izbere družba, poraženec pije.", 2], ["Ti in @X: skupaj odigrajta neroden prvi zmenek.", 2]]);
+addNew(TOD.hot.dare, [["Naredi dvajset počepov. Po vsakem povej na glas eno stvar, ki je na tebi seksi.", "ex"], ["Pošlji bivši oziroma bivšemu sporočilo: sanjal sem te. Če odgovori v desetih minutah, vsi ostali pijejo 2.", "ex"], ["Sleci en kos oblačila po svoji izbiri in ga daj na sredino mize do konca igre.", 5], ["Naslednji dve rundi sediš nekomu v naročju. Izbereš {sam|sama}.", 4], ["Povej najbolj neprijetno stvar, ki se ti je zgodila v postelji.", 5], ["Naredi najbolj zapeljiv pogled, ki ga znaš, in ga drži dvajset sekund proti osebi nasproti.", 2], ["Vsaki osebi v družbi povej eno stvar, ki ti je pri njej fizično všeč.", 3], ["Zapleši erotični ples za družbo. Trideset sekund, {oblečen|oblečena}.", 5], ["Povej, koga od prisotnih bi najraje {poljubil|poljubila}. Samo ime, brez razlage.", 4], ["Izberi nekoga in mu na uho zašepetaj, kaj bi mu {rad naredil|rada naredila}. Samo on sliši.", "ex"], ["Povej tri stvari, ki te v postelji najbolj vzburijo.", 5], ["Izberi nekoga in ga trideset sekund gledaj tako, kot bi ga rad slekel.", 4], ["Povej svojo najbolj skrito fantazijo. En stavek je dovolj.", "ex"], ["Izberi osebo in ji povej kompliment o njenem telesu. Konkretno.", 3], ["Pokaži, kako se slačiš, ko veš, da te nekdo gleda. Oblačila ostanejo na tebi.", 5], ["Povej, kdo od prisotnih ima po tvojem mnenju najlepšo rit. Pošteno.", 4], ["Zapleši tako, kot bi {plesal|plesala} v klubu, če bi {hotel|hotela} nekoga zapeljati.", 4], ["Izberi nekoga in mu z ledeno kocko potegni po vratu.", 4], ["Sleci eno oblačilo. Katero, določi oseba na tvoji levi.", "ex"], ["Izberi nekoga in mu sedi v naročje za naslednji dve rundi.", 5], ["Naredi najbolj zapeljivo pozo, ki jo znaš, in jo drži deset sekund.", 3], ["Povej, s kom od prisotnih bi {bil|bila} najraje eno uro {zaprt|zaprta} v dvigalu. In zakaj.", 4], ["Odigraj, kako flirtaš, ko si pijan{|a}. Na nekom iz družbe.", 4], ["Povej najbolj vroč spomin, ki ga imaš. Brez imen, če hočeš.", "ex"], ["Izberi dva iz družbe in povej, kateri od njiju bi bil boljši v postelji.", 5], ["Ti in @S: če sta oba za: poljub. Pravi, ne na lice. Če ne, pijeta oba 5.", 5], ["Ti in @S: če sta oba za: pokažita seks pozo po svoji izbiri. Oblečena. Če ne, pijeta oba 5.", 5], ["Ti in @S: če sta oba za: pet minut sama v drugi sobi. Kaj se zgodi, ostane vajino. Če ne, pijeta oba 6.", 6], ["Ti in @S: če sta oba za: počasen ples, telo ob telesu, ena minuta. Če ne, pijeta oba 4.", 4], ["Ti in @S: če sta oba za: eden drugemu z ledeno kocko potegne po vratu in ključnici. Če ne, pijeta oba 4.", 4], ["Ti in @S: če sta oba za: poljub na vrat, deset sekund. Če ne, pijeta oba 5.", 5], ["Ti in @S: če sta oba za: eden zaveže drugemu oči in mu dve minuti dela, kar hoče, dokler ta ne reče stop. Če ne, pijeta oba 6.", 6], ["Ti in @S: če sta oba za: erotični ples v paru. Ena minuta, glasbo izbere družba. Če ne, pijeta oba 5.", 5], ["Ti in @S: če sta oba za: povejta si na uho, kaj bi si naredila, če bi bila sama. Če ne, pijeta oba 4.", 4], ["Ti in @S: če sta oba za: eden drugemu sleče eno oblačilo. Katero, odloči tisti, ki slači. Če ne, pijeta oba 6.", 6], ["Ti in @S: če sta oba za: masaža hrbta, dve minuti, brez majice. Če ne, pijeta oba 5.", 5], ["Ti in @S: če sta oba za: sedem minut v drugi sobi, vrata zaprta. Če ne, pijeta oba 6.", 6], ["Ti in @S: če sta oba za: poljubita se tako, da bo družbi jasno, da ni bilo iz vljudnosti. Če ne, pijeta oba 5.", 5], ["Ti in @S: če sta oba za: eden z ustnicami potuje od vratu do rame drugega. Če ne, pijeta oba 5.", 5], ["Ti in @S: če sta oba za: poljub – na lice ali na usta, odločita sama.", "ex"], ["Ti in @S: če sta oba za: body shot – sol z vratu ali roke drugega, šilce, limeta.", "ex"], ["Ti in @S: brez rok si z usti podajta prtiček.", 2], ["Ti in @S: do naslednjega kroga eden sedi drugemu v naročju.", 2], ["Ti in @S: 30 sekund si masirajta ramena.", 1], ["Ti in @S: eden drugemu čim bolj zapeljivo da v usta jagodo ali banano.", 2], ["Ti in @S: če sta oba za: 7 minut sama v drugi sobi.", "ex"], ["Ti in @S: če sta oba za: poljubljajta se do naslednjega kroga.", "ex"], ["Ti in @S: eden drugemu z zobmi sezuje nogavico.", 3], ["Ti in @S: če sta oba za: poljubita se, kot da je prvič.", "ex"], ["Ti in @S: če sta oba za: eden drugemu z vratu poliže smetano ali čokolado.", "ex"], ["Ti in @S: če sta oba za: eden poje strok česna, potem se poljubita.", "ex"], ["Ti in @S: eden drugemu 30 sekund pleše lap dance.", 3], ["Ti in @S: če sta oba za: eden drugemu sleče majico samo z zobmi.", "ex"], ["Ti in @S: če sta oba za: zamenjajta spodnje perilo.", "ex"], ["Ti in @S: masirajta si stopala.", 1], ["Ti in @S: pojejta paličico (npr. Pocky) z obeh koncev, dokler se ne srečata.", 3], ["Ti in @S: šepnita si na uho, kaj bi počela na skupnem zmenku.", 2]]);
+
+
 
 /* ---------- constants ---------- */
 const COLORS = ["#E8A33D","#D4452F","#2FBFA8","#A472E0","#6FCF6A","#4E9BE8","#E86FA8","#F0783C","#F2D04B","#5CC6E8","#C9E86F","#E88E6F"];
@@ -4355,7 +4398,8 @@ $("card3d").addEventListener("click", () => {
   if (c.classList.contains("flipped")) return;
   c.classList.add("flipped");
   buzz(25);
-  setTimeout(() => { $("cardBtns").hidden = false; if (pending && pending.cat === "truth") ttReset($("cardTT"), true); }, 380);
+  setTimeout(() => { $("cardBtns").hidden = false; if (pending && pending.cat === "truth") ttReset($("cardTT"), true, "truth");
+    else if (pending){ const ds = dareSecs(pending.text); if (ds) ttReset($("cardTT"), true, "dare", ds); } }, 380);
 });
 $("btn-did").addEventListener("click", () => closeCard(false));
 $("btn-drink").addEventListener("click", () => closeCard(true));
@@ -4934,7 +4978,9 @@ function showTodCard(kind){
   $("todQ").classList.toggle("sm", it[0].length > 90);
   const ex = it[1] === "ex";
   T.card = { name: PLAYERS[T.who].name, kind, pen: it[1] };
-  ttReset($("todTT"), kind === "truth");
+  { const ds = kind === "dare" ? dareSecs(it[0]) : 0;
+    if (kind === "truth") ttReset($("todTT"), true, "truth");
+    else ttReset($("todTT"), ds > 0, "dare", ds); }
   $("todPenN").textContent = ex ? "EX" : it[1];
   $("todPenL").textContent = ex ? "na ex, če rečeš pas" : sipsLabel() + ", če rečeš pas";
   $("tod-pass").textContent = ex ? "Pas · pijem na ex" : "Pas · pijem " + it[1];
@@ -5870,39 +5916,119 @@ Object.entries(ICON_MAP).forEach(([btn, key]) => {
 
 
 
+
+/* ============================================================
+   GLOSSARY — tap a slang word on a card to see what it means
+   ============================================================ */
+const GLOSS = [
+  [/škandaloz\w*/gi, "škandalozen", "nekdo, ki rad šokira in počne stvari, o katerih potem vsi govorijo"],
+  [/cougar\w*/gi, "cougar", "starejša ženska, ki hodi z veliko mlajšimi moškimi"],
+  [/sugar dadd\w*/gi, "sugar daddy", "starejši premožen moški, ki mlajšemu partnerju plačuje stvari"],
+  [/sugar mamm\w*/gi, "sugar mommy", "starejša premožna ženska, ki mlajšemu partnerju plačuje stvari"],
+  [/lap danc\w*/gi, "lap dance", "zapeljiv ples pred osebo, ki sedi, ali v njenem naročju"],
+  [/twerk\w*/gi, "twerk", "ples, pri katerem ritmično tresiš z zadnjico"],
+  [/ghost\w*/gi, "ghostati", "nenadoma nehati odgovarjati nekomu, brez razlage"],
+  [/kisser\w*/gi, "kisser", "kako nekdo poljublja (dober kisser = dobro poljublja)"],
+  [/body shot\w*/gi, "body shot", "šilce, ki ga popiješ s telesa druge osebe"],
+  [/stalk\w*/gi, "stalkati", "na skrivaj brskati po profilu nekoga na družbenih omrežjih"],
+  [/friends with benefits/gi, "friends with benefits", "prijatelja, ki občasno spita skupaj, a nista v zvezi"],
+  [/one night stand\w*/gi, "one night stand", "avantura za eno noč"],
+  [/sexting\w*/gi, "sexting", "pošiljanje seksi sporočil ali slik"],
+  [/situationship\w*/gi, "situationship", "nekaj med prijateljstvom in zvezo, brez jasnih pravil"],
+  [/walk of shame/gi, "walk of shame", "pot domov zjutraj v včerajšnjih oblačilih"],
+  [/booty call\w*/gi, "booty call", "klic ali sporočilo pozno ponoči z enim samim namenom"],
+  [/crush\w*/gi, "crush", "simpatija, nekdo, ki ti je všeč"]
+];
+function glossify(el){
+  if (!el) return;
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest(".gl, .propBtn, button") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    let txt = node.nodeValue, hits = [];
+    GLOSS.forEach(([re, word, def]) => { re.lastIndex = 0; let m; while ((m = re.exec(txt))) hits.push([m.index, m[0], word, def]); });
+    if (!hits.length) return;
+    hits.sort((a, b) => a[0] - b[0]);
+    const frag = document.createDocumentFragment(); let pos = 0;
+    hits.forEach(([i, w, word, def]) => {
+      if (i < pos) return;
+      frag.appendChild(document.createTextNode(txt.slice(pos, i)));
+      const b = document.createElement("button"); b.type = "button"; b.className = "gl"; b.textContent = w;
+      b.dataset.w = word; b.dataset.d = def; frag.appendChild(b); pos = i + w.length;
+    });
+    frag.appendChild(document.createTextNode(txt.slice(pos)));
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+let glTip = null;
+function glHide(){ if (glTip){ glTip.remove(); glTip = null; } }
+document.addEventListener("click", e => {
+  const b = e.target.closest(".gl");
+  if (!b){ glHide(); return; }
+  e.stopPropagation(); e.preventDefault(); glHide();
+  glTip = document.createElement("div"); glTip.className = "glTip";
+  glTip.innerHTML = "<b>" + esc(b.dataset.w) + "</b>: " + esc(b.dataset.d);
+  document.body.appendChild(glTip);
+  const r = b.getBoundingClientRect(), tw = glTip.offsetWidth, th = glTip.offsetHeight;
+  glTip.style.left = Math.max(8, Math.min(innerWidth - tw - 8, r.left + r.width / 2 - tw / 2)) + "px";
+  glTip.style.top = (r.bottom + 8 + th > innerHeight ? r.top - th - 8 : r.bottom + 8) + "px";
+  SFX.pop();
+}, true);
+["todQ","cardText","whoQ","nhieQ"].forEach(id => {
+  const el = $(id); if (!el) return;
+  const mo = new MutationObserver(() => { mo.disconnect(); glossify(el); glHide(); mo.observe(el, { childList: true, subtree: true, characterData: true }); });
+  mo.observe(el, { childList: true, subtree: true, characterData: true });
+});
 /* ============================================================
    TRUTH TIMER — tap when someone takes too long; at 0 they drink
    ============================================================ */
 const TT_SECS = 30;
 const TT = { t: null, last: null };
+const NUMW = { "pet":5, "deset":10, "petnajst":15, "dvajset":20, "trideset":30, "štirideset":40, "petdeset":50, "šestdeset":60, "eno minuto":60, "minuto":60 };
+/* seconds a dare asks for ("30 sekund", "trideset sekund", "eno minuto"), or 0 */
+function dareSecs(text){
+  const t = String(text).toLowerCase();
+  let m = /(\d+)\s*(sekund|s\b|-sekund)/.exec(t);
+  if (m) return Math.min(180, +m[1]);
+  m = /(pet|deset|petnajst|dvajset|trideset|štirideset|petdeset|šestdeset)\s*sekund/.exec(t);
+  if (m) return NUMW[m[1]];
+  if (/\beno minuto\b/.test(t)) return 60;
+  return 0;
+}
 function ttInit(box, onEnd){
-  box.innerHTML = '<button class="ttBtn" type="button">⏱️ Predolgo razmišlja? Odštevaj ' + TT_SECS + ' s</button>' +
-    '<div class="ttRun" hidden><div class="ttBar"><i></i></div><span class="ttNum">' + TT_SECS + '</span></div>';
+  box.innerHTML = '<button class="ttBtn" type="button"></button>' +
+    '<div class="ttRun" hidden><div class="ttBar"><i></i></div><span class="ttNum"></span></div>';
   box.querySelector(".ttBtn").addEventListener("click", e => { e.stopPropagation(); ttStart(box); });
-  box._onEnd = onEnd;
+  box._onEnd = onEnd; box._secs = TT_SECS; box._mode = "truth";
 }
 function ttStop(){ clearInterval(TT.t); TT.t = null; }
-function ttReset(box, show){
+/* mode "truth": countdown, at 0 the player drinks. mode "dare": a plain stopwatch for timed dares */
+function ttReset(box, show, mode, secs){
   ttStop(); TT.last = null;
+  box._mode = mode || "truth"; box._secs = secs || TT_SECS;
   box.hidden = !show;
-  box.querySelector(".ttBtn").hidden = false;
+  const btn = box.querySelector(".ttBtn"); btn.hidden = false;
+  btn.textContent = box._mode === "dare" ? "⏱️ Začni štoparico · " + box._secs + " s" : "⏱️ Predolgo razmišlja? Odštevaj " + box._secs + " s";
   const r = box.querySelector(".ttRun"); r.hidden = true; r.classList.remove("hurry");
 }
 function ttStart(box){
   ttStop(); TT.last = null;
+  const secs = box._secs, dare = box._mode === "dare";
   box.querySelector(".ttBtn").hidden = true;
   const run = box.querySelector(".ttRun"); run.hidden = false;
   const num = run.querySelector(".ttNum"), bar = run.querySelector("i");
+  num.textContent = secs; bar.style.width = "100%";
   const t0 = Date.now();
   SFX.pop();
   TT.t = setInterval(() => {
-    const left = TT_SECS - (Date.now() - t0) / 1000;
+    const left = secs - (Date.now() - t0) / 1000;
     const sec = Math.ceil(Math.max(0, left));
-    num.textContent = sec; bar.style.width = (Math.max(0, left) / TT_SECS * 100) + "%";
+    num.textContent = sec; bar.style.width = (Math.max(0, left) / secs * 100) + "%";
     run.classList.toggle("hurry", left <= 5);
-    if (sec !== TT.last){ TT.last = sec; if (sec > 0 && sec <= 5) SFX.beep(); else if (sec > 0 && sec <= 10) SFX.tick(); }
+    if (sec !== TT.last){ TT.last = sec; if (sec > 0 && sec <= 3) SFX.beep(); else if (sec > 0 && sec <= 10 && !dare) SFX.tick(); }
     if (left <= 0){
-      ttStop(); num.textContent = "ČAS!";
+      ttStop();
+      if (dare){ num.textContent = "KONEC!"; run.classList.remove("hurry"); SFX.horn(); vibOnly([120,60,120]); return; }
+      num.textContent = "ČAS!";
       SFX.buzzer(); vibOnly([200,80,200]);
       setTimeout(() => { if (!box.hidden && box.offsetParent !== null && box._onEnd) box._onEnd(); }, 1000);
     }
@@ -6399,7 +6525,7 @@ const READ_STYLES = [
   "😱 PANIČNO, kot da gori hiša"
 ];
 function propHTML(html){
-  return html.replace(/\{(VERZ|PICKUP|ZDRAVICA|GOVOR)\}/g, (_, k) =>
+  return html.replace(/\{(VERZ|PICKUP|ZDRAVICA|GOVOR|REKLAMA|NAPOVED|FLIRT|GLASOVNO)\}/g, (_, k) =>
     '<span class="propSlot"><button type="button" class="propBtn" data-prop="' + k + '">' + PROPS[k].btn + '</button></span>');
 }
 let propGender = "m";
