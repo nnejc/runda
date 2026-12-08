@@ -5423,6 +5423,8 @@ $("spy-again").addEventListener("click", spyNew);
    build; here unlocking is simulated.
    ============================================================ */
 const TRIAL_DAYS = 14, PRICE = "3,99 €";
+/* Launch: everything is free. Set to false to re-enable the Spicy trial + paywall. */
+const FREE_MODE = true;
 const FIRST_KEY = "runda_first_open", UNLOCK_KEY = "runda_unlocked";
 if (!lsGet(FIRST_KEY, 0)) lsSet(FIRST_KEY, Date.now());
 function isUnlocked(){ return !!lsGet(UNLOCK_KEY, false); }
@@ -5430,12 +5432,12 @@ function trialLeft(){
   const used = (Date.now() - lsGet(FIRST_KEY, Date.now())) / 86400000;
   return Math.max(0, Math.ceil(TRIAL_DAYS - used));
 }
-function hotAllowed(){ return isUnlocked() || trialLeft() > 0; }
+function hotAllowed(){ return FREE_MODE || isUnlocked() || trialLeft() > 0; }
 function dayWord(n){ return n === 1 ? "dan" : n === 2 ? "dneva" : (n === 3 || n === 4) ? "dnevi" : "dni"; }
 
 function renderTrial(){
   const bar = $("trialBar"), hot = $("hotBtn");
-  if (isUnlocked()){ bar.hidden = true; hot.innerHTML = "🌶️🔥 Spicy"; return; }
+  if (FREE_MODE || isUnlocked()){ bar.hidden = true; hot.innerHTML = "🌶️🔥 Spicy"; return; }
   const left = trialLeft();
   bar.hidden = false;
   if (left > 0){
