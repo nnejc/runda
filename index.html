@@ -149,6 +149,7 @@ function tick(){
   $("s").textContent = pad(s % 60);
 }
 let iv = setInterval(tick, 1000); tick();
+if (/[?&]preview\b/.test(location.search)) launched();
 function launched(){
   clearInterval(iv);
   $("pre").hidden = true; $("post").hidden = false;
