@@ -142,6 +142,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-
 }
 .gateBox strong{color:var(--paper)}
 .stack{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.gateNote{margin-top:14px;font-size:.88rem;line-height:1.45;color:var(--paper-dim);text-align:center}
+.gateNote strong{color:var(--paper)}
 .gateList{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .consent{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .consent label{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.86rem;line-height:1.4;color:var(--paper-dim)}
@@ -1418,7 +1420,8 @@ html.dl #s-intro{visibility:hidden}
     <div class="consent" id="consent">
       <label><input type="checkbox" class="cs"> <span>Strinjam se z zgornjim in s <a href="#" id="terms-open">pogoji uporabe</a>.</span></label>
     </div>
-    <label class="toggle"><input type="checkbox" id="waterMode"> Igramo brez alkohola (kazni so požirki vode)</label>
+    <p class="gateNote">💧 Igraš lahko tudi <strong>brez alkohola</strong>: kazni so takrat požirki brezalkoholne pijače.</p>
+    <input type="checkbox" id="waterMode" hidden>
     <div class="stack">
       <button class="btn" id="btn-gate-ok" disabled>Strinjam se, gremo</button>
     </div>
