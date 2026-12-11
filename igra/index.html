@@ -1273,6 +1273,25 @@ html.dl #s-intro{visibility:hidden}
 .dlSteps .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#E2503A;color:#fff;font-weight:900;
   font-size:.85rem;align-items:center;justify-content:center;margin-right:8px;border:2px solid #0B140F}
 .dlWeb{margin-top:4px;font-size:.82rem;color:#FBF1DC;opacity:.6;text-decoration:underline;background:none;border:0;cursor:pointer;font-family:inherit}
+
+/* ---------- install guide (SL + EN) ---------- */
+.igBox{width:min(92vw,380px);text-align:left}
+.igTabs{display:flex;gap:8px;margin-bottom:10px}
+.igTabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-radius:999px;border:3px solid #0B140F;background:rgba(251,241,220,.55);color:#0B140F;font-weight:900;font-size:.95rem;box-shadow:0 3px 0 #0B140F;font-family:inherit;cursor:pointer}
+.igTabs button.on{background:#F2A93B}
+.igTabs svg{width:18px;height:18px}
+.igList{background:#FBF1DC;color:#0B140F;border:3px solid #0B140F;border-radius:18px;box-shadow:0 5px 0 #0B140F;padding:6px 12px}
+.igStep{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:2px dashed rgba(11,20,15,.15)}
+.igStep:last-child{border-bottom:0}
+.igN{flex:none;width:24px;height:24px;border-radius:50%;background:#E2503A;color:#fff;font-weight:900;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.igIc{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;border:2px solid rgba(11,20,15,.18);display:flex;align-items:center;justify-content:center}
+.igIc svg{width:26px;height:26px}.igIc img{width:40px;height:40px;border-radius:10px}
+.igTx{display:flex;flex-direction:column;line-height:1.25;font-size:.95rem}
+.igTx b{font-weight:900}.igTx i{font-style:normal;font-weight:700;color:#5A6B60;font-size:.85rem}
+.igTx u{text-decoration:none;background:#FFE3A3;padding:0 3px;border-radius:4px}
+.igTx small{font-size:.78rem;font-weight:700;color:#5A6B60;margin-top:2px}
+.igMini{display:inline-flex;width:20px;height:14px;vertical-align:middle;background:#fff;border:1.5px solid rgba(11,20,15,.25);border-radius:4px;align-items:center;justify-content:center}.igMini svg{width:14px;height:14px}
+#s-dl{justify-content:flex-start}
 .dlFree{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:#F2A93B}
 
 /* ---------- glossary words on cards ---------- */
@@ -1341,14 +1360,14 @@ html.dl #s-intro{visibility:hidden}
 <body>
 <!-- DOWNLOAD GATE: shown in a normal browser tab, hidden in the installed app -->
 <section id="s-dl" aria-label="Prenesi RUNDO">
-  <img class="dlLogo" src="logo.webp" alt="RUNDA">
-  <div class="dlFree">brezplačno · brez trgovine</div>
+  <img class="dlLogo" src="logo.webp" alt="RUNDA" style="width:min(60vw,260px)">
+  <div class="dlFree">brezplačno · brez trgovine · free</div>
   <h1 class="dlT" id="dlTitle">Prenesi RUNDO na telefon</h1>
-  <p class="dlX" id="dlSub">Namesti si jo kot aplikacijo: ikonica na zaslonu, čez cel zaslon, deluje tudi brez interneta.</p>
-  <button class="dlBtn" id="dl-go">📲 PRENESI APLIKACIJO</button>
-  <div class="dlSteps" id="dlSteps"></div>
+  <p class="dlX" id="dlSub">Ikonica na zaslonu, čez cel zaslon, deluje tudi brez interneta.</p>
+  <button class="dlBtn" id="dl-go" hidden>📲 NAMESTI ZDAJ</button>
+  <div class="igBox" id="dlSteps"></div>
   <button class="dlBtn sec" id="dl-copy" hidden>🔗 Kopiraj link</button>
-  <button class="dlWeb" id="dl-web">ali igraj kar v brskalniku</button>
+  <button class="dlBtn sec" id="dl-web">🍻 Igraj kar v brskalniku</button>
 </section>
 <script>
 /* decide before anything renders: installed app or browser tab? */
@@ -1357,7 +1376,7 @@ html.dl #s-intro{visibility:hidden}
   var onClaude = /claude\.ai|claudeusercontent/.test(location.host);
   var web = false;
   try{ web = localStorage.getItem("runda_web") === "1" || /[?&]web\b/.test(location.search); }catch(e){}
-  window.RUNDA_DL = !standalone && !onClaude && !web;
+  window.RUNDA_DL = !standalone && !onClaude && /[?&]install\b/.test(location.search);
   if (window.RUNDA_DL) document.documentElement.classList.add("dl");
   window.__bip = null;
   window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); window.__bip = e; });
@@ -1719,7 +1738,7 @@ html.dl #s-intro{visibility:hidden}
     <button class="payX" id="inst-close" aria-label="Zapri">✕</button>
     <img src="apple-touch-icon.png" alt="" style="width:84px;height:84px;border-radius:20px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)">
     <div class="tutT">Namesti RUNDO</div>
-    <div class="tutX" id="instSteps"></div>
+    <div class="igBox" id="instSteps" style="margin:4px 0 8px"></div>
     <button class="btn" id="inst-ok" style="width:100%">Razumem</button>
   </div>
 </div>
@@ -3911,6 +3930,7 @@ addNew(WHO.hot, [
 /* spy: Spyfall locations as their own category, on both levels */
 SPY.zur["Lokacije"] = ["Letalo", "Banka", "Plaža", "Kazino", "Karneval", "Cirkus", "Službena zabava", "Wellness", "Veleposlaništvo", "Bolnišnica", "Hotel", "Vojašnica", "Filmski studio", "Križarka", "Vlak", "Piratska ladja", "Polarna postaja", "Policijska postaja", "Restavracija", "Šola", "Avtomehanična delavnica", "Vesoljska postaja", "Podmornica", "Supermarket", "Gledališče", "Fakulteta", "Zabaviščni park", "Galerija", "Tovarna sladkarij", "Razstava mačk", "Pokopališče", "Premogovnik", "Gradbišče", "Križarska vojska", "Bencinska črpalka", "Pristanišče", "Sedež OZN", "Zapor", "Jazz klub", "Knjižnica", "Nočni klub", "Dirkališče", "Dom za starejše", "Rock koncert", "Turistični avtobus", "Stadion", "Podzemna železnica", "Vinograd", "Poroka", "Živalski vrt", "Zmajeva jama", "Šola za čarovnike", "Časovni stroj", "Bunker v zombi apokalipsi", "Veselica", "Planinska koča", "Smučišče", "Gasilski dom"];
 SPY.hot["Lokacije"] = SPY.zur["Lokacije"].slice();
+addNew(SPY.hot["Spalnica"], ["Lisice", "Masažno olje", "Jacuzzi", "Svilene rjuhe"]);
 addNew(BOMB_CATS, [
   "Ženska imena",
   "Moška imena",
@@ -6554,6 +6574,57 @@ fmt = function(text, list, idx, partner){
 };
 
 /* ============================================================
+   INSTALL GUIDE — bilingual (SL + EN) step list with the icons
+   people actually see on iPhone / Android
+   ============================================================ */
+const IG_ICON = {
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg>',
+  addHome: '<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="#1C1C1E"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  kebab: '<svg viewBox="0 0 24 24" fill="#1C1C1E"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+  install: '<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/><path d="M10.5 18.5h3"/></svg>',
+  safari: '<svg viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z" fill="#0A84FF"/></svg>',
+  chrome: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#DB4437"/><path d="M12 12 3.3 7A10 10 0 0 1 20.7 7z" fill="#DB4437"/><path d="M12 12h8.7A10 10 0 0 1 12 22z" fill="#F4B400"/><path d="M12 12v10A10 10 0 0 1 3.3 7z" fill="#0F9D58"/><circle cx="12" cy="12" r="4.4" fill="#fff"/><circle cx="12" cy="12" r="3.4" fill="#4285F4"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+};
+const IG_APP = '<img src="apple-touch-icon.png" alt="">';
+function igStep(n, icon, sl, en, note){
+  return '<div class="igStep"><span class="igN">' + n + '</span><span class="igIc">' + icon + '</span>' +
+    '<div class="igTx"><b>' + sl + '</b><i>' + en + '</i>' + (note ? '<small>' + note + '</small>' : '') + '</div></div>';
+}
+function igSteps(os, inApp){
+  let k = 1, h = "";
+  if (os === "ios"){
+    if (inApp) h += igStep(k++, IG_ICON.more, 'Tapni ⋯ in izberi <u>Odpri v brskalniku</u>', 'Tap ⋯ → <u>Open in browser</u>', 'Iz Instagrama/TikToka namestitev ne gre, rabiš Safari.');
+    h += igStep(k++, IG_ICON.share, 'Tapni <u>Deli</u>', 'Tap <u>Share</u>', 'Spodaj na sredini (ali zgoraj desno). Če ga ne vidiš, najprej tapni ' + '<span class="igMini">' + IG_ICON.more + '</span>.');
+    h += igStep(k++, IG_ICON.addHome, 'Podrsaj dol in tapni <u>Dodaj na začetni zaslon</u>', 'Scroll down → <u>Add to Home Screen</u>');
+    h += igStep(k++, IG_ICON.ok, 'Tapni <u>Dodaj</u>', 'Tap <u>Add</u>', 'Zgoraj desno.');
+    h += igStep(k++, IG_APP, 'Odpri RUNDO z ikonice na zaslonu 🍻', 'Open RUNDA from your home screen');
+  } else {
+    if (inApp) h += igStep(k++, IG_ICON.kebab, 'Tapni ⋮ in izberi <u>Odpri v Chromu</u>', 'Tap ⋮ → <u>Open in Chrome</u>', 'Iz Instagrama/TikToka namestitev ne gre, rabiš Chrome.');
+    h += igStep(k++, IG_ICON.kebab, 'V Chromu tapni meni <u>⋮</u>', 'In Chrome tap the <u>⋮</u> menu', 'Zgoraj desno.');
+    h += igStep(k++, IG_ICON.install, 'Tapni <u>Namesti aplikacijo</u> ali <u>Dodaj na začetni zaslon</u>', 'Tap <u>Install app</u> or <u>Add to Home screen</u>');
+    h += igStep(k++, IG_ICON.ok, 'Tapni <u>Namesti</u>', 'Tap <u>Install</u>');
+    h += igStep(k++, IG_APP, 'Odpri RUNDO z ikonice na zaslonu 🍻', 'Open RUNDA from your home screen');
+  }
+  return h;
+}
+function installGuide(box){
+  const ua = navigator.userAgent;
+  const inApp = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Messenger|Snapchat|Line\//i.test(ua);
+  const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let os = ios ? "ios" : "android";
+  function paint(){
+    box.innerHTML =
+      '<div class="igTabs"><button data-os="ios" class="' + (os === "ios" ? "on" : "") + '">' + IG_ICON.safari + 'iPhone</button>' +
+      '<button data-os="android" class="' + (os === "android" ? "on" : "") + '">' + IG_ICON.chrome + 'Android</button></div>' +
+      '<div class="igList">' + igSteps(os, inApp) + '</div>';
+    box.querySelectorAll(".igTabs button").forEach(b => b.addEventListener("click", () => { os = b.dataset.os; paint(); }));
+  }
+  paint();
+}
+
+/* ============================================================
    PWA — offline + "install on home screen" (Android & iPhone)
    ============================================================ */
 const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -6565,7 +6636,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude\.
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; showInstall(); });
 window.addEventListener("appinstalled", () => { $("btn-install").hidden = true; confetti("#F2A93B"); });
 function showInstall(){ if (!isStandalone()) $("btn-install").hidden = false; }
-if (isIOS && !isStandalone()) showInstall();
+if (!isStandalone() && !/claude\.ai|claudeusercontent/.test(location.host)) showInstall();
 $("btn-install").addEventListener("click", async () => {
   if (deferredInstall){
     deferredInstall.prompt();
@@ -6573,90 +6644,49 @@ $("btn-install").addEventListener("click", async () => {
     deferredInstall = null;
     return;
   }
-  $("instSteps").innerHTML = isIOS
-    ? "1. V Safariju tapni <b>Deli</b> (kvadrat s puščico gor).<br>2. Izberi <b>Dodaj na začetni zaslon</b>.<br>3. Tapni <b>Dodaj</b>. RUNDA je na zaslonu kot aplikacija!"
-    : "1. V brskalniku tapni <b>⋮</b> (meni desno zgoraj).<br>2. Izberi <b>Namesti aplikacijo</b> ali <b>Dodaj na začetni zaslon</b>.<br>3. Potrdi. RUNDA je na zaslonu kot aplikacija!";
+  installGuide($("instSteps"));
   $("ov-install").classList.add("on");
 });
 $("inst-ok").addEventListener("click", () => $("ov-install").classList.remove("on"));
 $("inst-close").addEventListener("click", () => $("ov-install").classList.remove("on"));
 
 /* ============================================================
-   DOWNLOAD GATE — browser tab shows "install the app" instead
-   of the game; the installed app skips straight to the intro
+   DOWNLOAD PAGE — only for ?install links; the game itself
+   always opens straight in the browser
    ============================================================ */
 (function(){
-  const ua = navigator.userAgent;
-  const inApp = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Messenger|Snapchat|Line\//i.test(ua);
-  const android = /Android/i.test(ua);
-  const ios = isIOS;
-  const mobile = android || ios;
-  const steps = $("dlSteps");
-  const n = k => '<span class="n">' + k + '</span>';
-  function showSteps(html){ steps.innerHTML = html; steps.classList.add("on"); }
-
-  if (inApp){
-    $("dlTitle").textContent = "Odpri v brskalniku";
-    $("dlSub").textContent = "Iz Instagrama ali TikToka aplikacije ni mogoče namestiti. Odpri link v " + (ios ? "Safariju" : "Chromu") + ".";
-    $("dl-go").textContent = ios ? "📋 KAKO?" : "🌐 ODPRI V CHROMU";
-    $("dl-copy").hidden = false;
-  } else if (!mobile){
+  if (!window.RUNDA_DL) return;
+  const mobile = /Android|iphone|ipad|ipod/i.test(navigator.userAgent) || isIOS;
+  installGuide($("dlSteps"));
+  if (!mobile){
     $("dlTitle").textContent = "RUNDA je za telefon";
-    $("dlSub").innerHTML = "Odpri <b>" + location.host + "</b> na telefonu in jo namesti kot aplikacijo.";
-    $("dl-go").hidden = true;
+    $("dlSub").innerHTML = "Odpri <b>" + location.host + location.pathname + "</b> na telefonu in sledi korakom.";
     $("dl-copy").hidden = false;
   }
-
+  function bipReady(){ if (window.__bip || deferredInstall) $("dl-go").hidden = false; }
+  bipReady(); window.addEventListener("beforeinstallprompt", () => setTimeout(bipReady, 0));
   $("dl-go").addEventListener("click", async () => {
-    if (inApp){
-      if (android){
-        location.href = "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end";
-        setTimeout(() => showSteps(n(1) + "Tapni <b>⋮</b> zgoraj desno.<br>" + n(2) + "Izberi <b>Odpri v Chromu</b> / <b>Odpri v brskalniku</b>."), 800);
-      } else {
-        showSteps(n(1) + "Tapni <b>⋯</b> zgoraj desno.<br>" + n(2) + "Izberi <b>Odpri v brskalniku</b> (Safari).<br>" + n(3) + "Tam tapni <b>Prenesi aplikacijo</b>.");
-      }
-      return;
-    }
-    const bip = window.__bip || (typeof deferredInstall !== "undefined" ? deferredInstall : null);
-    if (bip){
-      bip.prompt();
-      try{
-        const r = await bip.userChoice;
-        if (r && r.outcome === "accepted") dlInstalled();
-      }catch(e){}
-      window.__bip = null;
-      return;
-    }
-    if (ios){
-      showSteps(n(1) + "Spodaj tapni <b>Deli</b> (kvadrat s puščico gor).<br>" +
-                n(2) + "Podrsaj in izberi <b>Dodaj na začetni zaslon</b>.<br>" +
-                n(3) + "Tapni <b>Dodaj</b>. Odpri RUNDO z ikonice! 🍻");
-    } else {
-      showSteps(n(1) + "Tapni <b>⋮</b> zgoraj desno v Chromu.<br>" +
-                n(2) + "Izberi <b>Namesti aplikacijo</b> ali <b>Dodaj na začetni zaslon</b>.<br>" +
-                n(3) + "Potrdi in odpri RUNDO z ikonice! 🍻");
-    }
+    const bip = window.__bip || deferredInstall; if (!bip) return;
+    bip.prompt();
+    try{ const r = await bip.userChoice; if (r && r.outcome === "accepted") dlInstalled(); }catch(e){}
+    window.__bip = null; deferredInstall = null;
   });
-
   $("dl-copy").addEventListener("click", async () => {
-    const url = location.origin + location.pathname;
+    const url = location.origin + location.pathname + "?install";
     try{ await navigator.clipboard.writeText(url); $("dl-copy").textContent = "✓ Link kopiran"; }
     catch(e){ prompt("Kopiraj link:", url); }
   });
-
   function dlInstalled(){
     $("dlTitle").textContent = "Nameščeno! 🎉";
-    $("dlSub").textContent = "RUNDA je zdaj na tvojem začetnem zaslonu. Zapri brskalnik in jo odpri z ikonice.";
+    $("dlSub").textContent = "RUNDA je na tvojem začetnem zaslonu. Odpri jo z ikonice.";
     $("dl-go").hidden = true;
-    steps.classList.remove("on");
     confetti("#F2A93B");
   }
-  window.addEventListener("appinstalled", () => { if (window.RUNDA_DL) dlInstalled(); });
-
+  window.addEventListener("appinstalled", dlInstalled);
   $("dl-web").addEventListener("click", () => {
-    try{ localStorage.setItem("runda_web", "1"); }catch(e){}
     window.RUNDA_DL = false;
     document.documentElement.classList.remove("dl");
+    history.replaceState(null, "", location.pathname);
     playIntro();
   });
 })();
