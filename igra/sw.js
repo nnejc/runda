@@ -1,5 +1,5 @@
 /* RUNDA service worker: works offline after the first visit */
-const CACHE = "runda-v10";
+const CACHE = "runda-v11";
 const CORE = ["./", "index.html", "logo.webp", "intro.mp4", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png"];
 

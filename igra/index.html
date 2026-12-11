@@ -142,6 +142,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-
 }
 .gateBox strong{color:var(--paper)}
 .stack{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.consent{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.consent label{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.86rem;line-height:1.4;color:var(--paper-dim)}
+.consent label b{color:var(--paper)}
+.consent input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:var(--amber)}
+.consent a{color:var(--amber);font-weight:900}
+#btn-gate-ok:disabled{opacity:.45;filter:grayscale(.4)}
+.termsTx{max-height:55svh;overflow-y:auto;text-align:left;font-size:.84rem;line-height:1.5;color:var(--paper-dim)}
+.termsTx b{color:var(--paper)}
+.termsTx p{margin:0 0 10px}
+
 
 /* ---------- COUNT ---------- */
 .countGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px}
@@ -1401,9 +1411,15 @@ html.dl #s-intro{visibility:hidden}
       <br><br>
       Vsak lahko kadarkoli reče <strong>pas</strong>. Namesto izziva vzame kazen. Izzivi v paru se izvedejo samo, če sta <strong>oba za</strong>.
     </div>
+    <div class="consent" id="consent">
+      <label><input type="checkbox" class="cs"> <span>Star/a sem <b>vsaj 18 let</b>.</span></label>
+      <label><input type="checkbox" class="cs"> <span>Igram <b>prostovoljno in na lastno odgovornost</b>. Izzivov, ki so nevarni, nezakoniti ali komu neprijetni, ne izvajamo, in vsak lahko reče pas.</span></label>
+      <label><input type="checkbox" class="cs"> <span>Pijem <b>odgovorno</b>, ne vozim pod vplivom alkohola in spoštujem meje drugih (brez snemanja ali objavljanja brez dovoljenja).</span></label>
+      <label><input type="checkbox" class="cs"> <span>Strinjam se s <a href="#" id="terms-open">pogoji uporabe</a>.</span></label>
+    </div>
     <label class="toggle"><input type="checkbox" id="waterMode"> Igramo brez alkohola (kazni so požirki vode)</label>
     <div class="stack">
-      <button class="btn" id="btn-gate-ok">Imam 18+, gremo</button>
+      <button class="btn" id="btn-gate-ok" disabled>Strinjam se, gremo</button>
     </div>
   </section>
 
@@ -1709,6 +1725,22 @@ html.dl #s-intro{visibility:hidden}
 </div>
 
 <!-- TUTORIAL -->
+<div class="ov tutOv" id="ov-terms">
+  <div class="tutBox">
+    <button class="payX" id="terms-close" aria-label="Zapri">✕</button>
+    <div class="tutT">Pogoji uporabe</div>
+    <div class="termsTx">
+      <p><b>1. Starost.</b> RUNDA je namenjena izključno polnoletnim osebam (18+).</p>
+      <p><b>2. Zabava, ne navodila.</b> Vprašanja, izzivi in kazni so šaljivi predlogi za družabno igro. Noben izziv ni obvezen. Vsak igralec sam presodi, kaj bo naredil, in lahko kadarkoli reče pas ali preneha z igro.</p>
+      <p><b>3. Lastna odgovornost.</b> Igro igraš na lastno odgovornost. Avtor ne odgovarja za škodo, poškodbe, prekomerno pitje alkohola ali druge posledice, ki bi nastale med igro ali zaradi nje.</p>
+      <p><b>4. Alkohol.</b> Pitje alkohola ni pogoj za igranje. Igra deluje tudi z vodo ali brezalkoholnimi pijačami. Ne pij, če si mladoleten, noseča, jemlješ zdravila ali boš vozil.</p>
+      <p><b>5. Spoštovanje drugih.</b> Ne izvajaj izzivov, ki so nevarni, nezakoniti ali komu neprijetni. Brez soglasja nikogar ne snemaj, ne fotografiraj in ničesar ne objavljaj ali pošiljaj v njegovem imenu.</p>
+      <p><b>6. Zasebnost.</b> Imena igralcev in statistika se shranijo samo na tvoji napravi. Igra ne zbira osebnih podatkov in jih ne pošilja nikamor.</p>
+      <p><b>7. Spremembe.</b> Vsebina igre in ti pogoji se lahko spremenijo. Z nadaljnjo uporabo se strinjaš s trenutno veljavno različico.</p>
+    </div>
+    <button class="btn" id="terms-ok" style="width:100%;margin-top:12px">Razumem</button>
+  </div>
+</div>
 <div class="ov tutOv" id="ov-tut">
   <div class="tutBox">
     <button class="payX" id="tut-close" aria-label="Zapri">✕</button>
@@ -4674,7 +4706,7 @@ $("btn-reset").addEventListener("click", () => {
    APP v2 — players, hub, prefs, truth-or-dare, chooser,
    short straw, never have i ever
    ============================================================ */
-const P_KEY = "runda_players", PREF_KEY = "runda_prefs", GATE_KEY = "runda_gate";
+const P_KEY = "runda_players", PREF_KEY = "runda_prefs", GATE_KEY = "runda_gate_v2";
 function lsGet(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
 function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
@@ -4729,6 +4761,10 @@ document.querySelectorAll("[data-hub]").forEach(b => b.addEventListener("click",
 
 /* ---------- gate ---------- */
 $("waterMode").checked = !!PREFS.water;
+const csBoxes = [...document.querySelectorAll("#consent .cs")];
+csBoxes.forEach(c => c.addEventListener("change", () => { $("btn-gate-ok").disabled = !csBoxes.every(x => x.checked); }));
+$("terms-open").addEventListener("click", e => { e.preventDefault(); $("ov-terms").classList.add("on"); });
+["terms-ok","terms-close"].forEach(id => $(id).addEventListener("click", () => $("ov-terms").classList.remove("on")));
 $("btn-gate-ok").addEventListener("click", () => {
   PREFS.water = $("waterMode").checked; savePrefs();
   lsSet(GATE_KEY, true);
