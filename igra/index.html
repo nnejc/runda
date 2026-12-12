@@ -440,6 +440,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-
 
 /* ---------- bomb ---------- */
 .bombBox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.bombCat.spin{filter:blur(.4px);opacity:.85}
+.bombCat.flick{animation:bcFlick .12s ease-out}
+@keyframes bcFlick{from{transform:translateY(-14px);opacity:.3}to{transform:none;opacity:1}}
+.bombCat.landed{animation:bcLand .45s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes bcLand{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+#btn-bomb-start:disabled{opacity:.5}
 .bombCat{
   font-family:var(--display);font-size:clamp(1.8rem,9vw,2.6rem);line-height:1.05;
   color:#5FD8C2;text-wrap:balance;
@@ -4585,7 +4591,24 @@ $("btn-wheel-go").addEventListener("click", () => {
 /* ---------- word bomb ---------- */
 let bombTimer = null;
 function openBomb(){
-  $("bombCat").textContent = BOMB_CATS[drawIndex("bomb", BOMB_CATS.length)];
+  const finalCat = BOMB_CATS[drawIndex("bomb", BOMB_CATS.length)];
+  const el = $("bombCat"), go = $("btn-bomb-start");
+  go.disabled = true; el.classList.add("spin");
+  let n = 0; const steps = 14;
+  (function tick(){
+    const last = n >= steps;
+    el.textContent = last ? finalCat : BOMB_CATS[rnd(BOMB_CATS.length)];
+    el.classList.remove("flick"); void el.offsetWidth; el.classList.add("flick");
+    if (last){
+      el.classList.remove("spin"); el.classList.add("landed");
+      setTimeout(() => el.classList.remove("landed"), 500);
+      go.disabled = false;
+      try{ SFX.ding(); }catch(e){} buzz(40);
+      return;
+    }
+    try{ SFX.tick ? SFX.tick() : SFX.pop(); }catch(e){}
+    n++; setTimeout(tick, 45 + n * n * 0.9);
+  })();
   $("bombIdle").hidden = false;
   $("bombRun").hidden = true;
   $("bombBoom").hidden = true;
