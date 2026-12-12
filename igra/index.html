@@ -6647,6 +6647,21 @@ fmt = function(text, list, idx, partner){
 };
 
 /* ============================================================
+   KEEP SCREEN ON while the game is open (Screen Wake Lock API)
+   ============================================================ */
+let wakeLock = null;
+async function keepAwake(){
+  if (!("wakeLock" in navigator) || document.visibilityState !== "visible" || wakeLock) return;
+  try{
+    wakeLock = await navigator.wakeLock.request("screen");
+    wakeLock.addEventListener("release", () => { wakeLock = null; });
+  }catch(e){ wakeLock = null; }
+}
+["click","touchend"].forEach(ev => document.addEventListener(ev, keepAwake, { passive:true }));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") keepAwake(); });
+keepAwake();
+
+/* ============================================================
    INSTALL GUIDE — bilingual (SL + EN) step list with the icons
    people actually see on iPhone / Android
    ============================================================ */
