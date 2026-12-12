@@ -6656,6 +6656,7 @@ const IG_ICON = {
   install: '<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/><path d="M10.5 18.5h3"/></svg>',
   safari: '<svg viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z" fill="#0A84FF"/></svg>',
   chrome: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#DB4437"/><path d="M12 12 3.3 7A10 10 0 0 1 20.7 7z" fill="#DB4437"/><path d="M12 12h8.7A10 10 0 0 1 12 22z" fill="#F4B400"/><path d="M12 12v10A10 10 0 0 1 3.3 7z" fill="#0F9D58"/><circle cx="12" cy="12" r="4.4" fill="#fff"/><circle cx="12" cy="12" r="3.4" fill="#4285F4"/></svg>',
+  chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke-width="1.6"/><path d="m8 10.5 4 4 4-4"/></svg>',
   ok: '<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 };
 const IG_APP = '<img src="apple-touch-icon.png" alt="">';
@@ -6667,8 +6668,10 @@ function igSteps(os, inApp){
   let k = 1, h = "";
   if (os === "ios"){
     if (inApp) h += igStep(k++, IG_ICON.more, 'Tapni ⋯ in izberi <u>Odpri v brskalniku</u>', 'Tap ⋯ → <u>Open in browser</u>', 'Iz Instagrama/TikToka namestitev ne gre, rabiš Safari.');
-    h += igStep(k++, IG_ICON.share, 'Tapni <u>Deli</u>', 'Tap <u>Share</u>', 'Spodaj na sredini (ali zgoraj desno). Če ga ne vidiš, najprej tapni ' + '<span class="igMini">' + IG_ICON.more + '</span>.');
-    h += igStep(k++, IG_ICON.addHome, 'Podrsaj dol in tapni <u>Dodaj na začetni zaslon</u>', 'Scroll down → <u>Add to Home Screen</u>');
+    h += igStep(k++, IG_ICON.more, 'V Safariju tapni <u>⋯</u> spodaj desno', 'In Safari tap <u>⋯</u> (bottom right)', 'Če že vidiš ikono Deli ' + '<span class="igMini">' + IG_ICON.share + '</span>, ta korak preskoči.');
+    h += igStep(k++, IG_ICON.share, 'Tapni <u>Deli</u>', 'Tap <u>Share</u>');
+    h += igStep(k++, IG_ICON.chevron, 'Tapni <u>Prikaži več</u>', 'Tap <u>View More</u>', 'Spodaj desno v vrstici ikon.');
+    h += igStep(k++, IG_ICON.addHome, 'Tapni <u>Dodaj na začetni zaslon</u>', 'Tap <u>Add to Home Screen</u>');
     h += igStep(k++, IG_ICON.ok, 'Tapni <u>Dodaj</u>', 'Tap <u>Add</u>', 'Zgoraj desno.');
     h += igStep(k++, IG_APP, 'Odpri RUNDO z ikonice na zaslonu 🍻', 'Open RUNDA from your home screen');
   } else {
