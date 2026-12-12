@@ -338,6 +338,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-
   font-family:var(--display);line-height:.95;letter-spacing:.01em;
   font-size:clamp(2.1rem,11vw,3.2rem);text-wrap:balance;
 }
+.cardWho{text-align:center;font-family:var(--display);font-size:1.8rem;line-height:1.15;color:var(--paper);text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.cardWho small{display:block;font-family:inherit;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:900;margin-bottom:2px;text-shadow:none}
+.cardWho .amp{color:var(--amber);font-size:1.1rem;margin:0 6px}
 .front .pairNames{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:1.05rem}
 .front .tap{
   position:absolute;bottom:22px;left:0;right:0;
@@ -1852,6 +1855,7 @@ html.dl #s-intro{visibility:hidden}
 <!-- CARD OVERLAY -->
 <div class="ov" id="ov-card">
   <div class="ovInner">
+    <div class="cardWho" id="cardWho"></div>
     <div class="cardStage">
       <div class="card3d" id="card3d">
         <div class="side front" id="cardFront">
@@ -4453,6 +4457,9 @@ function showCard(forceCat, forcedPartner){
   $("cardCat").style.color = CAT_COLOR[cat];
   $("cardFront").style.color = CAT_COLOR[cat];
 
+  $("cardWho").innerHTML = partner !== null
+    ? '<small>V paru</small><span style="color:'+cur().color+'">'+esc(cur().name)+'</span><span class="amp">&amp;</span><span style="color:'+S.players[partner].color+'">'+esc(S.players[partner].name)+'</span>'
+    : '<small>Na vrsti</small><span style="color:'+cur().color+'">'+esc(cur().name)+'</span>';
   const pn = $("cardPair");
   if (partner !== null){
     pn.hidden = false;
