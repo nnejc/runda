@@ -347,6 +347,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-
 .cell.lane{background:linear-gradient(150deg,#2A0606,#120202);border-color:rgba(229,80,47,.7);color:#FF8A70;box-shadow:0 0 16px -6px rgba(229,80,47,1)}
 .laneArrow{grid-row:4;grid-column:2 / 6;align-self:start;text-align:center;font-size:.55rem;font-weight:900;letter-spacing:.16em;color:#FF8A70;margin-top:2px}
 .cell.f-smrt .cl{font-size:.42rem}
+.miniQ{font-family:var(--display);font-size:1.9rem;line-height:1.15;margin:8px 0 6px;text-align:center}
+.miniSub{color:var(--paper-dim);font-size:.9rem;line-height:1.4;text-align:center}
+.miniTimer{font-family:var(--display);font-size:3.4rem;text-align:center;color:var(--amber);margin-top:8px}
+.miniTimer.low{color:#FF6A4D;animation:smrtPulse .5s ease-in-out infinite}
+.miniPick{margin:14px 0 8px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:var(--amber);text-align:center}
+.cell.f-vohun{background:linear-gradient(150deg,#1D2430,#10141C);border-color:rgba(95,216,194,.5);color:#5FD8C2}
+.cell.f-kdo{background:linear-gradient(150deg,#1E3A28,#10241A);border-color:rgba(61,190,139,.55);color:#7FE0B0}
+.cell.f-kat{background:linear-gradient(150deg,#3A2A10,#241A08);border-color:rgba(242,169,59,.55);color:#F2C26B}
 .modeT{font-family:var(--display);font-size:2rem;margin:4px 0 14px}
 .modeCard{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;color:var(--paper);position:relative}
 .modeCard b{display:block;font-family:var(--display);font-size:1.25rem;font-weight:400}
@@ -1981,6 +1989,17 @@ html.dl #s-intro{visibility:hidden}
     </svg>
     <div class="skHa"><span>HA</span><span>HA</span><span>HA</span></div>
     <div class="skTitle">PUŠČICA SMRTI</div>
+  </div>
+</div>
+<div class="ov" id="ov-mini">
+  <div class="ovInner">
+    <div class="eyebrow" id="miniEye"></div>
+    <div class="miniQ" id="miniQ"></div>
+    <div class="miniSub" id="miniSub"></div>
+    <div class="miniTimer" id="miniTimer" hidden></div>
+    <button class="btn" id="mini-go" style="width:100%;margin-top:14px"></button>
+    <div class="miniPick" id="miniPickLbl" hidden></div>
+    <div class="pickGrid" id="miniPick" hidden></div>
   </div>
 </div>
 <div class="ov" id="ov-msg">
@@ -4546,12 +4565,15 @@ function resolveField(){
     save();
     return;
   }
-  runEvent(FIELD_TYPE[cur().pos]);
+  runEvent(ftype(cur().pos));
   save();
 }
 function runEvent(t){
   t = boardType(t);
   if (t === "nikoli"){ openBoardNhie(); return; }
+  if (t === "vohun"){ openBoardSpy(); return; }
+  if (t === "kdo"){ openKdo(); return; }
+  if (t === "kat"){ openKat(); return; }
   if (t === "runda"){ buzz([60,60,120]); $("ov-runda").classList.add("on"); }
   else if (t === "start"){ $("ov-start").classList.add("on"); }
   else if (t === "ruleta"){ openWheel(); }
@@ -4790,7 +4812,7 @@ function deathCard(){
    ============================================================ */
 const PO_ENTRY = 7, PO_EXIT = 16, PO_LANE = 4;      /* [2,0] → lane [2,1..4] → [2,5] */
 const isPolja = () => !!(S && S.mode === "polja");
-const ftype = i => (isPolja() && i === PO_ENTRY) ? "smrt" : FIELD_TYPE[i];
+const ftype = i => isPolja() ? (i === PO_ENTRY ? "smrt" : (PO_SWAP[i] || FIELD_TYPE[i])) : FIELD_TYPE[i];
 function poLane(){
   let h = "";
   for (let k = 0; k < PO_LANE; k++){
@@ -4812,6 +4834,62 @@ function poHint(){
     if (st) st.style.display = "";
     if (btn) btn.remove();
   }
+}
+
+/* ---------- Polja smrti extra fields: Vohun, Kdo bi najprej, Kategorije ---------- */
+const PO_SWAP = { 17:"vohun", 19:"kdo", 11:"kat" };
+Object.assign(CELL_ICON, { vohun:"🕵️", kdo:"👉", kat:"⏱️" });
+Object.assign(CELL_LABEL, { vohun:"VOHUN", kdo:"KDO BI NAJPREJ", kat:"KATEGORIJE" });
+let miniGo = null, miniIv = null;
+function miniOpen(eye, q, sub, btn, go){
+  clearInterval(miniIv);
+  $("miniEye").textContent = eye; $("miniQ").textContent = q; $("miniSub").innerHTML = sub;
+  $("mini-go").textContent = btn; $("mini-go").hidden = false;
+  $("miniTimer").hidden = true; $("miniPick").hidden = true; $("miniPickLbl").hidden = true;
+  miniGo = go; $("ov-mini").classList.add("on");
+}
+$("mini-go").addEventListener("click", () => { const f = miniGo; miniGo = null; f && f(); });
+function miniPick(label, sips){
+  $("mini-go").hidden = true;
+  $("miniPickLbl").hidden = false; $("miniPickLbl").textContent = label;
+  const g = $("miniPick"); g.hidden = false; g.innerHTML = "";
+  S.players.forEach((p, k) => {
+    const b = document.createElement("button"); b.className = "pickBtn";
+    b.innerHTML = '<span class="swatch" style="background:' + p.color + '"></span>' + esc(p.name);
+    b.addEventListener("click", () => { sipTo(p, sips); SFX.glug && SFX.glug(); $("ov-mini").classList.remove("on"); clearInterval(miniIv); nextTurn(); });
+    g.appendChild(b);
+  });
+}
+function openKdo(){
+  const lvl = isHot() ? "hot" : "zur";
+  const q = WHO[lvl][drawIndex("who_b_" + lvl, WHO[lvl].length)];
+  miniOpen("👉 Kdo bi najprej…", q.charAt(0).toUpperCase() + q.slice(1) + "?", "Na tri vsi hkrati pokažite na nekoga. Kdor dobi <b>največ prstov</b>, pije <b>2</b>.", "1… 2… 3… POKAŽI! 👉", () => {
+    buzz([60,60,60,60,200]); SFX.horn && SFX.horn();
+    miniPick("Kdo je dobil največ prstov?", 2);
+  });
+}
+function openKat(){
+  const cat = BOMB_CATS[drawIndex("kat_b", BOMB_CATS.length)];
+  miniOpen("⏱️ Kategorije na čas", cat, "Začne <b>" + esc(cur().name) + "</b>, potem gre v krog. Vsak ima <b>5 sekund</b>, da pove eno stvar iz kategorije. Tapni <b>Naslednji</b>, ko nekdo odgovori. Kdor se zatakne ali ponovi, pije <b>2</b>.", "Začni ⏱️", () => {
+    let left = 5;
+    const t = $("miniTimer"); t.hidden = false; t.textContent = left; t.classList.remove("low");
+    $("mini-go").textContent = "Naslednji ✓";
+    miniGo = function next(){ left = 5; t.textContent = left; t.classList.remove("low"); SFX.tick && SFX.tick(); miniGo = next; };
+    clearInterval(miniIv);
+    miniIv = setInterval(() => {
+      left -= 1; t.textContent = Math.max(0, left);
+      if (left <= 2) t.classList.add("low");
+      if (left > 0){ SFX.tick && SFX.tick(); return; }
+      clearInterval(miniIv); SFX.buzzer && SFX.buzzer(); buzz([200,80,200]);
+      t.textContent = "⏰"; miniPick("Kdo se je zataknil?", 2);
+    }, 1000);
+  });
+}
+let spyFromBoard = false;
+function openBoardSpy(){
+  if (PLAYERS.length < 3){ showCard(); return; }
+  spyFromBoard = true;
+  lvlTag("spyLvl"); show("s-spy"); $("spy-again").hidden = false; spyNew();
 }
 /* ---------- card ---------- */
 let pending = null;
@@ -6352,9 +6430,16 @@ function spyResult(){
   else { stat(PLAYERS[SP.spy].name, "spyWin"); PLAYERS.forEach((p, i) => { if (i !== SP.spy) stDrink(p.name, 2); }); }
   vibOnly([80,40,160]);
   if (caught) confetti(pColor(SP.spy)); else SFX.evil();
+  if (spyFromBoard && S){
+    if (caught) S.players[SP.spy].sips += 3; else S.players.forEach((q, i) => { if (i !== SP.spy) q.sips += 2; });
+    $("spy-again").textContent = "← Nazaj na ploščo";
+  }
   spyStep("spyResult");
 }
-$("spy-again").addEventListener("click", spyNew);
+$("spy-again").addEventListener("click", () => {
+  if (spyFromBoard){ spyFromBoard = false; $("spy-again").textContent = "Nova runda"; show("s-board"); renderTop(); nextTurn(); return; }
+  spyNew();
+});
 
 
 /* ============================================================
