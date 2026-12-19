@@ -342,13 +342,18 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-
 .dieDock .f4{transform:rotateY(-90deg) translateZ(32px)}.dieDock .f5{transform:rotateX(90deg) translateZ(32px)}.dieDock .f6{transform:rotateX(-90deg) translateZ(32px)}
 .dieDock .rollHint{max-width:150px;text-align:left}
 .dieDock.death .rollHint{color:#FF8A70}
-.deathBtn{background:linear-gradient(150deg,#5A0D06,#2A0603);border:2px solid #E5502F;color:#FFD9CF;border-radius:16px;padding:14px 18px;font-weight:900;font-size:1rem;box-shadow:0 0 26px -6px rgba(229,80,47,1);animation:smrtPulse 1.6s ease-in-out infinite}
+.deathBtn{position:relative;z-index:6;background:linear-gradient(150deg,#5A0D06,#2A0603);border:2px solid #E5502F;color:#FFD9CF;border-radius:16px;padding:14px 18px;font-weight:900;font-size:1rem;box-shadow:0 0 26px -6px rgba(229,80,47,1);animation:smrtPulse 1.6s ease-in-out infinite}
+.center.polja{grid-area:3 / 2 / 10 / 6}
+.cell.lane{background:linear-gradient(150deg,#2A0606,#120202);border-color:rgba(229,80,47,.7);color:#FF8A70;box-shadow:0 0 16px -6px rgba(229,80,47,1)}
+.laneArrow{grid-row:3;grid-column:2 / 6;align-self:start;text-align:center;font-size:.55rem;font-weight:900;letter-spacing:.16em;color:#FF8A70;margin-top:2px}
+.cell.f-smrt .cl{font-size:.42rem}
 .modeT{font-family:var(--display);font-size:2rem;margin:4px 0 14px}
 .modeCard{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;color:var(--paper);position:relative}
 .modeCard b{display:block;font-family:var(--display);font-size:1.25rem;font-weight:400}
 .modeCard small{display:block;color:var(--paper-dim);font-size:.8rem;line-height:1.3;margin-top:2px}
 .modeCard em{font-style:normal;font-family:var(--body,inherit);font-size:.6rem;background:var(--verm);color:#fff;border-radius:6px;padding:2px 6px;vertical-align:middle;letter-spacing:.1em}
 .modeCard .mcI{font-size:2rem}
+.modeCard.kace{border-color:rgba(111,207,106,.6);background:linear-gradient(150deg,#12261A,#0B170F);box-shadow:none}
 .modeCard.smrt{border-color:#E5502F;background:linear-gradient(150deg,#2A0A06,#160503);box-shadow:0 0 26px -8px rgba(229,80,47,.9)}
 .mcLock{position:absolute;top:10px;right:12px;font-size:1.1rem}
 .pwBox{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
@@ -1948,7 +1953,8 @@ html.dl #s-intro{visibility:hidden}
     <div class="eyebrow">Runda</div>
     <h2 class="modeT">Izberi ploščo</h2>
     <button class="modeCard" id="mode-classic"><span class="mcI">🎲</span><span><b>Runda Classic</b><small>Krog s polji, ruleta, bomba, dvoboji</small></span></button>
-    <button class="modeCard smrt" id="mode-smrt"><span class="mcI">💀</span><span><b>Puščica smrti <em>NOVO</em></b><small>Lestve, kače in hardcore finale pred ciljem · dvojne kazni</small></span><span class="mcLock" id="smrtLock">🔒</span></button>
+    <button class="modeCard smrt" id="mode-polja"><span class="mcI">💀</span><span><b>Polja smrti <em>NOVO</em></b><small>Classic plošča s poljem smrti: pelje te čez vrsto hardcore kart na drugo stran</small></span><span class="mcLock lockI">🔒</span></button>
+    <button class="modeCard smrt kace" id="mode-smrt"><span class="mcI">🐍</span><span><b>Kače in lestve smrti</b><small>Lestve, kače in puščica smrti pred ciljem · dvojne kazni</small></span><span class="mcLock lockI">🔒</span></button>
     <div class="pwBox" id="pwBox" hidden>
       <input id="pwIn" type="text" autocomplete="off" autocapitalize="characters" placeholder="Vpiši geslo">
       <button class="btn" id="pw-go">Odkleni</button>
@@ -4377,7 +4383,7 @@ function freshState(players, water) {
     rotX: 0, rotY: 0
   };
 }
-function save(){ if (S && S.mode === "smrt"){ smSave(); return; } try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function save(){ if (S && S.mode === "smrt"){ smSave(); return; } if (S && S.mode === "polja"){ try{ localStorage.setItem("runda_state_polja", JSON.stringify(S)); }catch(e){} return; } try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function load(){ try{ const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
 function clearSave(){ try{ localStorage.removeItem(KEY); }catch(e){} }
 
@@ -4432,7 +4438,7 @@ function buildBoard(){
   const b = $("board");
   b.innerHTML = "";
   PATH.forEach(([r,c], i) => {
-    const t = boardType(FIELD_TYPE[i]);
+    const t = boardType(ftype(i));
     const el = document.createElement("div");
     el.className = "cell f-" + t;
     el.style.gridRow = (r+1);
@@ -4445,8 +4451,9 @@ function buildBoard(){
     b.appendChild(el);
   });
 
+  if (isPolja()) b.insertAdjacentHTML("beforeend", poLane());
   const center = document.createElement("div");
-  center.className = "center";
+  center.className = "center" + (isPolja() ? " polja" : "");
   center.innerHTML =
     '<div class="coaster"><div class="coasterRing"></div><div class="coasterTxt">RUNDA · ŽUR IGRA · RUNDA · ŽUR IGRA ·</div></div>' +
     '<div class="dieStage" id="dieStage"><div class="die" id="die">' +
@@ -4456,6 +4463,7 @@ function buildBoard(){
   b.appendChild(center);
   $("dieStage").addEventListener("click", roll);
   renderPips();
+  if (isPolja()) poHint();
 }
 function face(n){
   const layout = {
@@ -4473,7 +4481,7 @@ function face(n){
 function renderPips(){
   document.querySelectorAll(".pips").forEach(p => p.innerHTML = "");
   S.players.forEach((p, i) => {
-    const cell = document.querySelector('.cell[data-i="'+p.pos+'"] .pips');
+    const cell = document.querySelector(isPolja() ? poPlace(p) : '.cell[data-i="'+p.pos+'"] .pips');
     if (!cell) return;
     const d = document.createElement("div");
     d.className = "pip" + (i === S.turn ? " me" : "");
@@ -4482,7 +4490,7 @@ function renderPips(){
     cell.appendChild(d);
   });
   document.querySelectorAll(".cell").forEach(c => c.classList.remove("hot"));
-  const hot = document.querySelector('.cell[data-i="'+cur().pos+'"]');
+  const hot = inLane(cur()) ? document.querySelector('.cell[data-d="'+cur().lane+'"]') : document.querySelector('.cell[data-i="'+cur().pos+'"]');
   if (hot) hot.classList.add("hot");
 }
 function renderTop(){
@@ -4497,6 +4505,7 @@ let rolling = false;
 function roll(){
   if (rolling) return;
   if (isSmrt() && inDeath(cur())){ deathCard(); return; }
+  if (inLane(cur())){ deathCard(); return; }
   rolling = true;
   buzz(30);
   $("rollHint").textContent = "…";
@@ -4531,6 +4540,12 @@ function step(remaining){
 
 function resolveField(){
   if (isSmrt()){ smResolve(); smSave(); return; }
+  if (isPolja() && cur().pos === PO_ENTRY){
+    const p = cur();
+    showSkull(() => smMsg("💀", "Polje smrti", "NI VEČ KOCKE", "Zavil" + (p.g === "f" ? "a" : "") + " si na <b>polja smrti</b>. Vsak tvoj krog dobiš <b>karto smrti</b> (hardcore, <b>dvojna kazen</b>). Za vsako opravljeno greš 1 polje naprej. Ko preživiš vsa " + PO_LANE + ", prideš ven na drugi strani plošče in vsi ostali pijejo 2.", "Gremo 💀", () => { p.lane = 0; renderPips(); save(); nextTurn(); }));
+    save();
+    return;
+  }
   runEvent(FIELD_TYPE[cur().pos]);
   save();
 }
@@ -4560,6 +4575,7 @@ function nextTurn(){
   }
   renderTop(); renderPips();
   $("rollHint").textContent = "Tapni kocko";
+  if (isPolja()) poHint();
   save();
 }
 
@@ -4761,13 +4777,42 @@ function deathCard(){
   let it = null;
   for (let tries = 0; tries < 60 && !it; tries++){ const c = pool[rnd(pool.length)]; if (!c[2] || c[2] === g) it = c; }
   if (!it) it = pool[0];
-  showCard(cat, null, { text: it[0], pen: it[1] === "ex" ? "ex" : it[1] });
+  showCard(cat, null, { text: it[0], pen: it[1] === "ex" ? "ex" : (isPolja() ? it[1] * 2 : it[1]) });
   pending.death = true;
   $("cardCat").textContent = "💀 KARTA SMRTI";
   $("cardCat").style.color = "#FF6A4D";
   $("cardFront").style.color = "#FF6A4D";
 }
 
+
+/* ============================================================
+   POLJA SMRTI — classic ring + a death lane across the top
+   ============================================================ */
+const PO_ENTRY = 8, PO_EXIT = 15, PO_LANE = 4;      /* [1,0] → lane [1,1..4] → [1,5] */
+const isPolja = () => !!(S && S.mode === "polja");
+const ftype = i => (isPolja() && i === PO_ENTRY) ? "smrt" : FIELD_TYPE[i];
+function poLane(){
+  let h = "";
+  for (let k = 0; k < PO_LANE; k++){
+    h += '<div class="cell f-pot lane" data-d="' + k + '" style="grid-row:2;grid-column:' + (k+2) + '"><span class="ci">☠️</span><span class="cl">' + (k === PO_LANE-1 ? "IZHOD →" : "SMRT " + (k+1)) + '</span><div class="pips"></div></div>';
+  }
+  return h + '<div class="laneArrow">💀 POLJA SMRTI →</div>';
+}
+function poPlace(p){ return p.lane >= 0 && p.lane !== undefined && p.lane !== null ? '.cell[data-d="' + p.lane + '"] .pips' : '.cell[data-i="' + p.pos + '"] .pips'; }
+const inLane = p => isPolja() && typeof p.lane === "number" && p.lane >= 0;
+function poHint(){
+  const hint = $("rollHint"); if (!hint) return;
+  const p = cur(), st = $("dieStage");
+  let btn = $("laneGo");
+  if (inLane(p)){
+    if (st) st.style.display = "none";
+    if (!btn){ hint.insertAdjacentHTML("beforebegin", '<button class="deathBtn" id="laneGo">💀 KARTA SMRTI</button>'); $("laneGo").addEventListener("click", deathCard); }
+    hint.textContent = p.name + " · polje smrti " + (p.lane+1) + "/" + PO_LANE;
+  } else {
+    if (st) st.style.display = "";
+    if (btn) btn.remove();
+  }
+}
 /* ---------- card ---------- */
 let pending = null;
 function showCard(forceCat, forcedPartner, forcedItem){
@@ -4850,6 +4895,19 @@ function closeCard(drank){
   const wasDeath = pending && pending.death;
   pending = null;
   $("ov-card").classList.remove("on");
+  if (wasDeath && isPolja()){
+    const p = cur();
+    if (!drank){
+      p.lane += 1;
+      if (p.lane >= PO_LANE){
+        p.lane = -1; p.pos = PO_EXIT; renderPips(); save();
+        confetti && confetti("#F2A93B"); SFX.win && SFX.win();
+        smMsg("😎", "Preživel" + (p.g === "f" ? "a" : ""), "IZ SMRTI VEN!", esc(p.name) + " je preživel" + (p.g === "f" ? "a" : "") + " vsa polja smrti in skoči na drugo stran plošče. Vsi ostali spijejo <b>2</b>.", "Nazdravi 🍻", () => { S.players.forEach((q,k) => { if (k !== S.turn) sipTo(q, 2); }); nextTurn(); });
+        return;
+      }
+      renderPips(); save();
+    }
+  }
   if (wasDeath && isSmrt()){
     const p = cur();
     if (!drank){
@@ -5096,7 +5154,7 @@ $("btn-lb").addEventListener("click", () => openStats());
 
 $("btn-reset").addEventListener("click", () => {
   clearTimeout(bombTimer); SFX.stopTick();
-  if (isSmrt()){ try{ localStorage.removeItem(SM_KEY); }catch(e){} } else clearSave();
+  if (isSmrt()){ try{ localStorage.removeItem(SM_KEY); }catch(e){} } else if (isPolja()){ try{ localStorage.removeItem("runda_state_polja"); }catch(e){} } else clearSave();
   S = null;
   document.querySelectorAll(".ov").forEach(o => o.classList.remove("on"));
   goHub();
@@ -5287,24 +5345,43 @@ function startSmrt(){
     runStarter();
   }
 }
+const PO_KEY = "runda_state_polja";
+function startPolja(){
+  let saved = null; try{ const r = localStorage.getItem(PO_KEY); saved = r ? JSON.parse(r) : null; }catch(e){}
+  if (saved && saved.players && saved.players.length === PLAYERS.length){
+    S = saved; S.level = PREFS.level; S.water = PREFS.water; S.mode = "polja";
+    buildBoard(); renderTop(); show("s-board");
+  } else {
+    S = freshState(PLAYERS, PREFS.water); S.mode = "polja";
+    show("s-starter");
+    $("starterSub").style.opacity = "0";
+    $("btn-starter-go").style.opacity = "0";
+    runStarter();
+  }
+}
 const smUnlocked = () => { try{ return localStorage.getItem(SM_UNLOCK) === "1"; }catch(e){ return false; } };
 $("go-board").addEventListener("click", () => {
   $("pwBox").hidden = true; $("pwErr").textContent = ""; $("pwIn").value = "";
-  $("smrtLock").textContent = smUnlocked() ? "🔓" : "🔒";
+  document.querySelectorAll(".lockI").forEach(l => l.textContent = smUnlocked() ? "🔓" : "🔒");
+  pwTarget = null;
   $("ov-mode").classList.add("on");
 });
 $("mode-x").addEventListener("click", () => $("ov-mode").classList.remove("on"));
 $("mode-classic").addEventListener("click", () => { $("ov-mode").classList.remove("on"); startClassic(); });
-$("mode-smrt").addEventListener("click", () => {
-  if (smUnlocked()){ $("ov-mode").classList.remove("on"); startSmrt(); return; }
+let pwTarget = null;
+function lockedStart(fn){
+  if (smUnlocked()){ $("ov-mode").classList.remove("on"); fn(); return; }
+  pwTarget = fn;
   $("pwBox").hidden = false; setTimeout(() => $("pwIn").focus(), 50);
-});
+}
+$("mode-smrt").addEventListener("click", () => lockedStart(startSmrt));
+$("mode-polja").addEventListener("click", () => lockedStart(startPolja));
 function pwTry(){
   const v = $("pwIn").value.trim().toUpperCase().replace(/\s+/g, "");
   if (v === SM_PW){
     try{ localStorage.setItem(SM_UNLOCK, "1"); }catch(e){}
     SFX.win && SFX.win(); buzz([40,40,80]);
-    $("ov-mode").classList.remove("on"); startSmrt();
+    $("ov-mode").classList.remove("on"); (pwTarget || startPolja)();
   } else {
     $("pwErr").textContent = "Napačno geslo 🙅"; buzz([80,40,80]);
   }
