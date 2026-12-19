@@ -343,9 +343,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-
 .dieDock .rollHint{max-width:150px;text-align:left}
 .dieDock.death .rollHint{color:#FF8A70}
 .deathBtn{position:relative;z-index:6;background:linear-gradient(150deg,#5A0D06,#2A0603);border:2px solid #E5502F;color:#FFD9CF;border-radius:16px;padding:14px 18px;font-weight:900;font-size:1rem;box-shadow:0 0 26px -6px rgba(229,80,47,1);animation:smrtPulse 1.6s ease-in-out infinite}
-.center.polja{grid-area:3 / 2 / 10 / 6}
+.center.polja{grid-area:4 / 2 / 10 / 6}
 .cell.lane{background:linear-gradient(150deg,#2A0606,#120202);border-color:rgba(229,80,47,.7);color:#FF8A70;box-shadow:0 0 16px -6px rgba(229,80,47,1)}
-.laneArrow{grid-row:3;grid-column:2 / 6;align-self:start;text-align:center;font-size:.55rem;font-weight:900;letter-spacing:.16em;color:#FF8A70;margin-top:2px}
+.laneArrow{grid-row:4;grid-column:2 / 6;align-self:start;text-align:center;font-size:.55rem;font-weight:900;letter-spacing:.16em;color:#FF8A70;margin-top:2px}
 .cell.f-smrt .cl{font-size:.42rem}
 .modeT{font-family:var(--display);font-size:2rem;margin:4px 0 14px}
 .modeCard{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;color:var(--paper);position:relative}
@@ -4788,13 +4788,13 @@ function deathCard(){
 /* ============================================================
    POLJA SMRTI — classic ring + a death lane across the top
    ============================================================ */
-const PO_ENTRY = 8, PO_EXIT = 15, PO_LANE = 4;      /* [1,0] → lane [1,1..4] → [1,5] */
+const PO_ENTRY = 7, PO_EXIT = 16, PO_LANE = 4;      /* [2,0] → lane [2,1..4] → [2,5] */
 const isPolja = () => !!(S && S.mode === "polja");
 const ftype = i => (isPolja() && i === PO_ENTRY) ? "smrt" : FIELD_TYPE[i];
 function poLane(){
   let h = "";
   for (let k = 0; k < PO_LANE; k++){
-    h += '<div class="cell f-pot lane" data-d="' + k + '" style="grid-row:2;grid-column:' + (k+2) + '"><span class="ci">☠️</span><span class="cl">' + (k === PO_LANE-1 ? "IZHOD →" : "SMRT " + (k+1)) + '</span><div class="pips"></div></div>';
+    h += '<div class="cell f-pot lane" data-d="' + k + '" style="grid-row:3;grid-column:' + (k+2) + '"><span class="ci">☠️</span><span class="cl">' + (k === PO_LANE-1 ? "IZHOD →" : "SMRT " + (k+1)) + '</span><div class="pips"></div></div>';
   }
   return h + '<div class="laneArrow">💀 POLJA SMRTI →</div>';
 }
