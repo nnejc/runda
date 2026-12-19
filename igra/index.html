@@ -303,6 +303,59 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-
 .f6{transform:rotateX(-90deg) translateZ(42px)}
 
 .boardBtns{display:flex;gap:10px;margin-top:auto}
+
+#ov-skull{z-index:90;background:radial-gradient(circle at 50% 45%,rgba(120,0,0,.55),rgba(0,0,0,.96) 70%);align-items:center;justify-content:center}
+#ov-skull.on{animation:skFlick .9s steps(2) 3, skShake .5s linear 0s 6}
+.skWrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.skull{width:min(70vw,300px);filter:drop-shadow(0 0 30px rgba(255,40,20,.7));animation:skIn .55s cubic-bezier(.2,1.4,.4,1) both}
+.skJaw{transform-origin:100px 176px;animation:skJaw .2s ease-in-out infinite alternate}
+.skEye{animation:skEye .4s ease-in-out infinite alternate}
+.skHa{display:flex;gap:14px;margin-top:18px;font-family:var(--display);font-size:2.6rem;color:#FF3B1F;text-shadow:0 0 18px #FF3B1F}
+.skHa span{animation:skHa .6s ease-in-out infinite}.skHa span:nth-child(2){animation-delay:.2s}.skHa span:nth-child(3){animation-delay:.4s}
+.skTitle{font-family:var(--display);font-size:1.6rem;letter-spacing:.06em;color:#FFE0D6;text-shadow:0 0 14px #E5502F;margin-top:6px}
+@keyframes skIn{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes skJaw{from{transform:translateY(0)}to{transform:translateY(16px) rotate(2deg)}}
+@keyframes skEye{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
+@keyframes skHa{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.2)}}
+@keyframes skShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-3px,-2px)}}
+@keyframes skFlick{0%{filter:brightness(1)}50%{filter:brightness(1.8)}}
+.skEye{transform-box:fill-box;transform-origin:center}
+/* ---------- PUŠČICA SMRTI board ---------- */
+.board.smrt{aspect-ratio:6/8;grid-template-rows:repeat(8,1fr);max-width:min(100%, calc((100svh - 300px) * 0.75));position:relative}
+.board.smrt .cell{font-size:.42rem}
+.board.smrt .cellNo{position:absolute;top:2px;left:4px;font-size:.45rem;opacity:.5;font-weight:900}
+.snl{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:visible}
+.board.smrt .pips{z-index:3}
+.cell.f-lestev{background:linear-gradient(150deg,#1F3A22,#12261A);border-color:rgba(111,207,106,.55);color:#8FE08A}
+.cell.f-kaca{background:linear-gradient(150deg,#3A1F1F,#241010);border-color:rgba(229,80,47,.55);color:#F08A70}
+.cell.f-slap{background:linear-gradient(150deg,#142C3E,#0B1A26);border-color:rgba(78,155,232,.5);color:#7DB8F0}
+.cell.f-zamrz{background:linear-gradient(150deg,#1E3340,#0F1E28);border-color:rgba(140,210,240,.5);color:#A8E2F7}
+.cell.f-menjava{background:linear-gradient(150deg,#33284A,#1C1530);border-color:rgba(164,114,224,.55);color:#C7A6F0}
+.cell.f-smrt{background:linear-gradient(150deg,#2A0606,#120202);border-color:#E5502F;color:#FF8A70;box-shadow:0 0 22px -4px rgba(229,80,47,1);animation:smrtPulse 1.6s ease-in-out infinite}
+.cell.f-pot{background:linear-gradient(150deg,#1A0A0A,#0D0505);border-color:rgba(229,80,47,.35);color:#B85A4A}
+.cell.f-cilj{background:linear-gradient(150deg,#4A3812,#2A1F08);border-color:var(--amber);color:var(--amber);box-shadow:0 0 22px -6px var(--amber)}
+@keyframes smrtPulse{50%{box-shadow:0 0 30px -2px rgba(229,80,47,1)}}
+.dieDock{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 0 4px}
+.dieDock .dieStage,.dieDock .die{width:64px;height:64px}
+.dieDock .face{padding:8px;border-radius:12px}.dieDock .face i{width:9px;height:9px}
+.dieDock .f1{transform:translateZ(32px)}.dieDock .f2{transform:rotateY(90deg) translateZ(32px)}.dieDock .f3{transform:rotateY(180deg) translateZ(32px)}
+.dieDock .f4{transform:rotateY(-90deg) translateZ(32px)}.dieDock .f5{transform:rotateX(90deg) translateZ(32px)}.dieDock .f6{transform:rotateX(-90deg) translateZ(32px)}
+.dieDock .rollHint{max-width:150px;text-align:left}
+.dieDock.death .rollHint{color:#FF8A70}
+.deathBtn{background:linear-gradient(150deg,#5A0D06,#2A0603);border:2px solid #E5502F;color:#FFD9CF;border-radius:16px;padding:14px 18px;font-weight:900;font-size:1rem;box-shadow:0 0 26px -6px rgba(229,80,47,1);animation:smrtPulse 1.6s ease-in-out infinite}
+.modeT{font-family:var(--display);font-size:2rem;margin:4px 0 14px}
+.modeCard{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;color:var(--paper);position:relative}
+.modeCard b{display:block;font-family:var(--display);font-size:1.25rem;font-weight:400}
+.modeCard small{display:block;color:var(--paper-dim);font-size:.8rem;line-height:1.3;margin-top:2px}
+.modeCard em{font-style:normal;font-family:var(--body,inherit);font-size:.6rem;background:var(--verm);color:#fff;border-radius:6px;padding:2px 6px;vertical-align:middle;letter-spacing:.1em}
+.modeCard .mcI{font-size:2rem}
+.modeCard.smrt{border-color:#E5502F;background:linear-gradient(150deg,#2A0A06,#160503);box-shadow:0 0 26px -8px rgba(229,80,47,.9)}
+.mcLock{position:absolute;top:10px;right:12px;font-size:1.1rem}
+.pwBox{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.pwBox input{flex:1;min-width:0;background:var(--surface);border:2px solid var(--line);border-radius:14px;color:var(--paper);font-size:1.05rem;padding:12px 14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.pwErr{width:100%;color:#FF8A70;font-size:.8rem;font-weight:800;min-height:1em}
+.msgIcon{font-size:3.4rem;line-height:1;margin-bottom:6px}
+
 .boardBtns .btn{flex:1;min-height:50px;font-size:.82rem}
 
 /* ---------- OVERLAY ---------- */
@@ -1541,6 +1594,7 @@ html.dl #s-intro{visibility:hidden}
     <div class="boardWrap">
       <div class="board" id="board"></div>
     </div>
+    <div class="dieDock" id="dieDock" hidden></div>
 
     <div class="boardBtns">
       <button class="btn ghost" data-hub>Igre</button>
@@ -1889,6 +1943,49 @@ html.dl #s-intro{visibility:hidden}
 </div>
 
 <!-- START OVERLAY -->
+<div class="ov" id="ov-mode">
+  <div class="ovInner">
+    <div class="eyebrow">Runda</div>
+    <h2 class="modeT">Izberi ploščo</h2>
+    <button class="modeCard" id="mode-classic"><span class="mcI">🎲</span><span><b>Runda Classic</b><small>Krog s polji, ruleta, bomba, dvoboji</small></span></button>
+    <button class="modeCard smrt" id="mode-smrt"><span class="mcI">💀</span><span><b>Puščica smrti <em>NOVO</em></b><small>Lestve, kače in hardcore finale pred ciljem · dvojne kazni</small></span><span class="mcLock" id="smrtLock">🔒</span></button>
+    <div class="pwBox" id="pwBox" hidden>
+      <input id="pwIn" type="text" autocomplete="off" autocapitalize="characters" placeholder="Vpiši geslo">
+      <button class="btn" id="pw-go">Odkleni</button>
+      <div class="pwErr" id="pwErr"></div>
+    </div>
+    <button class="backLink" id="mode-x" style="margin-top:6px">← Nazaj</button>
+  </div>
+</div>
+<div class="ov" id="ov-skull">
+  <div class="skWrap">
+    <svg class="skull" viewBox="0 0 200 230">
+      <defs><radialGradient id="skG" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFF6E8"/><stop offset="1" stop-color="#CFC2A8"/></radialGradient>
+      <radialGradient id="eyeG"><stop offset="0" stop-color="#FFE14D"/><stop offset=".35" stop-color="#FF3B1F"/><stop offset="1" stop-color="#5A0000" stop-opacity="0"/></radialGradient></defs>
+      <path d="M100 8C48 8 16 44 16 92c0 30 12 50 30 62v20h108v-20c18-12 30-32 30-62C184 44 152 8 100 8z" fill="url(#skG)" stroke="#2A1A10" stroke-width="5"/>
+      <ellipse cx="66" cy="96" rx="25" ry="28" fill="#140806"/><ellipse cx="134" cy="96" rx="25" ry="28" fill="#140806"/>
+      <circle class="skEye" cx="66" cy="98" r="16" fill="url(#eyeG)"/><circle class="skEye" cx="134" cy="98" r="16" fill="url(#eyeG)"/>
+      <path d="M100 122l-13 24h26z" fill="#140806"/>
+      <path d="M72 70 l18 10 M128 70 l-18 10" stroke="#2A1A10" stroke-width="6" stroke-linecap="round"/>
+      <g class="skTeethTop"><rect x="58" y="160" width="84" height="16" rx="4" fill="#F4EAD6" stroke="#2A1A10" stroke-width="4"/>
+      <path d="M72 160v16M86 160v16M100 160v16M114 160v16M128 160v16" stroke="#2A1A10" stroke-width="3"/></g>
+      <g class="skJaw"><path d="M52 176h96v22c0 16-20 28-48 28s-48-12-48-28z" fill="url(#skG)" stroke="#2A1A10" stroke-width="5"/>
+      <rect x="60" y="176" width="80" height="15" rx="4" fill="#F4EAD6" stroke="#2A1A10" stroke-width="4"/>
+      <path d="M74 176v15M88 176v15M102 176v15M116 176v15M130 176v15" stroke="#2A1A10" stroke-width="3"/></g>
+    </svg>
+    <div class="skHa"><span>HA</span><span>HA</span><span>HA</span></div>
+    <div class="skTitle">PUŠČICA SMRTI</div>
+  </div>
+</div>
+<div class="ov" id="ov-msg">
+  <div class="ovInner blast">
+    <div class="msgIcon" id="msgIcon"></div>
+    <div class="eyebrow" id="msgEye"></div>
+    <div class="sipBlast" id="msgTitle"></div>
+    <div class="blastSub" id="msgText"></div>
+    <button class="btn" id="msg-ok" style="width:100%;margin-top:18px">OK</button>
+  </div>
+</div>
 <div class="ov" id="ov-start">
   <div class="ovInner blast">
     <div class="eyebrow">Polje start</div>
@@ -4280,7 +4377,7 @@ function freshState(players, water) {
     rotX: 0, rotY: 0
   };
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function save(){ if (S && S.mode === "smrt"){ smSave(); return; } try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function load(){ try{ const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
 function clearSave(){ try{ localStorage.removeItem(KEY); }catch(e){} }
 
@@ -4330,6 +4427,8 @@ function boardType(t){ if (isHot()) return t; return t === "fire1" ? "dare" : t 
 
 /* ---------- board ---------- */
 function buildBoard(){
+  if (isSmrt()){ buildBoardSmrt(); return; }
+  buildBoardClassic();
   const b = $("board");
   b.innerHTML = "";
   PATH.forEach(([r,c], i) => {
@@ -4397,6 +4496,7 @@ function renderTop(){
 let rolling = false;
 function roll(){
   if (rolling) return;
+  if (isSmrt() && inDeath(cur())){ deathCard(); return; }
   rolling = true;
   buzz(30);
   $("rollHint").textContent = "…";
@@ -4404,7 +4504,11 @@ function roll(){
   const faceRot = {1:[0,0],2:[0,-90],3:[0,180],4:[0,90],5:[-90,0],6:[90,0]}[n];
   S.rotX += 720; S.rotY += 720;
   $("die").style.transform = "rotateX("+(S.rotX+faceRot[0])+"deg) rotateY("+(S.rotY+faceRot[1])+"deg)";
-  setTimeout(() => { $("rollHint").textContent = n + (n===1?" polje":" polja"); step(n); }, 1200);
+  setTimeout(() => {
+    $("rollHint").textContent = n + (n===1?" polje":" polja");
+    if (isSmrt() && n === 6){ S.players.forEach((q,k) => { if (q.frozen && k !== S.turn){ sipTo(q,1); } }); }
+    step(n);
+  }, 1200);
 }
 function step(remaining){
   if (remaining === 0){
@@ -4413,12 +4517,20 @@ function step(remaining){
     return;
   }
   const p = cur();
-  p.pos = (p.pos + 1) % PATH.length;
-  renderPips();
+  if (isSmrt()){
+    if (p.pos >= SM_DEATH){ remaining = 1; }
+    else p.pos = p.pos + 1;
+    renderPips();
+    if (p.pos === SM_DEATH){ setTimeout(() => step(0), 160); return; }
+  } else {
+    p.pos = (p.pos + 1) % PATH.length;
+    renderPips();
+  }
   setTimeout(() => step(remaining - 1), 160);
 }
 
 function resolveField(){
+  if (isSmrt()){ smResolve(); smSave(); return; }
   runEvent(FIELD_TYPE[cur().pos]);
   save();
 }
@@ -4438,16 +4550,230 @@ function runEvent(t){
 
 function nextTurn(){
   S.turn = (S.turn + 1) % S.players.length;
+  if (isSmrt()){
+    let guard = 0;
+    while (cur().frozen && guard++ < S.players.length){ cur().frozen = 0; S.turn = (S.turn + 1) % S.players.length; }
+    renderTop(); renderPips(); smHint();
+    if ($("rollHint") && !inDeath(cur())) $("rollHint").textContent = "Tapni kocko";
+    smSave();
+    return;
+  }
   renderTop(); renderPips();
   $("rollHint").textContent = "Tapni kocko";
   save();
 }
 
+
+/* ============================================================
+   PUŠČICA SMRTI — snakes & ladders board with a hardcore finale
+   ============================================================ */
+const SM_COLS = 6, SM_ROWS = 8, SM_LEN = SM_COLS * SM_ROWS;   /* 48 fields */
+const SM_DEATH = 41;                                          /* arrow of death */
+const SM_GOAL = SM_LEN - 1;                                   /* 47 = finish */
+const SM_PW = "PREGAME";
+const SM_KEY = "runda_state_smrt";
+const SM_UNLOCK = "runda_smrt_ok";
+/* boustrophedon path from bottom-left to the top row */
+const SM_PATH = [];
+for (let i = 0; i < SM_LEN; i++){
+  const row = Math.floor(i / SM_COLS), k = i % SM_COLS;
+  const col = row % 2 === 0 ? k : SM_COLS - 1 - k;
+  SM_PATH.push([SM_ROWS - 1 - row, col]);
+}
+const SM_LADDER = { 3:14, 9:20, 16:27, 25:34 };
+const SM_SNAKE  = { 22:7, 31:17, 38:24 };
+const SM_SPECIAL = {
+  0:"start", 5:"slap", 11:"bomba", 13:"zamrz", 19:"runda", 23:"menjava", 28:"fire1",
+  30:"dvoboj", 33:"slap", 36:"ruleta", 40:"menjava", [SM_DEATH]:"smrt", [SM_GOAL]:"cilj"
+};
+for (const k in SM_LADDER) SM_SPECIAL[k] = "lestev";
+for (const k in SM_SNAKE) SM_SPECIAL[k] = "kaca";
+for (let i = SM_DEATH + 1; i < SM_GOAL; i++) SM_SPECIAL[i] = "pot";
+const SM_SPREAD = ["dare","truth","pair","fire1","truth","dare","pair","truth","dare","fire1","truth","dare","pair","dare","truth","fire1","dare","truth","pair","dare","truth","dare","fire1","truth"];
+let smAt = 0;
+const SM_TYPE = SM_PATH.map((_, i) => SM_SPECIAL[i] || SM_SPREAD[smAt++ % SM_SPREAD.length]);
+Object.assign(CELL_ICON, { lestev:"🪜", kaca:"🐍", slap:"🌊", zamrz:"🥶", menjava:"🔄", smrt:"💀", pot:"☠️", cilj:"🏆" });
+Object.assign(CELL_LABEL, { lestev:"LESTEV", kaca:"KAČA", slap:"SLAP", zamrz:"ZAMRZNJEN", menjava:"MENJAVA", smrt:"SMRT", pot:"", cilj:"CILJ" });
+
+const isSmrt = () => !!(S && S.mode === "smrt");
+function smSave(){ try{ localStorage.setItem(SM_KEY, JSON.stringify(S)); }catch(e){} }
+function smLoad(){ try{ const r = localStorage.getItem(SM_KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+
+function smCenter(i){ const [r,c] = SM_PATH[i]; return [c + .5, r + .5]; }
+function smOverlay(){
+  let h = '<svg class="snl" viewBox="0 0 ' + SM_COLS + ' ' + SM_ROWS + '" preserveAspectRatio="none">';
+  for (const a in SM_LADDER){
+    const [x1,y1] = smCenter(+a), [x2,y2] = smCenter(SM_LADDER[a]);
+    const dx = x2-x1, dy = y2-y1, L = Math.hypot(dx,dy), nx = -dy/L*.13, ny = dx/L*.13;
+    h += '<g stroke="#8FE08A" stroke-width=".05" stroke-linecap="round" opacity=".85">';
+    h += '<line x1="'+(x1+nx)+'" y1="'+(y1+ny)+'" x2="'+(x2+nx)+'" y2="'+(y2+ny)+'"/>';
+    h += '<line x1="'+(x1-nx)+'" y1="'+(y1-ny)+'" x2="'+(x2-nx)+'" y2="'+(y2-ny)+'"/>';
+    const steps = Math.max(3, Math.round(L*3));
+    for (let k=1;k<steps;k++){ const t=k/steps, x=x1+dx*t, y=y1+dy*t; h += '<line x1="'+(x+nx)+'" y1="'+(y+ny)+'" x2="'+(x-nx)+'" y2="'+(y-ny)+'"/>'; }
+    h += '</g>';
+  }
+  for (const a in SM_SNAKE){
+    const [x1,y1] = smCenter(+a), [x2,y2] = smCenter(SM_SNAKE[a]);
+    const dx = x2-x1, dy = y2-y1, L = Math.hypot(dx,dy), nx = -dy/L*.45, ny = dx/L*.45;
+    const d = 'M'+x1+' '+y1+' C'+(x1+dx*.33+nx)+' '+(y1+dy*.33+ny)+' '+(x1+dx*.66-nx)+' '+(y1+dy*.66-ny)+' '+x2+' '+y2;
+    h += '<path d="'+d+'" fill="none" stroke="#2A0A06" stroke-width=".2" stroke-linecap="round" opacity=".8"/>';
+    h += '<path d="'+d+'" fill="none" stroke="#E5502F" stroke-width=".13" stroke-linecap="round" stroke-dasharray=".18 .1" opacity=".95"/>';
+    h += '<circle cx="'+x1+'" cy="'+y1+'" r=".15" fill="#E5502F"/>';
+  }
+  return h + '</svg>';
+}
+function buildBoardSmrt(){
+  const b = $("board");
+  b.className = "board smrt";
+  b.innerHTML = "";
+  SM_PATH.forEach(([r,c], i) => {
+    const t = boardType(SM_TYPE[i]);
+    const el = document.createElement("div");
+    el.className = "cell f-" + t;
+    el.style.gridRow = (r+1); el.style.gridColumn = (c+1);
+    el.dataset.i = i;
+    let inner = '<span class="cellNo">' + (i+1) + '</span>';
+    if (CELL_LABEL[t] !== undefined) inner += '<span class="ci">' + (CELL_ICON[t] || "") + '</span><span class="cl">' + (CELL_SHORT(t) || "") + '</span>';
+    el.innerHTML = inner;
+    const pips = document.createElement("div"); pips.className = "pips"; el.appendChild(pips);
+    b.appendChild(el);
+  });
+  b.insertAdjacentHTML("beforeend", smOverlay());
+  const dock = $("dieDock");
+  dock.hidden = false;
+  dock.innerHTML = '<div class="dieStage" id="dieStage"><div class="die" id="die">' + face(1)+face(2)+face(3)+face(4)+face(5)+face(6) + '</div></div><div class="rollHint" id="rollHint">Tapni kocko</div>';
+  $("dieStage").addEventListener("click", roll);
+  renderPips();
+  smHint();
+}
+function buildBoardClassic(){
+  $("board").className = "board";
+  $("dieDock").hidden = true; $("dieDock").innerHTML = "";
+}
+function inDeath(p){ return p.pos >= SM_DEATH && p.pos < SM_GOAL; }
+function smHint(){
+  const dock = $("dieDock"), p = cur();
+  if (!dock || dock.hidden) return;
+  if (inDeath(p)){
+    dock.classList.add("death");
+    dock.innerHTML = '<button class="deathBtn" id="deathGo">💀 KARTA SMRTI</button><div class="rollHint">' + esc(p.name) + ' je na poti smrti · še ' + (SM_GOAL - p.pos) + ' do cilja</div>';
+    $("deathGo").addEventListener("click", deathCard);
+  } else if (!$("die")){
+    dock.classList.remove("death");
+    dock.innerHTML = '<div class="dieStage" id="dieStage"><div class="die" id="die">' + face(1)+face(2)+face(3)+face(4)+face(5)+face(6) + '</div></div><div class="rollHint" id="rollHint">Tapni kocko</div>';
+    $("dieStage").addEventListener("click", roll);
+  } else { dock.classList.remove("death"); }
+  if (p.frozen) $("rollHint") && ($("rollHint").textContent = "🥶 " + p.name + " je zamrznjen");
+}
+
+/* evil laugh: vowel-like "ha" bursts through two formant filters, falling pitch */
+function evilLaugh(){
+  try{
+    const ac = window.__ac || (window.__ac = new (window.AudioContext || window.webkitAudioContext)());
+    if (ac.state === "suspended") ac.resume();
+    const t0 = ac.currentTime + .05;
+    const out = ac.createGain(); out.gain.value = .55; out.connect(ac.destination);
+    const f1 = ac.createBiquadFilter(); f1.type = "bandpass"; f1.frequency.value = 700; f1.Q.value = 5;
+    const f2 = ac.createBiquadFilter(); f2.type = "bandpass"; f2.frequency.value = 1150; f2.Q.value = 6;
+    f1.connect(out); f2.connect(out);
+    const dly = ac.createDelay(); dly.delayTime.value = .11; const fb = ac.createGain(); fb.gain.value = .35;
+    out.connect(dly); dly.connect(fb); fb.connect(dly); dly.connect(ac.destination);
+    const N = 7;
+    for (let k = 0; k < N; k++){
+      const st = t0 + k * .2, dur = .16, p = 175 - k * 9;
+      const o = ac.createOscillator(); o.type = "sawtooth";
+      o.frequency.setValueAtTime(p * 1.15, st); o.frequency.exponentialRampToValueAtTime(p * .8, st + dur);
+      const o2 = ac.createOscillator(); o2.type = "sawtooth"; o2.frequency.setValueAtTime(p * .5, st);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, st); g.gain.linearRampToValueAtTime(.9, st + .02); g.gain.exponentialRampToValueAtTime(.001, st + dur);
+      const nz = ac.createBufferSource(); const b = ac.createBuffer(1, ac.sampleRate * .05, ac.sampleRate); const d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random()*2-1) * (1 - i/d.length);
+      nz.buffer = b; const ng = ac.createGain(); ng.gain.value = .35;
+      o.connect(g); o2.connect(g); nz.connect(ng); ng.connect(g); g.connect(f1); g.connect(f2);
+      o.start(st); o2.start(st); nz.start(st); o.stop(st + dur + .02); o2.stop(st + dur + .02);
+    }
+    const bo = ac.createOscillator(); bo.type = "sine"; bo.frequency.setValueAtTime(90, t0); bo.frequency.exponentialRampToValueAtTime(30, t0 + 1.2);
+    const bg = ac.createGain(); bg.gain.setValueAtTime(.8, t0); bg.gain.exponentialRampToValueAtTime(.001, t0 + 1.4);
+    bo.connect(bg); bg.connect(ac.destination); bo.start(t0); bo.stop(t0 + 1.5);
+  }catch(e){}
+}
+function showSkull(then){
+  const ov = $("ov-skull");
+  ov.classList.remove("on"); void ov.offsetWidth; ov.classList.add("on");
+  evilLaugh(); buzz([200,80,200,80,400]);
+  setTimeout(() => { ov.classList.remove("on"); then && then(); }, 2400);
+}
+let msgNext = null;
+function smMsg(icon, eye, title, text, btn, next){
+  $("msgIcon").textContent = icon; $("msgEye").textContent = eye; $("msgTitle").textContent = title;
+  $("msgText").innerHTML = text; $("msg-ok").textContent = btn || "OK";
+  msgNext = next || null;
+  $("ov-msg").classList.add("on");
+}
+$("msg-ok").addEventListener("click", () => {
+  $("ov-msg").classList.remove("on");
+  const f = msgNext; msgNext = null;
+  if (f) f(); else nextTurn();
+});
+function sipTo(p, n){ p.sips += n; stDrink(p.name, n); }
+function smResolve(){
+  const p = cur(), i = p.pos, t = SM_TYPE[i];
+  if (t === "lestev"){
+    SFX.win && SFX.win(); buzz([40,40,80]);
+    smMsg("🪜", "Lestev", "GOR NA " + (SM_LADDER[i]+1) + "!", "Srečnež! Za vstopnino na lestev spij <b>1</b>.", "Spil sem 🍺", () => { sipTo(p,1); p.pos = SM_LADDER[i]; renderPips(); smSave(); nextTurn(); });
+  } else if (t === "kaca"){
+    SFX.buzzer && SFX.buzzer(); buzz([120,60,200]);
+    smMsg("🐍", "Kača", "DOL NA " + (SM_SNAKE[i]+1) + "!", "Ugriznila te je kača. Zdrsneš dol in za tolažbo spiješ <b>2</b>.", "Spil sem 🍺", () => { sipTo(p,2); p.pos = SM_SNAKE[i]; renderPips(); smSave(); nextTurn(); });
+  } else if (t === "slap"){
+    smMsg("🌊", "Vodni slap", "VSI PIJEJO!", "Ti začneš piti, vsi ostali pijejo z <b>tabo</b> in ne smejo nehati, dokler ne nehaš ti.", "Konec slapa", () => { S.players.forEach(q => sipTo(q, 2)); nextTurn(); });
+  } else if (t === "zamrz"){
+    p.frozen = 1;
+    smMsg("🥶", "Zamrznjen", "EN KROG PAVZE", "Naslednji krog ne mečeš kocke. Dokler si zamrznjen, piješ vsakič, ko kdo vrže <b>6</b>.", "Brrr", () => nextTurn());
+  } else if (t === "menjava"){
+    let lead = -1;
+    S.players.forEach((q, k) => { if (k !== S.turn && !inDeath(q) && q.pos < SM_DEATH && (lead < 0 || q.pos > S.players[lead].pos)) lead = k; });
+    if (lead < 0 || S.players[lead].pos <= p.pos){
+      smMsg("🔄", "Menjava", "NI S KOM", "Nihče ni pred tabo. Za kazen, ker si prvi, spij <b>2</b>.", "Spil sem", () => { sipTo(p,2); nextTurn(); });
+    } else {
+      const q = S.players[lead];
+      smMsg("🔄", "Menjava", "ZAMENJAJ Z: " + q.name.toUpperCase(), esc(q.name) + " je najdlje. Zamenjata mesti! " + esc(q.name) + " za jezo spije <b>1</b>.", "Zamenjaj 🔄", () => { const a = p.pos; p.pos = q.pos; q.pos = a; sipTo(q,1); renderPips(); smSave(); nextTurn(); });
+    }
+  } else if (t === "smrt" || t === "pot"){
+    showSkull(() => smMsg("💀", "Puščica smrti", "NI VEČ KOCKE", "Od zdaj naprej ne mečeš kocke. Vsak tvoj krog dobiš <b>karto smrti</b>: hardcore resnico ali izziv z <b>dvojno kaznijo</b>. Za vsako opravljeno greš 1 polje bližje cilju.", "Gremo 💀", () => nextTurn()));
+  } else if (t === "cilj"){
+    smWin();
+  } else {
+    runEvent(t);
+  }
+}
+function smWin(){
+  const p = cur();
+  confetti && confetti("#F2A93B"); SFX.win && SFX.win(); buzz([80,40,80,40,200]);
+  smMsg("🏆", "Cilj", p.name.toUpperCase() + " ZMAGA!", "Preživel" + (p.g === "f" ? "a" : "") + " je puščico smrti! Vsi ostali spijejo <b>3</b> v čast zmagovalca.", "Nazdravi 🍻", () => {
+    S.players.forEach((q, k) => { if (k !== S.turn) sipTo(q, 3); });
+    S.winner = S.turn; smSave();
+    smMsg("🎉", "Konec igre", "NOVA RUNDA?", "Lahko začnete znova ali pogledate lestvico večera.", "Nova igra", () => { try{ localStorage.removeItem(SM_KEY); }catch(e){} S = freshState(PLAYERS, PREFS.water); S.mode = "smrt"; buildBoard(); renderTop(); smSave(); });
+  });
+}
+function deathCard(){
+  if (pending) return;
+  const pools = [["fire1", CONTENT.fire1], ["truth", TOD.hot.truth], ["dare", TOD.hot.dare]];
+  const [cat, pool] = pools[rnd(pools.length)];
+  const g = cur().g;
+  let it = null;
+  for (let tries = 0; tries < 60 && !it; tries++){ const c = pool[rnd(pool.length)]; if (!c[2] || c[2] === g) it = c; }
+  if (!it) it = pool[0];
+  showCard(cat, null, { text: it[0], pen: it[1] === "ex" ? "ex" : it[1] });
+  pending.death = true;
+  $("cardCat").textContent = "💀 KARTA SMRTI";
+  $("cardCat").style.color = "#FF6A4D";
+  $("cardFront").style.color = "#FF6A4D";
+}
+
 /* ---------- card ---------- */
 let pending = null;
-function showCard(forceCat, forcedPartner){
+function showCard(forceCat, forcedPartner, forcedItem){
   const cat = forceCat || pickCategory();
-  const c = drawFrom(cat);
+  const c = forcedItem ? { cat, text: forcedItem.text, pen: forcedItem.pen } : drawFrom(cat);
+  if (isSmrt() && c.pen !== "ex") c.pen = c.pen * 2;
   let partner = null;
   if (forcedPartner !== undefined && forcedPartner !== null){
     partner = forcedPartner;
@@ -4521,8 +4847,16 @@ function closeCard(drank){
     stat(cur().name, "did");
     if (pending.partner !== null) stat(S.players[pending.partner].name, "did");
   }
+  const wasDeath = pending && pending.death;
   pending = null;
   $("ov-card").classList.remove("on");
+  if (wasDeath && isSmrt()){
+    const p = cur();
+    if (!drank){
+      p.pos = Math.min(SM_GOAL, p.pos + 1); renderPips(); smSave();
+      if (p.pos === SM_GOAL){ smWin(); return; }
+    }
+  }
   nextTurn();
 }
 
@@ -4762,7 +5096,8 @@ $("btn-lb").addEventListener("click", () => openStats());
 
 $("btn-reset").addEventListener("click", () => {
   clearTimeout(bombTimer); SFX.stopTick();
-  clearSave(); S = null;
+  if (isSmrt()){ try{ localStorage.removeItem(SM_KEY); }catch(e){} } else clearSave();
+  S = null;
   document.querySelectorAll(".ov").forEach(o => o.classList.remove("on"));
   goHub();
 });
@@ -4926,19 +5261,56 @@ function lvlTag(id){
 }
 
 /* board */
-$("go-board").addEventListener("click", () => {
+function startClassic(){
   const saved = load();
   if (saved && saved.players && saved.players.length === PLAYERS.length){
-    S = saved; S.level = PREFS.level; S.water = PREFS.water;
+    S = saved; S.level = PREFS.level; S.water = PREFS.water; S.mode = "classic";
     buildBoard(); renderTop(); show("s-board");
   } else {
-    S = freshState(PLAYERS, PREFS.water);
+    S = freshState(PLAYERS, PREFS.water); S.mode = "classic";
     show("s-starter");
     $("starterSub").style.opacity = "0";
     $("btn-starter-go").style.opacity = "0";
     runStarter();
   }
+}
+function startSmrt(){
+  const saved = smLoad();
+  if (saved && saved.players && saved.players.length === PLAYERS.length && saved.winner === undefined){
+    S = saved; S.level = PREFS.level; S.water = PREFS.water; S.mode = "smrt";
+    buildBoard(); renderTop(); show("s-board");
+  } else {
+    S = freshState(PLAYERS, PREFS.water); S.mode = "smrt";
+    show("s-starter");
+    $("starterSub").style.opacity = "0";
+    $("btn-starter-go").style.opacity = "0";
+    runStarter();
+  }
+}
+const smUnlocked = () => { try{ return localStorage.getItem(SM_UNLOCK) === "1"; }catch(e){ return false; } };
+$("go-board").addEventListener("click", () => {
+  $("pwBox").hidden = true; $("pwErr").textContent = ""; $("pwIn").value = "";
+  $("smrtLock").textContent = smUnlocked() ? "🔓" : "🔒";
+  $("ov-mode").classList.add("on");
 });
+$("mode-x").addEventListener("click", () => $("ov-mode").classList.remove("on"));
+$("mode-classic").addEventListener("click", () => { $("ov-mode").classList.remove("on"); startClassic(); });
+$("mode-smrt").addEventListener("click", () => {
+  if (smUnlocked()){ $("ov-mode").classList.remove("on"); startSmrt(); return; }
+  $("pwBox").hidden = false; setTimeout(() => $("pwIn").focus(), 50);
+});
+function pwTry(){
+  const v = $("pwIn").value.trim().toUpperCase().replace(/\s+/g, "");
+  if (v === SM_PW){
+    try{ localStorage.setItem(SM_UNLOCK, "1"); }catch(e){}
+    SFX.win && SFX.win(); buzz([40,40,80]);
+    $("ov-mode").classList.remove("on"); startSmrt();
+  } else {
+    $("pwErr").textContent = "Napačno geslo 🙅"; buzz([80,40,80]);
+  }
+}
+$("pw-go").addEventListener("click", pwTry);
+$("pwIn").addEventListener("keydown", e => { if (e.key === "Enter") pwTry(); });
 function runStarter(){
   const el = $("starterName");
   const winner = rnd(S.players.length);
