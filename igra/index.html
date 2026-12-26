@@ -2198,7 +2198,7 @@ html.dl .nyBar{display:none}
   <div class="ovInner">
     <div class="eyebrow">Runda</div>
     <h2 class="modeT">Izberi ploščo</h2>
-    <button class="modeCard" id="mode-classic"><span class="mcI">🎲</span><span><b>Runda Classic</b><small>Krog s polji, ruleta, bomba, dvoboji</small></span></button>
+    <button class="modeCard" id="mode-board-classic"><span class="mcI">🎲</span><span><b>Runda Classic</b><small>Krog s polji, ruleta, bomba, dvoboji</small></span></button>
     <button class="modeCard smrt" id="mode-polja"><span class="mcI">💀</span><span><b>Polja smrti <em>NOVO</em></b><small>Classic plošča s poljem smrti: pelje te čez vrsto hardcore kart na drugo stran</small></span><span class="mcLock lockI">🔒</span></button>
     <button class="modeCard smrt kace" id="mode-smrt"><span class="mcI">🐍</span><span><b>Kače in lestve smrti</b><small>Lestve, kače in puščica smrti pred ciljem · dvojne kazni</small></span><span class="mcLock lockI">🔒</span></button>
     <div class="pwBox" id="pwBox" hidden>
@@ -5683,7 +5683,7 @@ $("go-board").addEventListener("click", () => {
   $("ov-mode").classList.add("on");
 });
 $("mode-x").addEventListener("click", () => $("ov-mode").classList.remove("on"));
-$("mode-classic").addEventListener("click", () => { $("ov-mode").classList.remove("on"); startClassic(); });
+$("mode-board-classic").addEventListener("click", () => { $("ov-mode").classList.remove("on"); startClassic(); });
 let pwTarget = null;
 function lockedStart(fn){
   if (smUnlocked()){ $("ov-mode").classList.remove("on"); fn(); return; }
@@ -5759,6 +5759,7 @@ const MINI = [
 ];
 
 $("go-tod").addEventListener("click", () => {
+  window.TOD_RETRO = null;
   lvlTag("todLvl");
   todStep("todMode");
   show("s-tod");
@@ -5846,8 +5847,12 @@ function showTodPick(lbl, party){
 function todDraw(kind){
   const lvl = PREFS.level;
   const g = PLAYERS[T.who].g;
-  const all = TOD[lvl][kind];
-  const key = lvl + "_" + kind;
+  let all = TOD[lvl][kind], key = lvl + "_" + kind;
+  if (window.TOD_RETRO){   /* Retrospektiva 2026 uses the same flow with its own deck */
+    const useHot = lvl === "hot" && Math.random() < 0.6;
+    all = window.TOD_RETRO[kind === "truth" ? "t" : "d"][useHot ? "hot" : "zur"];
+    key = "retro_" + kind + useHot;
+  }
   for (let tries = 0; tries < all.length * 2; tries++){
     if (!T.decks[key] || !T.decks[key].length) T.decks[key] = shuffle(all.map((_,i)=>i));
     const it = all[T.decks[key].pop()];
@@ -5858,7 +5863,7 @@ function todDraw(kind){
 function showTodCard(kind){
   const it = todDraw(kind);
   const q = fmt(it[0], PLAYERS, T.who);
-  $("todCat").textContent = kind === "truth" ? "RESNICA" : "IZZIV";
+  $("todCat").textContent = (kind === "truth" ? "RESNICA" : "IZZIV") + (window.TOD_RETRO ? " · 2026" : "");
   $("todCat").className = "cat " + kind;
   $("todFor").textContent = "za " + PLAYERS[T.who].name;
   $("todQ").innerHTML = "<span>" + q + "</span>";
@@ -8084,7 +8089,9 @@ $("retroT").addEventListener("click", () => retroShow("t"));
 $("retroD").addEventListener("click", () => retroShow("d"));
 $("retroOk").addEventListener("click", () => { SFX.ding(); RT.turn++; retroNew(); });
 $("retroNo").addEventListener("click", () => { stDrink(RT.cur.name, RT.pen); SFX.glug(); RT.turn++; retroNew(); });
-$("go-retro").addEventListener("click", () => { lvlTag("retroLvl"); retroNew(); show("s-retro"); });
+$("go-retro").addEventListener("click", () => {
+  window.TOD_RETRO = RETRO; lvlTag("todLvl"); todStep("todMode"); show("s-tod");
+});
 
 /* ============================================================
    12 GROZDOV — 12 strokes of the clock, a quick task per stroke;
@@ -8093,24 +8100,24 @@ $("go-retro").addEventListener("click", () => { lvlTag("retroLvl"); retroNew(); 
 const GR_TIMES = [5, 10, 15];
 let GR_STEP = (() => { try{ return +localStorage.getItem("runda_gr_step") || 10; }catch(e){ return 10; } })();   /* seconds per stroke */
 const GR_TASKS = { zur: [
-  "Reci 3 znamke piva","Objemi soseda","Zapoj »Srečno novo leto«","Naštej 3 slovenska mesta na M","Naredi 5 počepov","Reci 2027 nazaj: 7-2-0-2",
+  "Reci 3 znamke piva","Objemi nekoga","Zapoj »Srečno novo leto«","Naštej 3 slovenska mesta na M","Naredi 5 počepov","Reci 2027 nazaj: 7-2-0-2",
   "Pokaži najbolj grdo selfie pozo","Zažvižgaj melodijo, ostali ugibajo","Daj petko vsem","Reci »Srečno« v 3 jezikih","Naštej 3 Božičkove jelene","Stoj na eni nogi in spij požirek",
   "Zaploskaj 10-krat","Reci ime vsakega v sobi","Zavpij »ŽIVIO!«","Naredi robota","Imitiraj petardo","Naštej 4 živali na K",
-  "Pokaži mišice","Reci en hit iz 2026","@X: pomežikni mu ali ji","Dotakni se tal z dlanmi","@X: povej mu ali ji kompliment","Nariši srce v zrak",
-  "Dvigni kozarec in reci zdravico","Naredi 3 sklece","@X: nasmej ga ali jo","Oponašaj Dedka Mraza: HO HO HO","Reci 3 športnike","Ti in @X zamenjata sedež"
+  "Pokaži mišice","Reci en hit iz 2026","Pomežikni nekomu","Dotakni se tal z dlanmi","Povej nekomu kompliment","Nariši srce v zrak",
+  "Dvigni kozarec in reci zdravico","Naredi 3 sklece","Nasmej nekoga","Oponašaj Dedka Mraza: HO HO HO","Reci 3 športnike","Zamenjaj sedež z nekom"
 ], hot: [
   /* tier 1: flirty */
-  ["@S: poljub na lice",1],["@S: zašepetaj mu ali ji nekaj seksi na uho",1],["@S: najbolj zapeljiv pogled, 3 sekunde",1],["@S: pošlji zračni poljub",1],
-  ["@S: objem od zadaj",1],["@S: pomaži ga ali jo po laseh",1],["@S: povej najboljši pickup line",1],["@S: poljub na roko",1],
-  ["@S: ugrizni se v ustnico in ga ali jo glej",1],["@S: reci »Pridi sem« najbolj zapeljivo",1],["@S: pomežikni in pošlji 😘",1],["@S: kompliment o telesu",1],
+  ["Poljubi nekoga na lice",1],["Zašepetaj nekomu nekaj seksi na uho",1],["Nekomu pošlji najbolj zapeljiv pogled",1],["Pošlji nekomu zračni poljub",1],
+  ["Objemi nekoga od zadaj",1],["Pomaži nekoga po laseh",1],["Povej nekomu najboljši pickup line",1],["Poljubi nekoga na roko",1],
+  ["Ugrizni se v ustnico in glej nekoga",1],["Reci nekomu »Pridi sem« najbolj zapeljivo",1],["Pomežikni nekomu in mu pošlji 😘",1],["Daj nekomu kompliment o telesu",1],
   /* tier 2: hot */
-  ["@S: poljub na vrat",2],["@S: sedi mu ali ji v naročje",2],["@S: masaža ramen",2],["Sleci en kos oblačila",2],
-  ["@S: twerk zanj ali zanjo",2],["@S: poljub na ramo",2],["@S: zašepetaj, kaj bi z njim ali njo počel{|a}",2],["@S: poliži si ustnice in pomežikni",2],
-  ["@S: poljub na čelo, nos in lice",2],["Pokaži svojo najbolj seksi pozo",2],["Pošlji 😈 zadnji simpatiji",2],["@S: poljub na lice, ki traja 3 sekunde",2],
-  /* tier 3: spicy (only if both are in, otherwise the grape stays) */
-  ["@S: poljub na usta (če sta oba za)",3],["@S: francoski poljub (če sta oba za)",3],["@S: lap dance",3],["@S: rahlo ga ali jo ugrizni v uho",3],
-  ["Sleci 2 kosa oblačila",3],["Pošlji simpatiji »Pridi k meni 😏«",3],["Poljubi nekoga po svoji izbiri na usta",3],["Poljubi vse v sobi na lice",3],
-  ["@S ti sede v naročje do konca kroga",3],["@S: poljub, ki traja 5 sekund (če sta oba za)",3],["Sleci majico ali puli",3],["@S: poljub na trebuh (če sta oba za)",3]
+  ["Poljubi nekoga na vrat",2],["Sedi nekomu v naročje",2],["Masiraj nekomu ramena",2],["Sleci en kos oblačila",2],
+  ["Twerkaj nekomu",2],["Poljubi nekoga na ramo",2],["Zašepetaj nekomu, kaj bi z njim počel{|a}",2],["Poliži si ustnice in pomežikni nekomu",2],
+  ["Poljubi nekoga na čelo, nos in lice",2],["Pokaži svojo najbolj seksi pozo",2],["Pošlji 😈 zadnji simpatiji",2],["Poljubi nekoga na lice, 3 sekunde",2],
+  /* tier 3: spicy (if nobody is in, the grape stays) */
+  ["Poljubi nekoga na usta",3],["Francoski poljub z nekom",3],["Lap dance za nekoga",3],["Rahlo ugrizni nekoga v uho",3],
+  ["Sleci 2 kosa oblačila",3],["Pošlji simpatiji »Pridi k meni 😏«",3],["Poljubi nekoga na usta, 5 sekund",3],["Poljubi vse v sobi na lice",3],
+  ["Nekdo ti sede v naročje do konca kroga",3],["Poljubi nekoga na vrat, 5 sekund",3],["Sleci majico ali puli",3],["Poljubi nekoga na trebuh",3]
 ]};
 const GR_OUT = { zur: [
   "🍻 Vsi pijejo 1","👉 Izberi, kdo pije 2","😇 Varen si","⬅️ Levi sosed pije 1","➡️ Desni sosed pije 1","🥂 Nazdravi z nekom, oba pijeta 1",
@@ -8160,7 +8167,7 @@ function grPlay(){
     '<div class="grBar"><i id="grBarI"></i></div>' +
     '<div class="grRow" id="grRow">' + Array(12).fill("<i>🍇</i>").join("") + '</div>' +
     '</div><button class="btn yes" id="grOk" disabled style="font-size:1.25rem;padding:20px">✅ NAREJENO</button>' +
-    '<div class="nyHint">Ostali so sodniki: tapnite šele, ko je izziv res narejen.</div>');
+    '<div class="nyHint">Ostali so sodniki: tapnite šele, ko je izziv res narejen.' + (hot() ? ' Če nihče ni za, grozd ostane.' : '') + '</div>');
   $("grOk").addEventListener("click", () => {
     if (GR.idx < 0 || GR.ate[GR.idx] !== undefined) return;
     GR.ate[GR.idx] = true; SFX.pop(); vibOnly(40);
@@ -8276,7 +8283,7 @@ TUTS.napo = [
   { art: emj("🫵", "#9A63DB"), t: "Kdo bo prvi?", x: "Vmes pridejo vprašanja »Kdo bo v 2027 prvi …«. Na ZDAJ vsi pokažete na nekoga, največ glasov pije 2." }
 ];
 TUTS.retro = [
-  { art: emj("⏪", "#2C8FB8"), t: "Retrospektiva 2026", x: "Resnica ali izziv, samo o tvojem letu 2026: najbolj nerodni trenutki, najboljši žuri, slike iz galerije …" },
+  { art: emj("⏪", "#2C8FB8"), t: "Retrospektiva 2026", x: "Resnica ali izziv, samo o tvojem letu 2026. Kdo je na vrsti, izberete klasično v krogu ali z mini igrami (steklenička, mina, kolo imen …)." },
   { art: emj("🍺", "#F2A93B"), t: "Naredi ali pij", x: "Vsaka kartica ima kazen. Če rečeš pas, popiješ toliko požirkov, kot piše." }
 ];
 window.__NY = { HD, GR, grStroke, nyParty };   /* debug hooks */
