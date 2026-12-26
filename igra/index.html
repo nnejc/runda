@@ -1587,6 +1587,9 @@ html.dl .nyBar{display:none}
 .grGrid button.sour{background:#1A0F08;color:#FF5A3C;font-size:.7rem}
 .grGrid button.flip{animation:grFlip .4s}
 @keyframes grFlip{from{transform:rotateY(90deg)}to{transform:none}}
+.grTimes{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-weight:900;font-size:.85rem;color:var(--cream)}
+.grTimes button{min-width:64px;padding:10px 12px;border-radius:14px;border:3px solid var(--ink);background:var(--surface);color:var(--cream);font-weight:900;box-shadow:0 3px 0 var(--ink)}
+.grTimes button.on{background:#FFD27A;color:var(--ink)}
 .grWho{text-align:center;font-weight:900;color:var(--cream)}
 .grWho b{font-family:var(--display);font-weight:400;font-size:1.4rem;color:#FFD27A}
 </style>
@@ -7606,6 +7609,13 @@ const now = () => Date.now() + NY_SHIFT;
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const gf = (t, p) => String(t).replace(/\{([^{}|]*)\|([^{}]*)\}/g, (_, m, f) => p && p.g === "f" ? f : m);
 const hot = () => PREFS.level === "hot";
+/* @X = another player, @S = another player of the opposite gender (falls back to anyone) */
+function tok(t, p){
+  const others = PLAYERS.filter(q => q !== p && q.name !== (p && p.name));
+  const opp = others.filter(q => q.g && p && q.g !== p.g);
+  const nm = list => "<b>" + esc((pick(list.length ? list : others.length ? others : PLAYERS) || {name:"nekdo"}).name) + "</b>";
+  return esc(t).replace(/@S/g, () => nm(opp)).replace(/@X/g, () => nm(others));
+}
 const pad = n => String(n).padStart(2, "0");
 
 /* ---------- tiny audio: church bell + firework pops ---------- */
@@ -7921,23 +7931,31 @@ $("go-heads").addEventListener("click", () => { lvlTag("hdLvl"); hdRenderCats();
    ============================================================ */
 const NAPO = {
   me: { zur: [
-    "bo končno {nehal|nehala} zamujati","bo {šel|šla} živet v tujino","bo {dobil|dobila} novo službo in {dal|dala} odpoved šefu v obraz","bo {shujšal|shujšala} 10 kil in to vsem povedal{|a}",
-    "bo {zaljubljen|zaljubljena} do ušes","bo {zadel|zadela} na lotu (in nam nič {dal|dala})","bo {pretekel|pretekla} polmaraton","bo vsaj enkrat {zaspal|zaspala} na žuru pred polnočjo",
-    "bo {pozabil|pozabila} rojstni dan najboljšega prijatelja","bo {kupil|kupila} avto, ki si ga ne more privoščiti","bo {postal|postala} viralen na TikToku","bo {imel|imela} prvega otroka",
-    "bo {naredil|naredila} izpit v prvem roku","bo {izgubil|izgubila} telefon vsaj dvakrat","bo {šel|šla} na Ibizo in se ne bo spomnil{|a} ničesar","bo {začel|začela} hoditi v fitnes … za en teden",
-    "bo {dobil|dobila} tatu, ki ga bo obžaloval{|a}","bo {pustil|pustila} alkohol za cel mesec","bo {nastopil|nastopila} na televiziji","bo {ostal|ostala} {samski|samska} celo leto",
-    "bo {spil|spila} manj kot v 2026 (ja, seveda)","bo {zaročen|zaročena}","bo {odprl|odprla} svoje podjetje","bo {spoznal|spoznala} slavno osebo",
-    "bo {pobegnil|pobegnila} z žura brez slovesa vsaj 5-krat","bo {zbral|zbrala} pogum in {napisal|napisala} simpatiji","bo {zamudil|zamudila} letalo","bo {jokal|jokala} na poroki"
+    "bo ob 4h zjutraj {pijan|pijana} {poklical|poklicala} mamo in ji {izjavil|izjavila} ljubezen","bo vsaj enkrat {zaspal|zaspala} v kadi","bo {zapravil|zapravila} celo plačo v enem vikendu",
+    "bo {dobil|dobila} prepoved vstopa v en lokal","bo {pozabil|pozabila}, kje je {parkiral|parkirala}, in {prijavil|prijavila} krajo avta","bo na žuru {izgubil|izgubila} čevelj in {šel|šla} domov {bos|bosa}",
+    "bo {imel|imela} mačka, ki bo trajal 3 dni","bo {postal|postala} meme na TikToku","bo {obljubil|obljubila} »ne pijem več« vsaj 10-krat",
+    "bo {šel|šla} na Ibizo in se {vrnil|vrnila} s tatujem, ki ga ne razume","bo {padel|padla} na plesišču pred celim klubom","bo ob 3h {objavil|objavila} story in ga zjutraj v paniki {izbrisal|izbrisala}",
+    "bo {zmagal|zmagala} v RUNDI več kot vsi ostali skupaj","bo {zaspal|zaspala} na svojem rojstnem dnevu","bo ob 3h zjutraj na Temu {kupil|kupila} nekaj popolnoma nepotrebnega",
+    "bo {šel|šla} v fitnes 2. januarja in nikoli več","bo {začel|začela} biznis, ki bo zdržal 2 tedna","bo {izgubil|izgubila} ključe od stanovanja vsaj 3-krat",
+    "bo {prišel|prišla} na izpit še {pijan|pijana} od prejšnjega večera","bo s poroke prijatelja {pobegnil|pobegnila} na kebab","bo {spil|spila} ex na mizi in {padel|padla} z nje",
+    "bo {zamudil|zamudila} na lasten rojstni dan","bo ljubezen svojega življenja {spoznal|spoznala} na veselici","bo na stavnici {zadel|zadela} 500 € in vse {zapravil|zapravila} isti večer",
+    "bo za taksi domov {plačal|plačala} 80 €","bo na karaokah {spravil|spravila} celo sobo do solz","bo {poročen|poročena} pred vsemi tukaj",
+    "bo {šel|šla} na »samo eno pijačo« in {prišel|prišla} domov ob 7h","bo {ostal|ostala} {zaklenjen|zaklenjena} zunaj stanovanja v pižami","bo {postal|postala} vegan za točno en teden",
+    "bo {dolžan|dolžna} denar vsem v tej sobi","bo {posvojil|posvojila} psa, ki bo pametnejši od {njega|nje}","bo na morju {izgorel|izgorela} kot rak",
+    "bo {dobil|dobila} vsaj 5 kazni za parkiranje","bo {jokal|jokala} na tuji poroki bolj kot nevesta","bo na Wolt {zapravil|zapravila} več kot za najemnino",
+    "bo {prespal|prespala} celo novoletno noč 2027","bo {nosil|nosila} isto majico na treh žurih zapored, pa nihče ne bo opazil","bo {imel|imela} več kot 10k sledilcev",
+    "bo {pozabil|pozabila} ime nekoga iz te sobe","bo v tujini {izgubil|izgubila} potni list","bo {organiziral|organizirala} žur, na katerega bo prišla policija"
   ], hot: [
-    "bo {imel|imela} one night stand s tujcem","bo {poljubil|poljubila} nekoga iz te sobe","se bo vrnil{|a} k bivši ljubezni","bo {imel|imela} skrivno razmerje",
-    "bo {preizkusil|preizkusila} trojček","bo {imel|imela} seks na javnem mestu","bo {poslal|poslala} golo fotko napačni osebi","bo {imel|imela} 3 različne partnerje",
-    "bo {zaljubljen|zaljubljena} v nekoga iz te sobe","bo {spal|spala} z nekom, ki ga {je spoznal|je spoznala} na Tinderju","bo {dobil|dobila} ljubček na vratu pred pomembnim sestankom","bo {kupil|kupila} seks igračko … in jo uporabil{|a}"
-  ]},
-  first: { zur: [
-    "se poročil","šel živet v tujino","dobil otroka","postal milijonar","prišel v zapor za eno noč","se preselil nazaj k staršem","shujšal 10 kil","postal slaven",
-    "zbolel za mačko 1. januarja","prelomil novoletno zaobljubo","dobil psa","kupil stanovanje","pustil faks ali službo","šel na potovanje okoli sveta","postal vegetarijanec","ga spil na poroki"
-  ], hot: [
-    "imel trojček","šel na zmenek s Tinderja","poslal golo fotko","prespal pri tujcu","se vrnil k bivši","imel seks v avtu","bil ujet pri šlatanju","zapeljal šefa ali profesorja"
+    "bo pred koncem januarja {poljubil|poljubila} nekoga iz te sobe","bo na morju {imel|imela} one night stand","se bo spet {vrnil|vrnila} k bivši ljubezni",
+    "bo {imel|imela} skrivno zvezo, za katero bomo izvedeli zadnji","bo partnerja {spoznal|spoznala} na Tinderju in vsem {lagal|lagala}, da v knjižnici","bo spicy fotko {poslal|poslala} napačni osebi",
+    "bo {zaljubljen|zaljubljena} v nekoga iz te sobe","bo {imel|imela} več zmenkov kot vsi tukaj skupaj","bo {ujet|ujeta} pri šlatanju na javnem mestu",
+    "bo {imel|imela} seks na plaži","bo {preizkusil|preizkusila} lisice (in ne pri policiji)","bo {šel|šla} na zmenek z dvema osebama v istem tednu",
+    "se bo {zbudil|zbudila} pri nekom, čigar imena ne bo {vedel|vedela}","bo {dobil|dobila} ljubček na vratu tik pred družinskim kosilom","bo {flirtal|flirtala} s šefom ali profesorjem in to bo delovalo",
+    "bo {imel|imela} poletno romanco, ki bo trajala točno 3 dni","bo na isti zabavi {poljubil|poljubila} dve osebi","bo {kupil|kupila} seks igračko in jo po nesreči {pokazal|pokazala} mami",
+    "bo {šel|šla} na zmenek z bivšo simpatijo prijatelja","bo {imel|imela} najbolj divjo noč svojega življenja","bo z natakarjem ali natakarico {flirtal|flirtala} za pijačo zastonj",
+    "bo prvi v družbi {zaročen|zaročena}","bo celo leto skrivaj {zatreskan|zatreskana} v nekoga iz te sobe","bo po žuru {pristal|pristala} v postelji z bivšo ljubeznijo",
+    "bo za rojstni dan nekomu {zaplesal|zaplesala} striptiz","bo {preizkusil|preizkusila} trojček","bo {imel|imela} seks v avtu, pa ga bo prekinila policija",
+    "bo {imel|imela} zmenek z nekom 10 let starejšim","bo {ujet|ujeta} pri sextingu sredi predavanja ali sestanka","bo {poslal|poslala} »pridi k meni 😏« ob 2h zjutraj"
   ]}
 };
 const NP = { turn: 0, deck: {}, state: "" };
@@ -7948,9 +7966,9 @@ function napoNext(){
   card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
   $("napoCount").className = "nyCount"; $("napoPick").hidden = true; $("napoMsg").innerHTML = "";
   $("napoNext").hidden = true;
-  const useHot = lvl === "hot" && Math.random() < 0.5;
-  if (Math.random() < 0.3){
-    const q = npDeck("f" + useHot, NAPO.first[useHot ? "hot" : "zur"]);
+  const useHot = lvl === "hot" && Math.random() < 0.6;
+  if (Math.random() < 0.4){
+    const q = npDeck("f" + useHot, WHO[useHot ? "hot" : "zur"].filter(x => !/prvi|največ|politik/.test(x)));
     $("napoLead").textContent = "🔮 Kdo bo v 2027 prvi …";
     $("napoQ").textContent = q + "?";
     $("napoAct").innerHTML = '<button class="btn" id="napoGo" style="width:100%">Odštevaj</button><div class="nyHint" style="margin-top:8px">Na "ZDAJ" vsi pokažete na nekoga. Največ glasov pije 2.</div>';
@@ -7980,8 +7998,8 @@ function napoNext(){
     });
     $("napoNo").addEventListener("click", () => {
       $("napoAct").innerHTML = ""; SFX.sting();
-      $("napoMsg").innerHTML = esc(p.name) + gf(" je {rešen|rešena}! Zdaj pokaže na nekoga, ki mu bo to v 2027 <b>res</b> uspelo. Ta pije 1.", p);
-      drinkPick("napoPick", "Na koga je pokazal?", 1, true); $("napoPick").hidden = false; $("napoNext").hidden = false;
+      $("napoMsg").innerHTML = "😅 " + esc(p.name) + gf(" je {rešen|rešena}, nihče ne pije.", p);
+      $("napoNext").hidden = false;
     });
   }
 }
@@ -7993,25 +8011,52 @@ $("go-napo").addEventListener("click", () => { lvlTag("napoLvl"); napoNext(); sh
    ============================================================ */
 const RETRO = {
   t: { zur: [
-    ["Najbolj nerodna stvar, ki si jo {naredil|naredila} v 2026?", 2],["Kdo te je v 2026 najbolj razočaral?", 2],["Kateri dan v 2026 bi rad{|a} še enkrat doživel{|a}?", 1],
-    ["Koliko denarja si v 2026 {zapravil|zapravila} za žure? Bodi {iskren|iskrena}.", 2],["Koga bi {izbrisal|izbrisala} iz svojega 2026?", 3],["Najhujša mačka v 2026: kje in zakaj?", 1],
-    ["Česa se v 2026 najbolj sramuješ?", 3],["Kaj je bila tvoja najslabša odločitev v 2026?", 2],["Kateri novoletni sklep za 2026 si {prelomil|prelomila} najhitreje?", 1],
-    ["S kom v tej sobi si v 2026 preživel{|a} največ časa?", 1],["Kdaj si v 2026 nazadnje jokal{|a} in zakaj?", 2],["Najboljši žur v 2026: kje je bil?", 1],
-    ["Komu si v 2026 lagal{|a}, pa še zdaj ne ve?", 3],["Kaj ti je v 2026 uspelo, pa tega nihče ne ve?", 1],["Najbolj čudna stvar, ki si jo {pojedel|pojedla} v 2026?", 1],
-    ["Komu iz te sobe se moraš opravičiti za nekaj iz 2026?", 2],["Kaj je bila tvoja najdražja neumnost v 2026?", 2],["Kaj bi tvoj 2026 jaz rekel tvojemu 2027 jazu?", 1]
+    ["Kdo v tej sobi je bil v 2026 najslabši prijatelj? Zakaj?",3],["Najbolj neumna stvar, ki si jo v 2026 {kupil|kupila} pijan{|a}?",2],
+    ["Katera pesem je bila tvoj najbolj sramoten hit 2026 na Spotifyju?",2],["Komu v tej sobi si v 2026 {lagal|lagala}? O čem?",3],
+    ["Koga si v 2026 {ghostal|ghostala} ali kdo je ghostal tebe?",3],["@X te posluša: kaj si v 2026 mislil{|a} o njem ali njej, pa nisi {povedal|povedala}?",3],
+    ["Kdaj si v 2026 nazadnje {jokal|jokala}? Zakaj?",2],["Pri čem so te starši v 2026 ujeli, da te je bilo najbolj sram?",3],
+    ["Katero sporočilo iz 2026 bi najraje {izbrisal|izbrisala}?",3],["Najhujša stvar, ki si jo {naredil|naredila} na veselici v 2026?",2],
+    ["Kaj si v 2026 {rekel|rekla} staršem, da delaš, ko si bil{|a} v resnici na žuru?",2],["Koliko si {zapravil|zapravila} za žure v 2026? Številka!",2],
+    ["Kdo je bil v 2026 najbolj zabaven v tej družbi in kdo najbolj dolgočasen?",4],["Najhujša mačka 2026: kdaj in po čem?",1],
+    ["Najslabša odločitev, ki si jo {sprejel|sprejela} v 2026?",2],["Katero novoletno zaobljubo za 2026 si {prelomil|prelomila} že januarja?",1],
+    ["Kaj si v 2026 {googlal|googlala}, pa te je zdaj sram?",3],["Najbolj nerodna situacija, v kateri si se {znašel|znašla} na žuru v 2026?",3],
+    ["Si se v 2026 {delal|delala} bolan{|a}, da ti ni bilo treba nekam iti? Kam?",2],["Komu iz te sobe se moraš opravičiti za nekaj iz 2026?",3],
+    ["Kateri dan iz 2026 bi najraje {izbrisal|izbrisala} iz spomina?",2],["Si v 2026 {bral|brala} tuja sporočila? Čigava?",3],
+    ["Kdo ti je bil v 2026 najbolj nadležen? Ime!",3],["Katero aplikacijo si v 2026 najbolj {uporabljal|uporabljala} in te je sram priznati?",2],
+    ["Si v 2026 {pozabil|pozabila} rojstni dan nekoga iz te sobe?",2],["Kaj je najbolj neumna stvar, ki si jo v 2026 {rekel|rekla} profesorju ali šefu?",2]
   ], hot: [
-    ["S koliko osebami si se v 2026 poljubljal{|a}?", 3],["Najbolj vroča noč v 2026: s kom in kje?", 3],["Si v 2026 komu {poslal|poslala} golo fotko?", 2],
-    ["Koga iz te sobe bi v 2026 najraje poljubil{|a}?", 3],["Najbolj sramoten zmenek v 2026?", 2],["Si se v 2026 kdaj zbudil{|a} pri nekom, ki se ga ne spomniš?", 3],
-    ["Si v 2026 pisal{|a} bivšemu ali bivši sredi noči?", 2],["Najbolj divja fantazija, ki jo želiš uresničiti v 2027?", 3]
+    ["Kdo v tej sobi je bil v 2026 najbolj privlačen? Samo ime.",4],["Koliko ljudi si {poljubil|poljubila} v 2026? Številka.",3],
+    ["Na koliko zmenkih si {bil|bila} v 2026?",2],["S kom si v 2026 {flirtal|flirtala}, pa ne bi smel{|a}?",4],
+    ["Si v 2026 pijan{|a} {pisal|pisala} bivši ljubezni? Kaj?",3],["Zaradi koga si imel{|a} v 2026 metuljčke v trebuhu? Začetnica.",3],
+    ["Najbolj nora zmenkarska zgodba 2026?",3],["Si v 2026 {sanjal|sanjala} o nekom iz te sobe?",5],
+    ["Si v 2026 {imel|imela} simpatijo do nekoga iz te družbe?",5],["Najbolj drzno sporočilo, ki si ga v 2026 {napisal|napisala} simpatiji?",4],
+    ["Kolikokrat si v 2026 {stalkal|stalkala} bivšo ljubezen na Instagramu?",3],["Najslabši poljub 2026: kje? (brez imena)",3],
+    ["Si v 2026 {poljubil|poljubila} nekoga in to takoj {obžaloval|obžalovala}?",3],["Si v 2026 {poslal|poslala} spicy selfie? Komu?",4],
+    ["Si se v 2026 kdaj zbudil{|a} pri nekom in se ne spomniš, kako si {prišel|prišla} tja?",4],["Ti in @S: kaj si si mislil{|a} o njem ali njej, ko sta se spoznala?",3],
+    ["Najbolj vroča noč 2026: kje je bila? (brez imen)",4],["Kdo ti je bil v 2026 všeč, pa tega nikoli ni izvedel? Začetnica.",4],
+    ["Najbolj divja stvar, ki si jo v 2026 {naredil|naredila} iz poželenja?",4],["Komu iz te sobe bi dal{|a} polnočni poljub? Ime.",5],
+    ["Kaj ti je bilo v 2026 pri {punci|fantu} najbolj seksi?",3],["Kdo te je v 2026 nazadnje {poljubil|poljubila}? Brez imena, samo kje.",3]
   ]},
   d: { zur: [
-    ["Pokaži vsem zadnjo sliko iz galerije iz 2026.", 2],["Preberi na glas zadnje sporočilo, ki si ga {poslal|poslala}.", 2],["Odigraj svoj 2026 v 30 sekundah brez besed. Ostali ugibajo.", 1],
-    ["Pokliči nekoga in mu zaželi srečno 2027 v stilu Dedka Mraza.", 2],["Pokaži svoj čas zaslona za ta teden.", 1],["Imitiraj nekoga iz te sobe, kakšen je bil v 2026.", 1],
-    ["Objavi story »Moj 2026 v eni besedi: …«, besedo izberejo ostali.", 3],["Pokaži zadnjih 5 iskanj na Googlu.", 2],["Zapoj refren najbolj poslušane pesmi tvojega 2026.", 1],
-    ["Napiši sporočilo osebi, s katero se v 2026 nisi slišal{|a}: »Srečno 2027! 🎆«", 2],["Nazdravi vsakemu posebej in mu povej eno stvar, ki si jo cenil{|a} v 2026.", 1]
+    ["Pokaži zadnjo fotko iz galerije. Brez pojasnjevanja.",3],["Pokaži 3 najbolj nerodne slike iz 2026 v svoji galeriji.",3],
+    ["Koga imitiraš? @X, kakšen je bil v 2026. Ostali ocenijo od 1 do 10.",2],["@X ti napiše story »Moj 2026 v eni besedi: …«. Objaviš ga.",4],
+    ["Pokliči nekoga iz imenika in mu zapoj »Srečno novo leto«.",4],["Pošlji mami »Hvala za 2026, {ponosen|ponosna} sem nate ❤️«. Brez razlage.",3],
+    ["Zapoj refren svoje najbolj poslušane pesmi 2026.",2],["Pokaži svoj čas zaslona za ta teden. Ostali komentirajo.",2],
+    ["Povej vsakemu v sobi en najboljši trenutek z njim iz 2026.",2],["Odigraj svoj 2026 v 20 sekundah brez besed. Ostali ugibajo.",2],
+    ["Pošlji »Srečno 2027 🎆« osebi, s katero se v 2026 nisi slišal{|a}. Pokaži odgovor.",4],["@X dobi tvoj telefon za 30 sekund in brska po tvojih slikah iz decembra.",4],
+    ["Do naslednjega kroga govoriš kot novoletni napovedovalec na TV.",2],["Pokaži najbolj sramoten posnetek zaslona iz 2026.",3],
+    ["Povej najbolj smešno zgodbo 2026. Če se nihče ne zasmeje, piješ.",2],["Ti in @X: odigrajta najbolj nerodno situacijo, ki sta jo doživela v 2026.",2],
+    ["Preberi na glas zadnje sporočilo, ki si ga {poslal|poslala}.",3],["@X ti izbere pesem iz 2026. Zapoj refren.",3]
   ], hot: [
-    ["Pokaži zadnjo sliko, ki je ne bi pokazal{|a} mami.", 3],["Pošlji »Pogrešam te 😏« zadnji osebi, ki si jo poljubil{|a}.", 3],
-    ["Ples v naročju osebi na tvoji levi, 20 sekund.", 2],["Pokaži vsem svoj zadnji pogovor s simpatijo.", 3],["Poljubi na lice osebo, ki ti je v 2026 bila najbolj všeč.", 2]
+    ["Pošlji zadnji osebi, ki si jo {poljubil|poljubila} v 2026: »Pogrešam te 😏«.",5],["Poljub na lice za najlepši trenutek 2026. Prejemnik: @S. Če noče, pijeta oba.",3],
+    ["@S nastavi uho. Zašepetaj, kaj bi rad{|a} z njim ali njo počel{|a} v 2027.",3],["Ti in @S: 30 sekund počasnega plesa, kot ob polnoči. Če nista oba za, pijeta oba.",4],
+    ["Pokaži najbolj seksi sliko, ki si jo {posnel|posnela} v 2026.",4],["Pošlji simpatiji »Je tvoj prvi poljub 2027 že rezerviran? 😉« in pokaži odgovor.",5],
+    ["Ti in @S: polnočni poljub na lice, ostali odštevajo od 10.",3],["Tvoj stol do naslednjega kroga je @S (v naročju). Samo, če sta oba za.",4],
+    ["Pokaži zadnje sporočilo, ki ti ga je v 2026 {poslal|poslala} simpatija.",5],["@S dobi 30 sekund masaže ramen. Od tebe.",3],
+    ["Pošlji bivši ljubezni iz 2026 »Hvala za vse ✌️«.",5],["Ti in @S: selfie kot par na silvestrovo. Pokaži vsem.",3],
+    ["Glej v oči: @S. Povej, kaj ti je bilo pri njem ali njej v 2026 najbolj privlačno.",3],["Lap dance, 15 sekund. Prejemnik: @S. Samo, če sta oba za.",4],
+    ["Poljub na vrat. Prejemnik: @S. Samo, če sta oba za.",4],["Zapleši 20 sekund tako, kot si plesal{|a} za simpatijo v 2026.",3],
+    ["@S nastavi uho. Zašepetaj najbolj spicy stvar, ki si jo doživel{|a} v 2026.",4],["Ti in @S: 20 sekund v oči, obraza 10 cm narazen. Kdor se prvi umakne, pije 3.",3]
   ]}
 };
 const RT = { turn: 0, deck: {}, pen: 1, cur: null };
@@ -8024,12 +8069,12 @@ function retroNew(){
   $("retroPick").hidden = false; $("retroDo").hidden = true;
 }
 function retroShow(kind){
-  const useHot = hot() && Math.random() < 0.5, key = kind + useHot;
+  const useHot = hot() && Math.random() < 0.6, key = kind + useHot;
   if (!RT.deck[key] || !RT.deck[key].length) RT.deck[key] = shuffle(RETRO[kind][useHot ? "hot" : "zur"].slice());
   const [q, pen] = RT.deck[key].pop();
   RT.pen = useHot ? pen + 1 : pen;
   $("retroLead").textContent = kind === "t" ? "🗣️ Resnica · 2026" : "🔥 Izziv · 2026";
-  $("retroQ").textContent = gf(q, RT.cur);
+  $("retroQ").innerHTML = "<span>" + tok(gf(q, RT.cur), RT.cur) + "</span>";
   $("retroPen").textContent = "Pas = " + RT.pen + " " + (RT.pen === 1 ? "požirek" : RT.pen < 5 ? "požirki" : "požirkov");
   $("retroNo").textContent = "🍺 Pijem " + RT.pen;
   $("retroOk").textContent = RT.cur.g === "f" ? "✓ Naredila" : "✓ Naredil";
@@ -8045,22 +8090,34 @@ $("go-retro").addEventListener("click", () => { lvlTag("retroLvl"); retroNew(); 
    12 GROZDOV — 12 strokes of the clock, a quick task per stroke;
    whoever ends with the most grapes opens the sour-grape finale
    ============================================================ */
-const GR_STEP = 6;   /* seconds per stroke */
+const GR_TIMES = [5, 10, 15];
+let GR_STEP = (() => { try{ return +localStorage.getItem("runda_gr_step") || 10; }catch(e){ return 10; } })();   /* seconds per stroke */
 const GR_TASKS = { zur: [
   "Reci 3 znamke piva","Objemi soseda","Zapoj »Srečno novo leto«","Naštej 3 slovenska mesta na M","Naredi 5 počepov","Reci 2027 nazaj: 7-2-0-2",
-  "Pokaži najbolj grdo selfie pozo","Zažvižgaj","Daj petko vsem","Reci »Srečno« v 3 jezikih","Naštej 3 Božičkove jelene","Stoj na eni nogi",
+  "Pokaži najbolj grdo selfie pozo","Zažvižgaj melodijo, ostali ugibajo","Daj petko vsem","Reci »Srečno« v 3 jezikih","Naštej 3 Božičkove jelene","Stoj na eni nogi in spij požirek",
   "Zaploskaj 10-krat","Reci ime vsakega v sobi","Zavpij »ŽIVIO!«","Naredi robota","Imitiraj petardo","Naštej 4 živali na K",
-  "Pokaži mišice","Reci en hit iz 2026","Pomežikni nekomu","Dotakni se tal","Reci 3 stvari, ki jih imaš rad{|a}","Nariši srce v zrak",
-  "Reci najboljši kebab v mestu","Dvigni kozarec in reci zdravico","Naredi 3 sklece","Nasmej nekoga","Oponašaj Dedka Mraza: HO HO HO","Reci 3 športnike"
+  "Pokaži mišice","Reci en hit iz 2026","@X: pomežikni mu ali ji","Dotakni se tal z dlanmi","@X: povej mu ali ji kompliment","Nariši srce v zrak",
+  "Dvigni kozarec in reci zdravico","Naredi 3 sklece","@X: nasmej ga ali jo","Oponašaj Dedka Mraza: HO HO HO","Reci 3 športnike","Ti in @X zamenjata sedež"
 ], hot: [
-  "Poljub na lice osebi na levi","Šepni nekomu nekaj seksi","Pokaži svoj najbolj seksi pogled","Sleci en kos oblačila (lahko nogavico)","Masiraj ramena sosedu",
-  "Pošlji 😘 zadnjemu kontaktu","Ugrizni se v ustnico seksi","Reci »Pridi sem« zapeljivo","Pomaži nekoga po laseh","Naredi twerk 3 sekunde"
+  /* tier 1: flirty */
+  ["@S: poljub na lice",1],["@S: zašepetaj mu ali ji nekaj seksi na uho",1],["@S: najbolj zapeljiv pogled, 3 sekunde",1],["@S: pošlji zračni poljub",1],
+  ["@S: objem od zadaj",1],["@S: pomaži ga ali jo po laseh",1],["@S: povej najboljši pickup line",1],["@S: poljub na roko",1],
+  ["@S: ugrizni se v ustnico in ga ali jo glej",1],["@S: reci »Pridi sem« najbolj zapeljivo",1],["@S: pomežikni in pošlji 😘",1],["@S: kompliment o telesu",1],
+  /* tier 2: hot */
+  ["@S: poljub na vrat",2],["@S: sedi mu ali ji v naročje",2],["@S: masaža ramen",2],["Sleci en kos oblačila",2],
+  ["@S: twerk zanj ali zanjo",2],["@S: poljub na ramo",2],["@S: zašepetaj, kaj bi z njim ali njo počel{|a}",2],["@S: poliži si ustnice in pomežikni",2],
+  ["@S: poljub na čelo, nos in lice",2],["Pokaži svojo najbolj seksi pozo",2],["Pošlji 😈 zadnji simpatiji",2],["@S: poljub na lice, ki traja 3 sekunde",2],
+  /* tier 3: spicy (only if both are in, otherwise the grape stays) */
+  ["@S: poljub na usta (če sta oba za)",3],["@S: francoski poljub (če sta oba za)",3],["@S: lap dance",3],["@S: rahlo ga ali jo ugrizni v uho",3],
+  ["Sleci 2 kosa oblačila",3],["Pošlji simpatiji »Pridi k meni 😏«",3],["Poljubi nekoga po svoji izbiri na usta",3],["Poljubi vse v sobi na lice",3],
+  ["@S ti sede v naročje do konca kroga",3],["@S: poljub, ki traja 5 sekund (če sta oba za)",3],["Sleci majico ali puli",3],["@S: poljub na trebuh (če sta oba za)",3]
 ]};
 const GR_OUT = { zur: [
   "🍻 Vsi pijejo 1","👉 Izberi, kdo pije 2","😇 Varen si","⬅️ Levi sosed pije 1","➡️ Desni sosed pije 1","🥂 Nazdravi z nekom, oba pijeta 1",
   "🍺 Ti piješ 2","🎁 Razdeli 3 požirke","🙋 Zadnji, ki dvigne roko, pije 2","🔄 Vsi razen tebe pijejo 1","🤐 Do konca igre ne smeš reči »jaz« ali piješ"
 ], hot: [
-  "💋 Poljub ali 2 požirka","🔥 Izberi osebo, ki ti sedi v naročju do konca igre","😏 Povej, kdo ti je tu najbolj všeč, ali pij 3"
+  "💋 Poljubi nekoga na lice ali pij 2","💋💋 Poljubi nekoga na usta ali pij 3","🔥 Izberi osebo, ki ti sedi v naročju do konca igre","😏 Povej, kdo ti je tu najbolj všeč, ali pij 3",
+  "👕 Sleci en kos oblačila ali pij 2","💃 Lap dance za osebo po izbiri ali pij 3","🫦 Ti in oseba na levi: poljub na vrat ali oba pijeta 2"
 ]};
 const GR_SOUR = "💀 KISEL GROZD! Ex ali 5 požirkov";
 const GR = { turn: 0, left: {}, played: 0, idx: 0, ate: [], iv: 0, task: null, done: false, fin: null };
@@ -8073,22 +8130,30 @@ function grIntro(){
   grStage('<div class="nyCard" style="min-height:0;gap:12px;text-align:center;align-items:center">' +
     '<div class="lead">🍇 12 grozdov</div>' +
     '<div class="grRow">' + Array(12).fill('<i class="left">🍇</i>').join("") + '</div>' +
-    '<div class="nyHint" style="color:var(--cream)">Ura bo udarila <b>12-krat</b>, vsakih ' + GR_STEP + ' sekund. Ob vsakem udarcu dobiš hiter izziv. Narediš ga = poješ grozd 😋. Ne narediš = grozd ostane 🍇.<br><br>Za vsak ostali grozd <b>piješ 1</b>. Kdor ima na koncu <b>največ grozdov</b>, gre v finale s <b>kislim grozdom 💀</b>.</div>' +
+    '<div class="nyHint" style="color:var(--cream)">Ura bo udarila <b>12-krat</b>, vsakih <b>' + GR_STEP + ' sekund</b>. Ob vsakem udarcu dobiš hiter izziv. Narediš ga = poješ grozd 😋. Ne narediš = grozd ostane 🍇.<br><br>Za vsak ostali grozd <b>piješ 1</b>. Kdor ima na koncu <b>največ grozdov</b>, gre v finale s <b>kislim grozdom 💀</b>.</div>' +
     '</div>' +
     '<div class="grWho">Na vrsti<br><b style="color:' + pColor(i) + '">' + esc(p.name) + '</b></div>' +
+    '<div class="grTimes" id="grTimes"><span>Čas na udarec</span>' + GR_TIMES.map(s => '<button data-s="' + s + '"' + (s === GR_STEP ? ' class="on"' : '') + '>' + s + ' s</button>').join("") + '</div>' +
     '<button class="btn" id="grGo">🕛 Začni odštevanje</button>' +
     (played >= 2 ? '<button class="btn danger" id="grFin">💀 V finale (' + played + ' igralcev odigralo)</button>' : '') +
     (played ? '<div class="hdBoard">' + Object.entries(GR.left).map(([n, l]) => esc(n) + " · " + l + " 🍇").join("<br>") + '</div>' : ''));
   $("grGo").addEventListener("click", grPlay);
+  $("grTimes").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    GR_STEP = +b.dataset.s; try{ localStorage.setItem("runda_gr_step", GR_STEP); }catch(e){}
+    buzz(15); grIntro();
+  }));
   if ($("grFin")) $("grFin").addEventListener("click", grFinale);
 }
 function grPlay(){
   const p = PLAYERS[GR.turn % PLAYERS.length];
   GR.idx = -1; GR.ate = []; GR.done = false;
-  const lvl = hot() ? "hot" : "zur";
-  const pool = shuffle(GR_TASKS.zur.slice());
-  if (lvl === "hot") pool.splice(0, 4, ...shuffle(GR_TASKS.hot.slice()).slice(0, 4));
-  GR.tasks = shuffle(pool.slice(0, 12)).map(t => gf(t, p));
+  let list;
+  if (hot()){
+    /* spicy: 4 flirty → 4 hot → 4 spicy, it escalates towards midnight */
+    const tier = n => shuffle(GR_TASKS.hot.filter(x => x[1] === n).map(x => x[0])).slice(0, 4);
+    list = [...tier(1), ...tier(2), ...tier(3)];
+  } else list = shuffle(GR_TASKS.zur.slice()).slice(0, 12);
+  GR.tasks = list.map(t => tok(gf(t, p), p));
   grStage('<div class="nyCard" style="min-height:0;gap:14px">' +
     '<div class="grClock" id="grClk">PRIPRAVI SE …</div>' +
     '<div class="q" id="grTask" style="min-height:7.5em;justify-content:center;text-align:center;font-size:1.7rem">3</div>' +
@@ -8118,7 +8183,7 @@ function grStroke(){
   bell(); vibOnly(80);
   [...$("grRow").children].forEach((g, j) => { if (j === GR.idx) g.className = "cur"; });
   $("grClk").textContent = "🔔 UDAREC " + (GR.idx + 1) + " / 12";
-  const t = $("grTask"); t.textContent = GR.tasks[GR.idx]; t.style.animation = "none"; void t.offsetWidth; t.style.animation = "nyHappy .35s";
+  const t = $("grTask"); t.innerHTML = "<span>" + GR.tasks[GR.idx] + "</span>"; t.style.animation = "none"; void t.offsetWidth; t.style.animation = "nyHappy .35s";
   $("grOk").disabled = false;
   const b = $("grBarI"); b.style.transition = "none"; b.style.transform = "scaleX(1)"; void b.offsetWidth;
   b.style.transition = "transform " + GR_STEP + "s linear"; b.style.transform = "scaleX(0)";
@@ -8151,7 +8216,7 @@ function grFinale(){
   const loser = pick(losers);
   const lvl = hot() ? "hot" : "zur";
   let outs = shuffle(GR_OUT.zur.slice());
-  if (lvl === "hot") outs.splice(0, 3, ...GR_OUT.hot);
+  if (lvl === "hot") outs.splice(0, 5, ...shuffle(GR_OUT.hot.slice()).slice(0, 5));
   outs = shuffle(outs.slice(0, 11).concat([GR_SOUR]));
   let ti = Math.max(0, PLAYERS.findIndex(p => p.name === loser));
   GR.fin = { outs, ti, opened: 0 };
@@ -8201,13 +8266,13 @@ TUTS.heads = [
   { art: emj("🎯", "#25A893"), t: "Prijatelji", x: "Najbolj smešna kategorija: vsak na skrivaj vpiše imena in stvari iz vaše ekipe, potem jih ugibate." }
 ];
 TUTS.grozd = [
-  { art: emj("🍇", "#8E3FB5"), t: "12 grozdov", x: "Po španski tradiciji ob polnoči poješ 12 grozdov. Pri nas ura udari <b>12-krat</b>, vsakih " + GR_STEP + " sekund." },
+  { art: emj("🍇", "#8E3FB5"), t: "12 grozdov", x: "Po španski tradiciji ob polnoči poješ 12 grozdov. Pri nas ura udari <b>12-krat</b>, vsakih 5, 10 ali 15 sekund (izbereš sam). V Spicy načinu izzivi proti polnoči postajajo vse bolj vroči 🔥." },
   { art: emj("🔔", "#F2A93B"), t: "Hitri izzivi", x: "Ob vsakem udarcu dobiš izziv. Narediš ga = poješ grozd 😋. Ne uspe = grozd ostane. Za vsak ostali grozd piješ 1." },
   { art: emj("💀", "#1A0F08"), t: "Kisel grozd", x: "Kdor ima največ grozdov, gre v <b>finale</b>: po vrsti tapate 12 grozdov z nagradami in kaznimi. Kdor najde kisel grozd, pije ex." }
 ];
 TUTS.napo = [
   { art: emj("🔮", "#5B3FD1"), t: "Napovedi 2027", x: "Igra napove, kaj se bo igralcu zgodilo v 2027. Na 3 vsi pokažete 👍 ali 👎." },
-  { art: emj("🍺", "#F2A93B"), t: "Kdo pije", x: "Večina reče <b>BO</b> → igralec pije 2. Večina reče <b>NE BO</b> → pokaže na nekoga, ki mu bo uspelo, in ta pije 1." },
+  { art: emj("🍺", "#F2A93B"), t: "Kdo pije", x: "Večina reče <b>BO</b> → igralec pije 2. Večina reče <b>NE BO</b> → je rešen, gremo naprej." },
   { art: emj("🫵", "#9A63DB"), t: "Kdo bo prvi?", x: "Vmes pridejo vprašanja »Kdo bo v 2027 prvi …«. Na ZDAJ vsi pokažete na nekoga, največ glasov pije 2." }
 ];
 TUTS.retro = [
