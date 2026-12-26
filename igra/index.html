@@ -1456,6 +1456,139 @@ html.dl #s-intro{visibility:hidden}
 .drinkPick button{border:2.5px solid var(--ink);border-radius:999px;padding:7px 13px;font-weight:900;background:var(--surface);color:var(--paper);box-shadow:0 3px 0 var(--ink);font-size:.9rem}
 .drinkPick button.on{background:var(--amber);color:var(--ink)}
 .shareImg{width:100%;max-height:62svh;object-fit:contain;border-radius:14px;border:3px solid var(--ink)}
+
+/* ============================================================
+   NEW YEAR 2027 + KDO SEM?
+   ============================================================ */
+.nyBar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:7px 12px calc(7px);background:linear-gradient(90deg,#1B1036,#3A1A66 50%,#1B1036);
+  border-bottom:3px solid var(--ink);color:var(--cream);font-weight:900;font-size:.86rem;letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;cursor:pointer;
+}
+.nyBar b{font-family:var(--display);font-weight:400;color:#FFD27A;font-size:1rem;letter-spacing:.03em}
+.nyBar .nySp{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.nyBar .nySp i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFE9A8;animation:nyTw 2.4s infinite ease-in-out;opacity:0}
+@keyframes nyTw{50%{opacity:1;transform:scale(1.6)}}
+.nyBar.soon{background:linear-gradient(90deg,#6E1A0E,#E2503A 50%,#6E1A0E);animation:nyPulse 1s infinite}
+.nyBar.done{background:linear-gradient(90deg,#7A3F0C,#F2A93B 50%,#7A3F0C);color:var(--ink)}
+.nyBar.done b{color:var(--ink)}
+@keyframes nyPulse{50%{filter:brightness(1.25)}}
+html.dl .nyBar{display:none}
+
+.ov.nyOv{background:radial-gradient(circle at 50% 40%,#2A1450,#07040F 75%);z-index:200;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
+#nyCanvas{position:absolute;inset:0;width:100%;height:100%}
+.nyBig{position:relative;font-family:var(--display);color:var(--cream);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;
+  text-shadow:0 5px 0 #E8A33D,0 9px 0 var(--ink);line-height:1}
+.nyNum{font-size:clamp(7rem,48vw,15rem);animation:nyNum 1s ease-out}
+@keyframes nyNum{from{transform:scale(1.8);opacity:0}30%{opacity:1}to{transform:scale(1)}}
+.nyHappy{font-size:clamp(2.6rem,13vw,4.6rem);animation:nyHappy .9s cubic-bezier(.2,1.5,.4,1)}
+.nyHappy span{display:block;font-size:.95em;margin-top:.15em;color:#FFD27A}
+@keyframes nyHappy{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.nySub{position:relative;color:var(--cream);font-weight:900;font-size:1.15rem;margin:18px 0 26px}
+.nyOv .btn{position:relative;max-width:300px;width:100%}
+
+/* hub: new + seasonal cards */
+.g-heads{background:linear-gradient(140deg,#E86FA8,#B83A78)}
+.g-heads .t{text-shadow:0 3px 0 #5E1238,0 5px 0 var(--ink)}
+.nySec{margin:26px 0 4px;display:flex;flex-direction:column;gap:12px}
+.nySecH{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--display);font-size:1.35rem;color:var(--cream);
+  -webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 #A472E0,0 5px 0 var(--ink)}
+.nySecS{text-align:center;font-size:.78rem;font-weight:800;color:#FFD27A;margin-top:-6px}
+.g-napo{background:linear-gradient(140deg,#5B3FD1,#2E1C8A)}
+.g-napo .t{text-shadow:0 3px 0 #160A4A,0 5px 0 var(--ink)}
+.g-retro{background:linear-gradient(140deg,#2C8FB8,#165E80)}
+.g-retro .t{text-shadow:0 3px 0 #082F42,0 5px 0 var(--ink)}
+.g-grozd{background:linear-gradient(140deg,#8E3FB5,#5A1F80)}
+.g-grozd .t{text-shadow:0 3px 0 #2B0A40,0 5px 0 var(--ink)}
+.game .nyTag{position:absolute;left:14px;top:-1px;background:#FFD27A;color:var(--ink);font-weight:900;font-size:.62rem;letter-spacing:.12em;
+  padding:3px 8px 4px;border:2.5px solid var(--ink);border-top:0;border-radius:0 0 10px 10px}
+.modeCard .mcLock{display:none}
+
+/* shared seasonal card */
+.nyCard{
+  border-radius:24px;padding:26px 22px;min-height:46svh;display:flex;flex-direction:column;gap:14px;position:relative;
+  background:linear-gradient(165deg,#3C2A8E,#170F3D);border:3px solid var(--ink);box-shadow:0 7px 0 var(--ink);
+  animation:cardIn .35s cubic-bezier(.2,.9,.3,1);color:var(--cream);
+}
+.nyCard.retro{background:linear-gradient(165deg,#1F7AA0,#0B2F42)}
+.nyCard.hot{background:linear-gradient(165deg,#7A2416,#250A06)}
+.nyCard .lead{font-family:var(--display);font-size:1.35rem;color:#FFD27A;line-height:1.05}
+.nyCard .who{font-weight:900;font-size:.78rem;letter-spacing:.16em;color:var(--paper-dim)}
+.nyCard .q{flex:1;display:flex;align-items:center;font-size:1.55rem;line-height:1.3;font-weight:800;text-wrap:pretty}
+.nyCard .q b{color:#FFD27A}
+.nyCard .pen{font-weight:900;font-size:.85rem;color:#FFD27A}
+.nyCount{position:absolute;inset:0;border-radius:21px;display:none;align-items:center;justify-content:center;
+  font-family:var(--display);font-size:clamp(5rem,30vw,8rem);color:var(--cream);background:rgba(8,5,20,.78)}
+.nyCount.on{display:flex}
+.nyCount.now{font-size:clamp(3rem,16vw,4.6rem);color:#FFE36E}
+.nyRow{display:flex;gap:10px}
+.nyRow .btn{flex:1}
+.nyMsg{text-align:center;font-weight:900;color:#FFD27A;min-height:1.3em}
+.nyHint{text-align:center;font-size:.78rem;font-weight:800;color:var(--paper-dim);line-height:1.45}
+.btn.yes{background:#4CB85A;color:var(--ink)}
+.btn.no{background:#E2503A;color:#FFF5EF}
+
+/* Kdo sem? */
+.hdTitle{font-family:var(--display);font-size:2.1rem;text-align:center;color:var(--cream);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;
+  text-shadow:0 3px 0 #E86FA8,0 5px 0 var(--ink);margin:4px 0 2px}
+.hdGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.hdCat{border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);border-radius:20px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:var(--cream);font-weight:900;font-size:.98rem;text-align:center;min-height:108px;justify-content:center}
+.hdCat .e{font-size:2.2rem;line-height:1}
+.hdCat small{font-weight:700;font-size:.68rem;opacity:.85}
+.hdCat:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.hdCat.wide{grid-column:1 / -1;flex-direction:row;min-height:0;gap:12px}
+.hdReady{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;text-align:center}
+.hdReady .nm{font-family:var(--display);font-size:2.6rem;line-height:1;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink)}
+.hdSteps{background:var(--surface);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);border-radius:20px;padding:16px 16px;text-align:left;
+  display:flex;flex-direction:column;gap:9px;font-weight:700;font-size:.92rem;width:100%}
+.hdSteps div{display:flex;gap:10px;align-items:flex-start}
+.hdSteps span{flex:0 0 26px;font-size:1.2rem;text-align:center}
+.hdCustom textarea{width:100%;min-height:180px;border-radius:16px;border:3px solid var(--ink);padding:12px;font:700 1rem var(--body);background:var(--cream);color:var(--ink);resize:vertical}
+
+.ov.hdOv{z-index:150;padding:0;background:#C2386F;flex-direction:column;align-items:stretch;justify-content:stretch;transition:background .25s;user-select:none;-webkit-user-select:none}
+.hdOv.ok{background:#3FA94D}
+.hdOv.skip{background:#E07B26}
+.hdOv.end{background:#2A1450}
+.hdTop{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:var(--cream);font-weight:900;position:relative;z-index:2}
+.hdTime{font-family:var(--display);font-size:2rem;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink)}
+.hdTime.low{color:#FFE36E;animation:nyPulse .5s infinite}
+.hdX{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.25);font-size:1.2rem;color:var(--cream)}
+.hdWord{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 5vw;
+  font-family:var(--display);font-size:clamp(2.4rem,13vmin,7rem);line-height:1.05;color:var(--cream);
+  -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink);word-break:break-word;pointer-events:none}
+.hdWord.pop{animation:nyHappy .35s cubic-bezier(.2,1.5,.4,1)}
+.hdZones{position:absolute;inset:0;display:flex;z-index:1}
+.hdZones button{flex:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;color:rgba(255,255,255,.75);font-weight:900;font-size:.85rem;letter-spacing:.1em}
+.hdZones button:first-child{border-right:2px dashed rgba(255,255,255,.25)}
+.hdSmall{font-size:.95rem;font-weight:900;color:var(--cream);text-align:center;padding:0 20px 64px;position:relative;z-index:2;opacity:.85}
+.hdList{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.hdList span{padding:6px 11px;border-radius:12px;border:2.5px solid var(--ink);font-weight:900;font-size:.9rem;background:#4CB85A;color:var(--ink)}
+.hdList span.s{background:#5A5F66;color:#E7E7E7;text-decoration:line-through}
+.hdScore{font-family:var(--display);font-size:3.6rem;line-height:1;color:#FFD27A;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink)}
+.hdBoard{font-size:.85rem;font-weight:800;color:var(--paper-dim);text-align:center;line-height:1.6}
+
+/* 12 grozdov */
+.grRow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;justify-items:center}
+.grRow i{font-style:normal;font-size:1.9rem;line-height:1;transition:transform .2s,opacity .2s;filter:grayscale(.85);opacity:.35}
+.grRow i.cur{filter:none;opacity:1;transform:scale(1.25);animation:grWob .5s infinite alternate}
+.grRow i.ate{filter:none;opacity:1}
+.grRow i.left{filter:none;opacity:1}
+@keyframes grWob{to{transform:scale(1.25) rotate(8deg)}}
+.grClock{font-family:var(--display);font-size:1rem;color:#FFD27A;letter-spacing:.08em}
+.grBar{height:12px;border-radius:8px;border:2.5px solid var(--ink);background:rgba(0,0,0,.35);overflow:hidden}
+.grBar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#FFD27A,#E2503A);transform-origin:left}
+.grGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grGrid button{aspect-ratio:1;border-radius:18px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);background:linear-gradient(160deg,#9A55C7,#5A1F80);
+  font-size:2.2rem;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.grGrid button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.grGrid button.open{background:var(--cream);font-size:.66rem;font-weight:900;color:var(--ink);padding:4px;line-height:1.15;text-align:center;box-shadow:0 2px 0 var(--ink)}
+.grGrid button.sour{background:#1A0F08;color:#FF5A3C;font-size:.7rem}
+.grGrid button.flip{animation:grFlip .4s}
+@keyframes grFlip{from{transform:rotateY(90deg)}to{transform:none}}
+.grWho{text-align:center;font-weight:900;color:var(--cream)}
+.grWho b{font-family:var(--display);font-weight:400;font-size:1.4rem;color:#FFD27A}
 </style>
 <body>
 <!-- DOWNLOAD GATE: shown in a normal browser tab, hidden in the installed app -->
@@ -1534,6 +1667,83 @@ html.dl #s-intro{visibility:hidden}
     </div>
   </section>
 
+  <!-- KDO SEM? -->
+  <section class="screen" id="s-heads">
+    <div class="gTop"><button class="backLink" id="hd-back">← Igre</button><span class="lvlTag" id="hdLvl">Žur</span></div>
+    <div id="hd-pick">
+      <div class="hdTitle">Kdo sem? 🤔</div>
+      <div class="nyHint">Izberi kategorijo</div>
+      <div class="hdGrid" id="hdGrid"></div>
+    </div>
+    <div id="hd-custom" class="hdCustom" hidden>
+      <div class="hdTitle">🎯 Prijatelji</div>
+      <div class="nyHint" style="margin:6px 0 12px">Podajajte telefon. Vsak <b>na skrivaj</b> vpiše 2–3 imena ali stvari iz vaše ekipe (vsako v svojo vrsto), potem tapne <b>Skrij</b>.</div>
+      <textarea id="hdTxt" placeholder="npr.&#10;Mihova bivša&#10;Veselica v Ormožu&#10;Šef s šihta"></textarea>
+      <div class="nyRow" style="margin-top:12px"><button class="btn ghost" id="hdHide">🙈 Skrij</button><button class="btn" id="hdCustomGo">Igraj</button></div>
+      <div class="nyMsg" id="hdCustomMsg" style="margin-top:10px"></div>
+    </div>
+    <div id="hd-ready" class="hdReady" hidden>
+      <div class="eyebrow">Na vrsti</div>
+      <div class="nm" id="hdName">—</div>
+      <div class="hdSteps">
+        <div><span>📱</span>Daj telefon na čelo, z zaslonom proti ostalim.</div>
+        <div><span>🗣️</span>Ostali razlagajo, ti ugibaš. Besede ne smejo izgovoriti.</div>
+        <div><span>⬇️</span><b>Nagni dol</b> ali tapni desno = uganil ✅</div>
+        <div><span>⬆️</span><b>Nagni gor</b> ali tapni levo = preskoči ⏭️</div>
+        <div><span>🍺</span>1 požirek za vsako preskočeno. Manj kot 3 uganjene = še +2.</div>
+      </div>
+      <button class="btn" id="hdStart" style="width:100%">Začni · 60 s</button>
+      <button class="backLink" id="hdOther">Druga kategorija</button>
+    </div>
+    <div id="hd-res" class="hdReady" hidden>
+      <div class="eyebrow" id="hdResWho">—</div>
+      <div class="hdScore" id="hdScore">0</div>
+      <div class="nyHint" style="margin-top:-8px">uganjenih</div>
+      <div class="hdList" id="hdList"></div>
+      <div class="nyMsg" id="hdDrink"></div>
+      <div class="hdBoard" id="hdBoard"></div>
+      <button class="btn" id="hdNext" style="width:100%">Naslednji</button>
+      <button class="backLink" id="hdOther2">Druga kategorija</button>
+    </div>
+  </section>
+
+  <!-- NAPOVEDI 2027 -->
+  <section class="screen" id="s-napo">
+    <div class="gTop"><button class="backLink" data-hub>← Igre</button><span class="lvlTag" id="napoLvl">Žur</span></div>
+    <div class="nhieStage">
+      <div class="nyCard" id="napoCard">
+        <div class="lead" id="napoLead">🔮 Napoved 2027</div>
+        <div class="q" id="napoQ">—</div>
+        <div class="nyCount" id="napoCount"></div>
+      </div>
+      <div id="napoAct"></div>
+      <div class="drinkPick" id="napoPick" hidden></div>
+      <div class="nyMsg" id="napoMsg"></div>
+      <button class="btn" id="napoNext">Naslednja</button>
+    </div>
+  </section>
+
+  <!-- RETROSPEKTIVA 2026 -->
+  <section class="screen" id="s-retro">
+    <div class="gTop"><button class="backLink" data-hub>← Igre</button><span class="lvlTag" id="retroLvl">Žur</span></div>
+    <div class="nhieStage">
+      <div class="nyCard retro" id="retroCard">
+        <div class="who" id="retroWho">NA VRSTI</div>
+        <div class="lead" id="retroLead">⏪ Tvoje 2026</div>
+        <div class="q" id="retroQ">Resnica ali izziv?</div>
+        <div class="pen" id="retroPen"></div>
+      </div>
+      <div class="nyRow" id="retroPick"><button class="btn" id="retroT">🗣️ Resnica</button><button class="btn danger" id="retroD">🔥 Izziv</button></div>
+      <div class="nyRow" id="retroDo" hidden><button class="btn yes" id="retroOk">✓ Narejeno</button><button class="btn ghost" id="retroNo">🍺 Pijem</button></div>
+    </div>
+  </section>
+
+  <!-- 12 GROZDOV -->
+  <section class="screen" id="s-grozd">
+    <div class="gTop"><button class="backLink" id="gr-back">← Igre</button><span class="lvlTag" id="grLvl">Žur</span></div>
+    <div class="nhieStage" id="grStage"></div>
+  </section>
+
   <!-- HUB -->
   <section class="screen" id="s-hub">
     <div class="head">
@@ -1577,6 +1787,31 @@ html.dl #s-intro{visibility:hidden}
         <span class="infoBtn" role="button" aria-label="Pravila" data-tut="spy">i</span>
         <span class="ic">🕵️</span>
         <span class="tx"><span class="t">Vohun</span><span class="d">Vsi imajo isto besedo, razen enega. Najdite vohuna.</span></span>
+      </button>
+      <button class="game g-heads" id="go-heads">
+        <span class="infoBtn" role="button" aria-label="Pravila" data-tut="heads">i</span>
+        <span class="nyTag">NOVO</span>
+        <span class="ic">🤔</span>
+        <span class="tx"><span class="t">Kdo sem?</span><span class="d">Telefon na čelo, ostali razlagajo. Ugani čim več besed v 60 sekundah.</span></span>
+      </button>
+    </div>
+    <div class="nySec" id="nySec">
+      <div class="nySecH">🎆 Novoletne igre</div>
+      <div class="nySecS">Samo do 6. januarja</div>
+      <button class="game g-grozd" id="go-grozd">
+        <span class="infoBtn" role="button" aria-label="Pravila" data-tut="grozd">i</span>
+        <span class="ic">🍇</span>
+        <span class="tx"><span class="t">12 grozdov</span><span class="d">12 udarcev ure, 12 hitrih izzivov. Na koncu nekoga čaka kisel grozd 💀</span></span>
+      </button>
+      <button class="game g-napo" id="go-napo">
+        <span class="infoBtn" role="button" aria-label="Pravila" data-tut="napo">i</span>
+        <span class="ic">🔮</span>
+        <span class="tx"><span class="t">Napovedi 2027</span><span class="d">Kaj se ti zgodi v 2027? Ekipa glasuje, ali bo res.</span></span>
+      </button>
+      <button class="game g-retro" id="go-retro">
+        <span class="infoBtn" role="button" aria-label="Pravila" data-tut="retro">i</span>
+        <span class="ic">⏪</span>
+        <span class="tx"><span class="t">Retrospektiva 2026</span><span class="d">Resnice in izzivi o tvojem letu. Kaj se je res zgodilo v 2026?</span></span>
       </button>
     </div>
     <div class="footnote">Ena naprava, ki se podaja med igralci. Vsak izziv ima izhod, nihče ni v nič prisiljen.</div>
@@ -5437,7 +5672,7 @@ function startPolja(){
     runStarter();
   }
 }
-const smUnlocked = () => { try{ return localStorage.getItem(SM_UNLOCK) === "1"; }catch(e){ return false; } };
+const smUnlocked = () => true;   /* special boards are open for everyone now */
 $("go-board").addEventListener("click", () => {
   $("pwBox").hidden = true; $("pwErr").textContent = ""; $("pwIn").value = "";
   document.querySelectorAll(".lockI").forEach(l => l.textContent = smUnlocked() ? "🔓" : "🔒");
@@ -7354,6 +7589,633 @@ $("inst-close").addEventListener("click", () => $("ov-install").classList.remove
   });
 })();
 
+</script>
+<script>
+/* ============================================================
+   NEW YEAR 2027 — countdown bar, midnight fireworks, seasonal
+   games (12 grozdov, Napovedi 2027, Retrospektiva 2026)
+   + the regular forehead guessing game "Kdo sem?"
+   ============================================================ */
+(() => {
+const NY_TARGET = new Date(2027, 0, 1, 0, 0, 0).getTime();     /* local midnight */
+const NY_END = new Date(2027, 0, 7, 0, 0, 0).getTime();        /* seasonal games hide after 6.1. */
+const QS = new URLSearchParams(location.search);
+/* ?nytest=20 → pretend midnight is 20 s away (for testing the celebration) */
+const NY_SHIFT = QS.has("nytest") ? NY_TARGET - Date.now() - (+QS.get("nytest") || 15) * 1000 : 0;
+const now = () => Date.now() + NY_SHIFT;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const gf = (t, p) => String(t).replace(/\{([^{}|]*)\|([^{}]*)\}/g, (_, m, f) => p && p.g === "f" ? f : m);
+const hot = () => PREFS.level === "hot";
+const pad = n => String(n).padStart(2, "0");
+
+/* ---------- tiny audio: church bell + firework pops ---------- */
+let AC = null;
+function ac(){
+  if (PREFS.sound === false) return null;
+  if (!AC){ try{ AC = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } }
+  if (AC.state === "suspended") AC.resume();
+  return AC;
+}
+function bell(){
+  const a = ac(); if (!a) return;
+  const t = a.currentTime, out = a.createGain(); out.gain.value = 0.22; out.connect(a.destination);
+  [[220,1],[440,.6],[523,.35],[660,.25],[880,.18],[1170,.1]].forEach(([f, v]) => {
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4 * (1.2 - v * 0.5));
+    o.connect(g).connect(out); o.start(t); o.stop(t + 2.6);
+  });
+}
+function pop(big){
+  const a = ac(); if (!a) return;
+  const t = a.currentTime, len = Math.floor(a.sampleRate * (big ? 0.9 : 0.35));
+  const buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, big ? 2 : 4);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = buf; f.type = "lowpass"; f.frequency.value = big ? 900 : 2600; g.gain.value = big ? 0.5 : 0.18;
+  s.connect(f).connect(g).connect(a.destination); s.start(t);
+}
+
+/* ============================================================
+   COUNTDOWN BAR + MIDNIGHT
+   ============================================================ */
+const bar = document.createElement("div");
+bar.className = "nyBar"; bar.id = "nyBar";
+bar.innerHTML = '<span class="nySp">' + Array.from({length: 10}, (_, i) =>
+  '<i style="left:' + (5 + i * 9.5) + '%;top:' + (20 + (i * 37) % 60) + '%;animation-delay:' + (i * 0.37).toFixed(2) + 's"></i>').join("") +
+  '</span><span id="nyTxt"></span>';
+$("app").prepend(bar);
+const ov = document.createElement("div");
+ov.className = "ov nyOv"; ov.id = "ov-ny";
+ov.innerHTML = '<canvas id="nyCanvas"></canvas><div id="nyInner"></div>';
+document.body.appendChild(ov);
+
+const SHOWN_KEY = "runda_ny2027";
+let nyState = "wait";   /* wait → final (last 10 s) → party → done */
+function nyTick(){
+  const t = now(), left = NY_TARGET - t;
+  if (t >= NY_END){ bar.hidden = true; return; }
+  if (left > 0){
+    const s = Math.ceil(left / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    $("nyTxt").innerHTML = "🎆 " + (d > 0 ? "Do 2027: <b>" + d + " d " + pad(h) + ":" + pad(m) + ":" + pad(ss) + "</b>"
+                                          : "Do polnoči: <b>" + pad(h) + ":" + pad(m) + ":" + pad(ss) + "</b>");
+    bar.classList.toggle("soon", left < 3600e3);
+    if (left <= 10500 && nyState === "wait"){ nyState = "final"; nyFinal(); }
+    if (nyState === "final") nyNum(s);
+  } else {
+    bar.classList.remove("soon"); bar.classList.add("done");
+    $("nyTxt").innerHTML = "🥂 <b>SREČNO 2027!</b> 🎆";
+    if (nyState !== "party" && nyState !== "done"){
+      /* opened the app shortly after midnight and never saw it → show once */
+      const seen = lsGet(SHOWN_KEY, false);
+      if (nyState === "final" || (!seen && -left < 3 * 3600e3)) nyParty();
+      else nyState = "done";
+    }
+  }
+}
+let lastNum = 0;
+function nyFinal(){ ov.classList.add("on"); fwStart(true); }
+function nyNum(s){
+  if (s === lastNum || s < 1 || s > 10) return;
+  lastNum = s;
+  $("nyInner").innerHTML = '<div class="nyBig nyNum">' + s + '</div>';
+  vibOnly(s <= 3 ? 120 : 40); (s <= 3 ? SFX.beep : SFX.tick)();
+}
+function nyParty(){
+  nyState = "party"; lsSet(SHOWN_KEY, true);
+  ov.classList.add("on");
+  $("nyInner").innerHTML = '<div class="nyBig nyHappy">SREČNO<span>2027! 🥂</span></div>' +
+    '<div class="nySub">Vsi dvignite kozarce in nazdravite!</div><button class="btn" id="nyCheers">🥂 Na zdravje!</button>';
+  vibOnly([200, 80, 200, 80, 400]); bell(); setTimeout(bell, 900); setTimeout(bell, 1800);
+  fwStart(false);
+  $("nyCheers").addEventListener("click", () => {
+    PLAYERS.forEach(p => stDrink(p.name, 1));
+    SFX.glug(); confetti("#FFD27A");
+    ov.classList.remove("on"); fwStop(); nyState = "done";
+  });
+}
+bar.addEventListener("click", () => {
+  if (now() >= NY_TARGET){ nyParty(); return; }
+  toastNY("Ob polnoči bo ognjemet 🎆 Imejte RUNDO odprto!");
+});
+function toastNY(t){
+  let el = $("nyToast");
+  if (!el){ el = document.createElement("div"); el.id = "nyToast"; el.style.cssText =
+    "position:fixed;left:50%;top:46px;transform:translateX(-50%);z-index:300;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);border-radius:14px;padding:9px 14px;font-weight:900;font-size:.85rem;max-width:90vw;text-align:center;transition:opacity .3s";
+    document.body.appendChild(el); }
+  el.textContent = t; el.style.opacity = "1";
+  clearTimeout(el._t); el._t = setTimeout(() => el.style.opacity = "0", 2600);
+}
+
+/* ---------- fireworks on a canvas ---------- */
+let FW = null;
+function fwStart(quiet){
+  const cv = $("nyCanvas"), cx = cv.getContext("2d");
+  const fit = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
+  fit();
+  if (FW){ FW.quiet = quiet; return; }
+  FW = { r: [], p: [], quiet, raf: 0, next: 0 };
+  const COLS = ["#FFD27A", "#E2503A", "#4CB85A", "#3E86D6", "#E86FA8", "#FBF1DC", "#A472E0", "#25A893"];
+  const loop = ts => {
+    const W = cv.width, H = cv.height, k = devicePixelRatio;
+    cx.globalCompositeOperation = "destination-out"; cx.fillStyle = "rgba(0,0,0,.22)"; cx.fillRect(0, 0, W, H);
+    cx.globalCompositeOperation = "lighter";
+    if (ts > FW.next){
+      FW.next = ts + (FW.quiet ? 900 : 260 + Math.random() * 380);
+      FW.r.push({ x: W * (0.15 + Math.random() * 0.7), y: H, vx: (Math.random() - .5) * 2 * k, vy: -(H / 62) * (0.75 + Math.random() * 0.3),
+        c: pick(COLS), life: 0 });
+      if (!FW.quiet) pop(false);
+    }
+    FW.r = FW.r.filter(r => {
+      r.x += r.vx; r.y += r.vy; r.vy += 0.22 * k; r.life++;
+      cx.fillStyle = r.c; cx.fillRect(r.x - k, r.y - k * 3, 2 * k, 6 * k);
+      if (r.vy >= -1 * k){
+        const n = 60 + Math.floor(Math.random() * 40), c2 = pick(COLS);
+        for (let i = 0; i < n; i++){
+          const a = Math.random() * Math.PI * 2, sp = (1 + Math.random() * 4.5) * k;
+          FW.p.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, c: Math.random() < .5 ? r.c : c2, l: 60 + Math.random() * 40 });
+        }
+        if (!FW.quiet) pop(true);
+        return false;
+      }
+      return true;
+    });
+    FW.p = FW.p.filter(p => {
+      p.x += p.vx; p.y += p.vy; p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.06 * k; p.l--;
+      cx.globalAlpha = Math.max(0, Math.min(1, p.l / 40));
+      cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, 1.7 * k, 0, 6.283); cx.fill();
+      return p.l > 0;
+    });
+    cx.globalAlpha = 1;
+    FW.raf = requestAnimationFrame(loop);
+  };
+  FW.raf = requestAnimationFrame(loop);
+  addEventListener("resize", fit);
+}
+function fwStop(){ if (FW){ cancelAnimationFrame(FW.raf); FW = null; } const cv = $("nyCanvas"); cv.getContext("2d").clearRect(0, 0, cv.width, cv.height); }
+
+nyTick(); setInterval(nyTick, 250);
+if (now() >= NY_END){ const s = $("nySec"); if (s) s.hidden = true; }
+
+/* ============================================================
+   KDO SEM? — phone on the forehead, the others explain
+   ============================================================ */
+const HD_CATS = [
+  { id:"slo", e:"🇸🇮", t:"Slavni Slovenci", bg:"linear-gradient(150deg,#3E86D6,#2460A8)", w:[
+    "Luka Dončić","Tadej Pogačar","Primož Roglič","Jan Oblak","Tina Maze","Janja Garnbret","Anže Kopitar","Goran Dragić","Peter Prevc","Domen Prevc",
+    "Ilka Štuhec","Benjamin Šeško","Josip Iličić","Samir Handanović","Bojan Križaj","Melania Trump","Slavoj Žižek","France Prešeren","Ivan Cankar","Kekec",
+    "Magnifico","Vlado Kreslin","Joker Out","Raiven","Nina Pušlar","Jan Plestenjak","Lado Bizovičar","Klemen Slakonja","Zoran Predin","Helena Blagne",
+    "Pero Lovšin","Laibach","Siddharta","Ansambel Avsenik","Tilen Artač","Jonas Žnidaršič","Rudi Hiti","Zlatan Čordić","Saša Lendero","Modrijani"]},
+  { id:"film", e:"🎬", t:"Filmi in serije", bg:"linear-gradient(150deg,#E2503A,#B32A18)", w:[
+    "Titanik","Harry Potter","Gospodar prstanov","Shrek","Levji kralj","Breaking Bad","Igra prestolov","Prijatelji","Squid Game","Stranger Things",
+    "Ledeno kraljestvo","Avatar","Matrica","Jurski park","Iskanje Nema","Rocky","Spider-Man","Spužva Bob","Simpsonovi","Gremo mi po svoje",
+    "Petelinji zajtrk","Peaky Blinders","La Casa de Papel","Mr. Bean","Sam doma","Pirati s Karibov","Vojna zvezd","Top Gun","Wednesday","James Bond",
+    "Batman","Toy Story","Hitri in drzni","Barbie","Oppenheimer","Na svoji vasi","Ja, šef!","Minioni","Pepa Pujsa","Teletubiji"]},
+  { id:"zival", e:"🐒", t:"Živali", bg:"linear-gradient(150deg,#4CB85A,#2E8A3C)", w:[
+    "Žirafa","Pingvin","Krokodil","Lenivec","Hobotnica","Kenguru","Flamingo","Morski pes","Ježek","Kameleon",
+    "Panda","Slon","Kokoš","Komar","Polž","Netopir","Dihur","Lama","Pav","Pujs",
+    "Gorila","Medved","Volk","Krt","Delfin","Papiga","Kamela","Kobilica","Mravljinčar","Nosorog",
+    "Zebra","Koala","Sova","Labod","Rakun","Lisica","Krava","Osel","Meduza","Petelin"]},
+  { id:"zur", e:"🍺", t:"Žur stvari", bg:"linear-gradient(150deg,#F2A93B,#D9831F)", w:[
+    "Pivo pong","Mačka","Jägermeister","Kebab ob 4h","DJ","Tekila","Šnops","Veselica","Taksi domov","Karaoke",
+    "Selfie","Vodka Red Bull","Šank","Varnostnik","Garderoba","Plesišče","Burek po žuru","Pivo na eks","Odpirač","Limeta",
+    "SMS bivšemu","Story ob treh zjutraj","Zadnja runda","Shot","Bruhanje","Kozarček","Sol in limona","Ples na mizi","Dežurni šofer","Kaos v kopalnici",
+    "Vrsta pred WC-jem","Zapestnica za vstop","Disko krogla","After","Ledene kocke","Pozabljena jakna","Pijana sporočila","Zamašek","Slamica","Pivo v plastičnem kozarcu"]},
+  { id:"ny", e:"🎆", t:"Novo leto", bg:"linear-gradient(150deg,#8E3FB5,#5A1F80)", sub:"samo do 6. 1.", w:[
+    "Šampanjec","Ognjemet","Odštevanje","Polnoč","Petarda","Novoletna zaobljuba","Dedek Mraz","Božiček","Smrečica","Okraski",
+    "Kuhano vino","Silvestrovo","Poljub ob polnoči","Bleščice","Konfeti","Darila","Snežak","Sanke","Smučanje","Mačka 1. januarja",
+    "Fitnes v januarju","Koledar","Prešernov trg","Sneg","Iskrice","Zdravica","Novoletna večerja","Kokice","Pulover z jelenom","Sveča",
+    "Ura","Lučke","Bowling","Grozdje","Rakete","Zimske počitnice","Ples ob polnoči","Šal in kapa","Vroč čaj","Darilni papir"]},
+  { id:"hot", e:"🌶️", t:"Spicy", bg:"linear-gradient(150deg,#C42E17,#6E1A0E)", hot:true, sub:"18+", w:[
+    "Lubrikant","Vibrator","Kondom","Striptiz","Lisice","Povez za oči","Misijonarski položaj","Kamasutra","Erotično perilo","Masažno olje",
+    "Ljubček","Jutranji seks","Seks na plaži","Tinder","One night stand","Walk of shame","Bivša","Sexting","Lap dance","Pole dance",
+    "Bič","Šlatanje","Gola fotka","Kopalna kad","Hotelska soba","Zadnji sedež avta","Poljub s francozom","Seksi kostum","Strastna noč","Prvi poljub"]}
+];
+const HD = { cat: null, deck: [], turn: 0, words: [], word: null, t: 0, iv: 0, neutral: false, lock: 0, best: {}, custom: [], on: false };
+const hdOv = document.createElement("div");
+hdOv.className = "ov hdOv"; hdOv.id = "ov-heads";
+hdOv.innerHTML = '<div class="hdTop"><span class="hdTime" id="hdT">60</span><span id="hdN" style="font-size:1.1rem">✅ 0</span><button class="hdX" id="hdX">✕</button></div>' +
+  '<div class="hdWord" id="hdW">—</div><div class="hdSmall" id="hdSm"></div>' +
+  '<div class="hdZones"><button id="hdZskip">⏭️ PRESKOČI</button><button id="hdZok">✅ UGANIL</button></div>';
+document.body.appendChild(hdOv);
+
+function hdPhase(id){ ["hd-pick", "hd-custom", "hd-ready", "hd-res"].forEach(x => $(x).hidden = x !== id); window.scrollTo(0, 0); }
+function hdRenderCats(){
+  $("hdGrid").innerHTML = HD_CATS.filter(c => !c.hot || hot()).filter(c => c.id !== "ny" || now() < NY_END).map(c =>
+    '<button class="hdCat" data-c="' + c.id + '" style="background:' + c.bg + '"><span class="e">' + c.e + '</span>' + c.t + (c.sub ? '<small>' + c.sub + '</small>' : '') + '</button>').join("") +
+    '<button class="hdCat wide" data-c="custom" style="background:linear-gradient(150deg,#25A893,#167A6A)"><span class="e">🎯</span><span>Prijatelji<br><small>Vi vpišete besede iz vaše ekipe</small></span></button>' +
+    '<button class="hdCat wide" data-c="mix" style="background:var(--surface)"><span class="e">🎲</span><span>Mešano<br><small>Vse kategorije skupaj</small></span></button>';
+  $("hdGrid").querySelectorAll(".hdCat").forEach(b => b.addEventListener("click", () => hdChoose(b.dataset.c)));
+}
+function hdChoose(id){
+  if (id === "custom"){ hdPhase("hd-custom"); $("hdCustomMsg").textContent = HD.custom.length ? "Shranjenih besed: " + HD.custom.length : ""; return; }
+  let words;
+  if (id === "mix") words = HD_CATS.filter(c => !c.hot || hot()).flatMap(c => c.w);
+  else words = HD_CATS.find(c => c.id === id).w;
+  HD.cat = id; HD.deck = shuffle(words.slice());
+  hdReady();
+}
+function hdReady(){
+  const p = PLAYERS[HD.turn % PLAYERS.length];
+  $("hdName").textContent = p.name; $("hdName").style.color = pColor(HD.turn % PLAYERS.length);
+  hdPhase("hd-ready");
+}
+$("hdHide").addEventListener("click", () => {
+  const add = $("hdTxt").value.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+  HD.custom.push(...add); $("hdTxt").value = "";
+  $("hdCustomMsg").textContent = add.length ? "✓ Dodano (" + HD.custom.length + " skupaj). Podaj naprej!" : "Najprej kaj vpiši 🙂";
+  buzz(20);
+});
+$("hdCustomGo").addEventListener("click", () => {
+  $("hdHide").click();
+  if (HD.custom.length < 5){ $("hdCustomMsg").textContent = "Rabite vsaj 5 besed (zdaj " + HD.custom.length + ")."; return; }
+  HD.cat = "custom"; HD.deck = shuffle(HD.custom.slice()); hdReady();
+});
+function hdDraw(){
+  if (!HD.deck.length){
+    const src = HD.cat === "custom" ? HD.custom : HD.cat === "mix" ? HD_CATS.filter(c => !c.hot || hot()).flatMap(c => c.w) : HD_CATS.find(c => c.id === HD.cat).w;
+    HD.deck = shuffle(src.slice());
+  }
+  HD.word = HD.deck.pop();
+  const w = $("hdW"); w.textContent = HD.word; w.classList.remove("pop"); void w.offsetWidth; w.classList.add("pop");
+}
+function hdOrient(e){
+  if (!HD.on || e.beta == null || e.gamma == null) return;
+  const r = Math.PI / 180, up = Math.cos(e.beta * r) * Math.cos(e.gamma * r);   /* +1 screen up, 0 upright, -1 screen down */
+  if (!HD.neutral){ if (Math.abs(up) < 0.4) HD.neutral = true; return; }
+  if (Date.now() < HD.lock) return;
+  if (up < -0.62) hdAct(true); else if (up > 0.62) hdAct(false);
+}
+addEventListener("deviceorientation", hdOrient);
+function hdAct(ok){
+  if (!HD.on || HD.word === null || Date.now() < HD.lock) return;
+  HD.words.push([HD.word, ok]); HD.neutral = false; HD.lock = Date.now() + 700;
+  hdOv.classList.remove("ok", "skip"); hdOv.classList.add(ok ? "ok" : "skip");
+  $("hdW").textContent = ok ? "✅ PRAVILNO!" : "⏭️ NAPREJ";
+  (ok ? SFX.ding : SFX.sting)(); vibOnly(ok ? 60 : [30, 40, 30]);
+  $("hdN").textContent = "✅ " + HD.words.filter(x => x[1]).length;
+  HD.word = null;
+  setTimeout(() => { if (!HD.on) return; hdOv.classList.remove("ok", "skip"); hdDraw(); }, 650);
+}
+$("hdZok").addEventListener("click", e => { e.stopPropagation(); hdAct(true); });
+$("hdZskip").addEventListener("click", e => { e.stopPropagation(); hdAct(false); });
+async function hdStart(){
+  try{ if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); }catch(e){}
+  try{ if (document.documentElement.requestFullscreen && !document.fullscreenElement && matchMedia("(pointer:coarse)").matches){
+    await document.documentElement.requestFullscreen(); screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {}); } }catch(e){}
+  HD.words = []; HD.word = null; HD.on = false; HD.neutral = false;
+  hdOv.className = "ov hdOv on"; $("hdN").textContent = "✅ 0"; $("hdT").textContent = "60"; $("hdT").classList.remove("low");
+  $("hdSm").textContent = "Daj telefon na čelo!";
+  let k = 3; $("hdW").textContent = k; SFX.beep();
+  const civ = setInterval(() => {
+    k--;
+    if (k > 0){ $("hdW").textContent = k; SFX.beep(); vibOnly(30); return; }
+    clearInterval(civ); SFX.horn(); vibOnly(120);
+    $("hdSm").textContent = "⬇️ dol = uganil · ⬆️ gor = preskoči";
+    HD.on = true; HD.t = 60; HD.lock = Date.now() + 500; hdDraw();
+    HD.iv = setInterval(() => {
+      HD.t--; $("hdT").textContent = HD.t;
+      if (HD.t <= 5 && HD.t > 0){ $("hdT").classList.add("low"); SFX.tick(); }
+      if (HD.t <= 0) hdEnd();
+    }, 1000);
+  }, 900);
+  HD.civ = civ;
+}
+function hdExitFs(){ try{ if (document.fullscreenElement) document.exitFullscreen(); }catch(e){} }
+function hdEnd(){
+  clearInterval(HD.iv); HD.on = false; SFX.buzzer(); vibOnly([200, 80, 200]);
+  hdOv.className = "ov hdOv on end"; $("hdW").textContent = "⏰ KONEC!"; $("hdSm").textContent = "";
+  setTimeout(() => { hdOv.classList.remove("on"); hdExitFs(); hdResult(); }, 1400);
+}
+$("hdX").addEventListener("click", e => {
+  e.stopPropagation(); clearInterval(HD.iv); clearInterval(HD.civ); HD.on = false;
+  hdOv.classList.remove("on"); hdExitFs(); hdReady();
+});
+function hdResult(){
+  const i = HD.turn % PLAYERS.length, p = PLAYERS[i];
+  const ok = HD.words.filter(x => x[1]).length, skip = HD.words.length - ok;
+  const sips = skip + (ok < 3 ? 2 : 0);
+  $("hdResWho").textContent = p.name.toUpperCase();
+  $("hdScore").textContent = ok;
+  $("hdList").innerHTML = HD.words.map(([w, o]) => '<span class="' + (o ? "" : "s") + '">' + esc(w) + '</span>').join("") || '<span class="s">nič 😅</span>';
+  $("hdDrink").innerHTML = sips ? "🍺 " + esc(p.name) + " pije <b>" + sips + "</b>" + (ok < 3 ? " (manj kot 3 uganjene)" : "") : "😎 " + esc(p.name) + gf(" je {čist|čista}, nič ne pije!", p);
+  if (sips) stDrink(p.name, sips);
+  HD.best[p.name] = Math.max(HD.best[p.name] || 0, ok);
+  const top = Object.entries(HD.best).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  $("hdBoard").innerHTML = "🏆 Rekord večera<br>" + top.map(([n, s], k) => (k === 0 ? "👑 " : "") + esc(n) + " · " + s).join("<br>");
+  if (ok >= 8) confetti("#E86FA8");
+  HD.turn++;
+  $("hdNext").textContent = "Naslednji: " + PLAYERS[HD.turn % PLAYERS.length].name;
+  hdPhase("hd-res");
+}
+$("hdStart").addEventListener("click", hdStart);
+$("hdNext").addEventListener("click", hdReady);
+$("hdOther").addEventListener("click", () => { hdRenderCats(); hdPhase("hd-pick"); });
+$("hdOther2").addEventListener("click", () => { hdRenderCats(); hdPhase("hd-pick"); });
+$("hd-back").addEventListener("click", () => { if (!$("hd-pick").hidden) goHub(); else { hdRenderCats(); hdPhase("hd-pick"); } });
+$("go-heads").addEventListener("click", () => { lvlTag("hdLvl"); hdRenderCats(); hdPhase("hd-pick"); show("s-heads"); });
+
+/* ============================================================
+   NAPOVEDI 2027
+   ============================================================ */
+const NAPO = {
+  me: { zur: [
+    "bo končno {nehal|nehala} zamujati","bo {šel|šla} živet v tujino","bo {dobil|dobila} novo službo in {dal|dala} odpoved šefu v obraz","bo {shujšal|shujšala} 10 kil in to vsem povedal{|a}",
+    "bo {zaljubljen|zaljubljena} do ušes","bo {zadel|zadela} na lotu (in nam nič {dal|dala})","bo {pretekel|pretekla} polmaraton","bo vsaj enkrat {zaspal|zaspala} na žuru pred polnočjo",
+    "bo {pozabil|pozabila} rojstni dan najboljšega prijatelja","bo {kupil|kupila} avto, ki si ga ne more privoščiti","bo {postal|postala} viralen na TikToku","bo {imel|imela} prvega otroka",
+    "bo {naredil|naredila} izpit v prvem roku","bo {izgubil|izgubila} telefon vsaj dvakrat","bo {šel|šla} na Ibizo in se ne bo spomnil{|a} ničesar","bo {začel|začela} hoditi v fitnes … za en teden",
+    "bo {dobil|dobila} tatu, ki ga bo obžaloval{|a}","bo {pustil|pustila} alkohol za cel mesec","bo {nastopil|nastopila} na televiziji","bo {ostal|ostala} {samski|samska} celo leto",
+    "bo {spil|spila} manj kot v 2026 (ja, seveda)","bo {zaročen|zaročena}","bo {odprl|odprla} svoje podjetje","bo {spoznal|spoznala} slavno osebo",
+    "bo {pobegnil|pobegnila} z žura brez slovesa vsaj 5-krat","bo {zbral|zbrala} pogum in {napisal|napisala} simpatiji","bo {zamudil|zamudila} letalo","bo {jokal|jokala} na poroki"
+  ], hot: [
+    "bo {imel|imela} one night stand s tujcem","bo {poljubil|poljubila} nekoga iz te sobe","se bo vrnil{|a} k bivši ljubezni","bo {imel|imela} skrivno razmerje",
+    "bo {preizkusil|preizkusila} trojček","bo {imel|imela} seks na javnem mestu","bo {poslal|poslala} golo fotko napačni osebi","bo {imel|imela} 3 različne partnerje",
+    "bo {zaljubljen|zaljubljena} v nekoga iz te sobe","bo {spal|spala} z nekom, ki ga {je spoznal|je spoznala} na Tinderju","bo {dobil|dobila} ljubček na vratu pred pomembnim sestankom","bo {kupil|kupila} seks igračko … in jo uporabil{|a}"
+  ]},
+  first: { zur: [
+    "se poročil","šel živet v tujino","dobil otroka","postal milijonar","prišel v zapor za eno noč","se preselil nazaj k staršem","shujšal 10 kil","postal slaven",
+    "zbolel za mačko 1. januarja","prelomil novoletno zaobljubo","dobil psa","kupil stanovanje","pustil faks ali službo","šel na potovanje okoli sveta","postal vegetarijanec","ga spil na poroki"
+  ], hot: [
+    "imel trojček","šel na zmenek s Tinderja","poslal golo fotko","prespal pri tujcu","se vrnil k bivši","imel seks v avtu","bil ujet pri šlatanju","zapeljal šefa ali profesorja"
+  ]}
+};
+const NP = { turn: 0, deck: {}, state: "" };
+function npDeck(key, list){ if (!NP.deck[key] || !NP.deck[key].length) NP.deck[key] = shuffle(list.slice()); return NP.deck[key].pop(); }
+function napoNext(){
+  const lvl = hot() ? "hot" : "zur", card = $("napoCard");
+  card.classList.toggle("hot", lvl === "hot");
+  card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
+  $("napoCount").className = "nyCount"; $("napoPick").hidden = true; $("napoMsg").innerHTML = "";
+  $("napoNext").hidden = true;
+  const useHot = lvl === "hot" && Math.random() < 0.5;
+  if (Math.random() < 0.3){
+    const q = npDeck("f" + useHot, NAPO.first[useHot ? "hot" : "zur"]);
+    $("napoLead").textContent = "🔮 Kdo bo v 2027 prvi …";
+    $("napoQ").textContent = q + "?";
+    $("napoAct").innerHTML = '<button class="btn" id="napoGo" style="width:100%">Odštevaj</button><div class="nyHint" style="margin-top:8px">Na "ZDAJ" vsi pokažete na nekoga. Največ glasov pije 2.</div>';
+    $("napoGo").addEventListener("click", () => {
+      $("napoAct").innerHTML = "";
+      const c = $("napoCount"); let k = 3;
+      c.className = "nyCount on"; c.textContent = k; SFX.beep();
+      const iv = setInterval(() => {
+        k--;
+        if (k > 0){ c.textContent = k; SFX.beep(); vibOnly(20); return; }
+        clearInterval(iv); c.className = "nyCount on now"; c.textContent = "ZDAJ!"; SFX.horn(); vibOnly([60, 30, 120]);
+        drinkPick("napoPick", "Kdo je dobil največ glasov?", 2, true); $("napoPick").hidden = false; $("napoNext").hidden = false;
+      }, 800);
+    });
+  } else {
+    const i = NP.turn++ % PLAYERS.length, p = PLAYERS[i];
+    const q = npDeck("m" + useHot, NAPO.me[useHot ? "hot" : "zur"]);
+    $("napoLead").textContent = "🔮 Napoved 2027";
+    const mm = gf(q, p).match(/^(se bo|bo) (.*)$/) || ["", "bo", gf(q, p)];
+    $("napoQ").innerHTML = "<span>V 2027 " + mm[1] + " <b>" + esc(p.name) + "</b> " + esc(mm[2]) + ".</span>";
+    $("napoAct").innerHTML = '<div class="nyHint" style="margin-bottom:10px">Na 3 vsi pokažite 👍 ali 👎. Kaj reče večina?</div>' +
+      '<div class="nyRow"><button class="btn yes" id="napoYes">👍 BO</button><button class="btn no" id="napoNo">👎 NE BO</button></div>';
+    $("napoYes").addEventListener("click", () => {
+      $("napoAct").innerHTML = ""; stDrink(p.name, 2); SFX.glug();
+      $("napoMsg").innerHTML = "Ekipa verjame! 😂 " + esc(p.name) + " pije <b>2</b> na to napoved.";
+      $("napoNext").hidden = false;
+    });
+    $("napoNo").addEventListener("click", () => {
+      $("napoAct").innerHTML = ""; SFX.sting();
+      $("napoMsg").innerHTML = esc(p.name) + gf(" je {rešen|rešena}! Zdaj pokaže na nekoga, ki mu bo to v 2027 <b>res</b> uspelo. Ta pije 1.", p);
+      drinkPick("napoPick", "Na koga je pokazal?", 1, true); $("napoPick").hidden = false; $("napoNext").hidden = false;
+    });
+  }
+}
+$("napoNext").addEventListener("click", napoNext);
+$("go-napo").addEventListener("click", () => { lvlTag("napoLvl"); napoNext(); show("s-napo"); });
+
+/* ============================================================
+   RETROSPEKTIVA 2026 — truth or dare about your year
+   ============================================================ */
+const RETRO = {
+  t: { zur: [
+    ["Najbolj nerodna stvar, ki si jo {naredil|naredila} v 2026?", 2],["Kdo te je v 2026 najbolj razočaral?", 2],["Kateri dan v 2026 bi rad{|a} še enkrat doživel{|a}?", 1],
+    ["Koliko denarja si v 2026 {zapravil|zapravila} za žure? Bodi {iskren|iskrena}.", 2],["Koga bi {izbrisal|izbrisala} iz svojega 2026?", 3],["Najhujša mačka v 2026: kje in zakaj?", 1],
+    ["Česa se v 2026 najbolj sramuješ?", 3],["Kaj je bila tvoja najslabša odločitev v 2026?", 2],["Kateri novoletni sklep za 2026 si {prelomil|prelomila} najhitreje?", 1],
+    ["S kom v tej sobi si v 2026 preživel{|a} največ časa?", 1],["Kdaj si v 2026 nazadnje jokal{|a} in zakaj?", 2],["Najboljši žur v 2026: kje je bil?", 1],
+    ["Komu si v 2026 lagal{|a}, pa še zdaj ne ve?", 3],["Kaj ti je v 2026 uspelo, pa tega nihče ne ve?", 1],["Najbolj čudna stvar, ki si jo {pojedel|pojedla} v 2026?", 1],
+    ["Komu iz te sobe se moraš opravičiti za nekaj iz 2026?", 2],["Kaj je bila tvoja najdražja neumnost v 2026?", 2],["Kaj bi tvoj 2026 jaz rekel tvojemu 2027 jazu?", 1]
+  ], hot: [
+    ["S koliko osebami si se v 2026 poljubljal{|a}?", 3],["Najbolj vroča noč v 2026: s kom in kje?", 3],["Si v 2026 komu {poslal|poslala} golo fotko?", 2],
+    ["Koga iz te sobe bi v 2026 najraje poljubil{|a}?", 3],["Najbolj sramoten zmenek v 2026?", 2],["Si se v 2026 kdaj zbudil{|a} pri nekom, ki se ga ne spomniš?", 3],
+    ["Si v 2026 pisal{|a} bivšemu ali bivši sredi noči?", 2],["Najbolj divja fantazija, ki jo želiš uresničiti v 2027?", 3]
+  ]},
+  d: { zur: [
+    ["Pokaži vsem zadnjo sliko iz galerije iz 2026.", 2],["Preberi na glas zadnje sporočilo, ki si ga {poslal|poslala}.", 2],["Odigraj svoj 2026 v 30 sekundah brez besed. Ostali ugibajo.", 1],
+    ["Pokliči nekoga in mu zaželi srečno 2027 v stilu Dedka Mraza.", 2],["Pokaži svoj čas zaslona za ta teden.", 1],["Imitiraj nekoga iz te sobe, kakšen je bil v 2026.", 1],
+    ["Objavi story »Moj 2026 v eni besedi: …«, besedo izberejo ostali.", 3],["Pokaži zadnjih 5 iskanj na Googlu.", 2],["Zapoj refren najbolj poslušane pesmi tvojega 2026.", 1],
+    ["Napiši sporočilo osebi, s katero se v 2026 nisi slišal{|a}: »Srečno 2027! 🎆«", 2],["Nazdravi vsakemu posebej in mu povej eno stvar, ki si jo cenil{|a} v 2026.", 1]
+  ], hot: [
+    ["Pokaži zadnjo sliko, ki je ne bi pokazal{|a} mami.", 3],["Pošlji »Pogrešam te 😏« zadnji osebi, ki si jo poljubil{|a}.", 3],
+    ["Ples v naročju osebi na tvoji levi, 20 sekund.", 2],["Pokaži vsem svoj zadnji pogovor s simpatijo.", 3],["Poljubi na lice osebo, ki ti je v 2026 bila najbolj všeč.", 2]
+  ]}
+};
+const RT = { turn: 0, deck: {}, pen: 1, cur: null };
+function retroNew(){
+  const i = RT.turn % PLAYERS.length, p = PLAYERS[i];
+  RT.cur = p;
+  const card = $("retroCard"); card.classList.toggle("hot", hot()); card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
+  $("retroWho").innerHTML = "NA VRSTI <b style='color:" + pColor(i) + "'>" + esc(p.name.toUpperCase()) + "</b>";
+  $("retroLead").textContent = "⏪ Tvoje 2026"; $("retroQ").textContent = "Resnica ali izziv?"; $("retroPen").textContent = "";
+  $("retroPick").hidden = false; $("retroDo").hidden = true;
+}
+function retroShow(kind){
+  const useHot = hot() && Math.random() < 0.5, key = kind + useHot;
+  if (!RT.deck[key] || !RT.deck[key].length) RT.deck[key] = shuffle(RETRO[kind][useHot ? "hot" : "zur"].slice());
+  const [q, pen] = RT.deck[key].pop();
+  RT.pen = useHot ? pen + 1 : pen;
+  $("retroLead").textContent = kind === "t" ? "🗣️ Resnica · 2026" : "🔥 Izziv · 2026";
+  $("retroQ").textContent = gf(q, RT.cur);
+  $("retroPen").textContent = "Pas = " + RT.pen + " " + (RT.pen === 1 ? "požirek" : RT.pen < 5 ? "požirki" : "požirkov");
+  $("retroNo").textContent = "🍺 Pijem " + RT.pen;
+  $("retroOk").textContent = RT.cur.g === "f" ? "✓ Naredila" : "✓ Naredil";
+  $("retroPick").hidden = true; $("retroDo").hidden = false; SFX.flip();
+}
+$("retroT").addEventListener("click", () => retroShow("t"));
+$("retroD").addEventListener("click", () => retroShow("d"));
+$("retroOk").addEventListener("click", () => { SFX.ding(); RT.turn++; retroNew(); });
+$("retroNo").addEventListener("click", () => { stDrink(RT.cur.name, RT.pen); SFX.glug(); RT.turn++; retroNew(); });
+$("go-retro").addEventListener("click", () => { lvlTag("retroLvl"); retroNew(); show("s-retro"); });
+
+/* ============================================================
+   12 GROZDOV — 12 strokes of the clock, a quick task per stroke;
+   whoever ends with the most grapes opens the sour-grape finale
+   ============================================================ */
+const GR_STEP = 6;   /* seconds per stroke */
+const GR_TASKS = { zur: [
+  "Reci 3 znamke piva","Objemi soseda","Zapoj »Srečno novo leto«","Naštej 3 slovenska mesta na M","Naredi 5 počepov","Reci 2027 nazaj: 7-2-0-2",
+  "Pokaži najbolj grdo selfie pozo","Zažvižgaj","Daj petko vsem","Reci »Srečno« v 3 jezikih","Naštej 3 Božičkove jelene","Stoj na eni nogi",
+  "Zaploskaj 10-krat","Reci ime vsakega v sobi","Zavpij »ŽIVIO!«","Naredi robota","Imitiraj petardo","Naštej 4 živali na K",
+  "Pokaži mišice","Reci en hit iz 2026","Pomežikni nekomu","Dotakni se tal","Reci 3 stvari, ki jih imaš rad{|a}","Nariši srce v zrak",
+  "Reci najboljši kebab v mestu","Dvigni kozarec in reci zdravico","Naredi 3 sklece","Nasmej nekoga","Oponašaj Dedka Mraza: HO HO HO","Reci 3 športnike"
+], hot: [
+  "Poljub na lice osebi na levi","Šepni nekomu nekaj seksi","Pokaži svoj najbolj seksi pogled","Sleci en kos oblačila (lahko nogavico)","Masiraj ramena sosedu",
+  "Pošlji 😘 zadnjemu kontaktu","Ugrizni se v ustnico seksi","Reci »Pridi sem« zapeljivo","Pomaži nekoga po laseh","Naredi twerk 3 sekunde"
+]};
+const GR_OUT = { zur: [
+  "🍻 Vsi pijejo 1","👉 Izberi, kdo pije 2","😇 Varen si","⬅️ Levi sosed pije 1","➡️ Desni sosed pije 1","🥂 Nazdravi z nekom, oba pijeta 1",
+  "🍺 Ti piješ 2","🎁 Razdeli 3 požirke","🙋 Zadnji, ki dvigne roko, pije 2","🔄 Vsi razen tebe pijejo 1","🤐 Do konca igre ne smeš reči »jaz« ali piješ"
+], hot: [
+  "💋 Poljub ali 2 požirka","🔥 Izberi osebo, ki ti sedi v naročju do konca igre","😏 Povej, kdo ti je tu najbolj všeč, ali pij 3"
+]};
+const GR_SOUR = "💀 KISEL GROZD! Ex ali 5 požirkov";
+const GR = { turn: 0, left: {}, played: 0, idx: 0, ate: [], iv: 0, task: null, done: false, fin: null };
+function grStage(h){ $("grStage").innerHTML = h; }
+function grStop(){ clearInterval(GR.iv); clearTimeout(GR.to); GR.iv = 0; }
+function grIntro(){
+  grStop();
+  const p = PLAYERS[GR.turn % PLAYERS.length], i = GR.turn % PLAYERS.length;
+  const played = Object.keys(GR.left).length;
+  grStage('<div class="nyCard" style="min-height:0;gap:12px;text-align:center;align-items:center">' +
+    '<div class="lead">🍇 12 grozdov</div>' +
+    '<div class="grRow">' + Array(12).fill('<i class="left">🍇</i>').join("") + '</div>' +
+    '<div class="nyHint" style="color:var(--cream)">Ura bo udarila <b>12-krat</b>, vsakih ' + GR_STEP + ' sekund. Ob vsakem udarcu dobiš hiter izziv. Narediš ga = poješ grozd 😋. Ne narediš = grozd ostane 🍇.<br><br>Za vsak ostali grozd <b>piješ 1</b>. Kdor ima na koncu <b>največ grozdov</b>, gre v finale s <b>kislim grozdom 💀</b>.</div>' +
+    '</div>' +
+    '<div class="grWho">Na vrsti<br><b style="color:' + pColor(i) + '">' + esc(p.name) + '</b></div>' +
+    '<button class="btn" id="grGo">🕛 Začni odštevanje</button>' +
+    (played >= 2 ? '<button class="btn danger" id="grFin">💀 V finale (' + played + ' igralcev odigralo)</button>' : '') +
+    (played ? '<div class="hdBoard">' + Object.entries(GR.left).map(([n, l]) => esc(n) + " · " + l + " 🍇").join("<br>") + '</div>' : ''));
+  $("grGo").addEventListener("click", grPlay);
+  if ($("grFin")) $("grFin").addEventListener("click", grFinale);
+}
+function grPlay(){
+  const p = PLAYERS[GR.turn % PLAYERS.length];
+  GR.idx = -1; GR.ate = []; GR.done = false;
+  const lvl = hot() ? "hot" : "zur";
+  const pool = shuffle(GR_TASKS.zur.slice());
+  if (lvl === "hot") pool.splice(0, 4, ...shuffle(GR_TASKS.hot.slice()).slice(0, 4));
+  GR.tasks = shuffle(pool.slice(0, 12)).map(t => gf(t, p));
+  grStage('<div class="nyCard" style="min-height:0;gap:14px">' +
+    '<div class="grClock" id="grClk">PRIPRAVI SE …</div>' +
+    '<div class="q" id="grTask" style="min-height:7.5em;justify-content:center;text-align:center;font-size:1.7rem">3</div>' +
+    '<div class="grBar"><i id="grBarI"></i></div>' +
+    '<div class="grRow" id="grRow">' + Array(12).fill("<i>🍇</i>").join("") + '</div>' +
+    '</div><button class="btn yes" id="grOk" disabled style="font-size:1.25rem;padding:20px">✅ NAREJENO</button>' +
+    '<div class="nyHint">Ostali so sodniki: tapnite šele, ko je izziv res narejen.</div>');
+  $("grOk").addEventListener("click", () => {
+    if (GR.idx < 0 || GR.ate[GR.idx] !== undefined) return;
+    GR.ate[GR.idx] = true; SFX.pop(); vibOnly(40);
+    const g = $("grRow").children[GR.idx]; g.className = "ate"; g.textContent = "😋";
+    $("grTask").innerHTML = "😋 Mljac!"; $("grOk").disabled = true;
+  });
+  let k = 3; SFX.beep();
+  GR.iv = setInterval(() => {
+    k--;
+    if (k > 0){ $("grTask").textContent = k; SFX.beep(); return; }
+    clearInterval(GR.iv); grStroke();
+  }, 900);
+}
+function grStroke(){
+  if (GR.idx >= 0 && GR.ate[GR.idx] === undefined){
+    GR.ate[GR.idx] = false; const g = $("grRow").children[GR.idx]; g.className = "left";
+  }
+  GR.idx++;
+  if (GR.idx >= 12){ grDone(); return; }
+  bell(); vibOnly(80);
+  [...$("grRow").children].forEach((g, j) => { if (j === GR.idx) g.className = "cur"; });
+  $("grClk").textContent = "🔔 UDAREC " + (GR.idx + 1) + " / 12";
+  const t = $("grTask"); t.textContent = GR.tasks[GR.idx]; t.style.animation = "none"; void t.offsetWidth; t.style.animation = "nyHappy .35s";
+  $("grOk").disabled = false;
+  const b = $("grBarI"); b.style.transition = "none"; b.style.transform = "scaleX(1)"; void b.offsetWidth;
+  b.style.transition = "transform " + GR_STEP + "s linear"; b.style.transform = "scaleX(0)";
+  GR.to = setTimeout(grStroke, GR_STEP * 1000);
+}
+function grDone(){
+  grStop();
+  const p = PLAYERS[GR.turn % PLAYERS.length];
+  const left = GR.ate.filter(x => !x).length;
+  GR.left[p.name] = left; if (left) stDrink(p.name, left);
+  SFX.horn(); if (left === 0) confetti("#A472E0");
+  GR.turn++;
+  const played = Object.keys(GR.left).length, all = played >= PLAYERS.length;
+  grStage('<div class="nyCard" style="min-height:0;align-items:center;text-align:center">' +
+    '<div class="lead">🕛 POLNOČ!</div>' +
+    '<div class="grRow" style="width:100%">' + GR.ate.map(a => a ? '<i class="ate">😋</i>' : '<i class="left">🍇</i>').join("") + '</div>' +
+    '<div class="hdScore">' + left + ' 🍇</div>' +
+    '<div class="nyMsg">' + (left ? "🍺 " + esc(p.name) + " pije <b>" + left + "</b>" : "😎 Vse pojedeno! " + esc(p.name) + " ne pije nič.") + '</div></div>' +
+    (all ? '<button class="btn danger" id="grFin">💀 FINALE: Kisel grozd</button><button class="backLink" id="grMore">Še en krog za vse</button>'
+         : '<button class="btn" id="grNext">Naslednji: ' + esc(PLAYERS[GR.turn % PLAYERS.length].name) + '</button>' +
+           (played >= 2 ? '<button class="backLink" id="grFin">💀 Preskoči v finale</button>' : '')));
+  if ($("grNext")) $("grNext").addEventListener("click", grIntro);
+  if ($("grFin")) $("grFin").addEventListener("click", grFinale);
+  if ($("grMore")) $("grMore").addEventListener("click", () => { GR.left = {}; grIntro(); });
+}
+function grFinale(){
+  grStop();
+  const ent = Object.entries(GR.left), max = Math.max(...ent.map(e => e[1]));
+  const losers = ent.filter(e => e[1] === max).map(e => e[0]);
+  const loser = pick(losers);
+  const lvl = hot() ? "hot" : "zur";
+  let outs = shuffle(GR_OUT.zur.slice());
+  if (lvl === "hot") outs.splice(0, 3, ...GR_OUT.hot);
+  outs = shuffle(outs.slice(0, 11).concat([GR_SOUR]));
+  let ti = Math.max(0, PLAYERS.findIndex(p => p.name === loser));
+  GR.fin = { outs, ti, opened: 0 };
+  SFX.evil && SFX.evil();
+  const draw = () => {
+    const p = PLAYERS[GR.fin.ti % PLAYERS.length];
+    $("grFinWho").innerHTML = "Tapni grozd<br><b style='color:" + pColor(GR.fin.ti % PLAYERS.length) + "'>" + esc(p.name) + "</b>";
+  };
+  grStage('<div class="nyCard" style="min-height:0;align-items:center;text-align:center;gap:10px">' +
+    '<div class="lead">💀 Kisel grozd</div>' +
+    '<div class="nyHint" style="color:var(--cream)">Največ grozdov ima <b>' + esc(loser) + '</b>' + (losers.length > 1 ? " (žreb med izenačenimi)" : "") +
+    ', zato začne. Po vrsti tapate grozde. Za vsakim je nagrada ali kazen, med njimi pa se skriva <b>en kisel grozd</b> 💀.</div></div>' +
+    '<div class="grWho" id="grFinWho"></div><div class="grGrid" id="grGrid">' + Array(12).fill("<button>🍇</button>").join("") + '</div>' +
+    '<div class="nyMsg" id="grFinMsg"></div>');
+  draw();
+  [...$("grGrid").children].forEach((b, j) => b.addEventListener("click", () => {
+    if (b.classList.contains("open") || !GR.fin || GR.fin.over) return;
+    const o = GR.fin.outs[j], p = PLAYERS[GR.fin.ti % PLAYERS.length];
+    b.classList.add("open", "flip"); b.textContent = o;
+    if (o === GR_SOUR){
+      b.classList.add("sour"); GR.fin.over = true;
+      SFX.explode ? SFX.explode() : SFX.boom(); vibOnly([300, 100, 300]);
+      stDrink(p.name, "ex");
+      $("grFinMsg").innerHTML = "💀 <b>" + esc(p.name) + gf("</b> je {ugriznil|ugriznila} v kisel grozd! Ex ali 5 požirkov.", p);
+      $("grFinWho").innerHTML = "<b>KONEC 🎆</b>";
+      [...$("grGrid").children].forEach((x, k) => { if (!x.classList.contains("open")){ x.classList.add("open"); x.textContent = GR.fin.outs[k]; x.style.opacity = ".45"; } });
+      const again = document.createElement("button"); again.className = "btn"; again.textContent = "🍇 Nova igra";
+      again.addEventListener("click", () => { GR.left = {}; GR.fin = null; grIntro(); });
+      $("grStage").appendChild(again);
+      return;
+    }
+    SFX.ding(); vibOnly(30);
+    $("grFinMsg").innerHTML = esc(p.name) + ": " + esc(o);
+    GR.fin.ti++; draw();
+  }));
+}
+$("gr-back").addEventListener("click", () => { grStop(); goHub(); });
+$("go-grozd").addEventListener("click", () => { lvlTag("grLvl"); grIntro(); show("s-grozd"); });
+
+
+/* ---------- tutorials ---------- */
+const emj = (e, bg) => '<div class="tutArt" style="background:' + bg + '"><span>' + e + '</span></div>';
+TUTS.heads = [
+  { art: emj("🤔", "#E86FA8"), t: "Kdo sem?", x: "Igralec na vrsti si da <b>telefon na čelo</b>, z zaslonom proti ostalim. Ostali mu razlagajo besedo, a je ne smejo izgovoriti." },
+  { art: emj("⬇️ ⬆️", "#3E86D6"), t: "Nagni ali tapni", x: "<b>Nagni dol</b> (ali tapni desno) = uganil ✅. <b>Nagni gor</b> (ali tapni levo) = preskoči ⏭️. Imaš 60 sekund." },
+  { art: emj("🍺", "#F2A93B"), t: "Kazni", x: "1 požirek za vsako preskočeno besedo. Če uganeš manj kot 3, piješ še 2." },
+  { art: emj("🎯", "#25A893"), t: "Prijatelji", x: "Najbolj smešna kategorija: vsak na skrivaj vpiše imena in stvari iz vaše ekipe, potem jih ugibate." }
+];
+TUTS.grozd = [
+  { art: emj("🍇", "#8E3FB5"), t: "12 grozdov", x: "Po španski tradiciji ob polnoči poješ 12 grozdov. Pri nas ura udari <b>12-krat</b>, vsakih " + GR_STEP + " sekund." },
+  { art: emj("🔔", "#F2A93B"), t: "Hitri izzivi", x: "Ob vsakem udarcu dobiš izziv. Narediš ga = poješ grozd 😋. Ne uspe = grozd ostane. Za vsak ostali grozd piješ 1." },
+  { art: emj("💀", "#1A0F08"), t: "Kisel grozd", x: "Kdor ima največ grozdov, gre v <b>finale</b>: po vrsti tapate 12 grozdov z nagradami in kaznimi. Kdor najde kisel grozd, pije ex." }
+];
+TUTS.napo = [
+  { art: emj("🔮", "#5B3FD1"), t: "Napovedi 2027", x: "Igra napove, kaj se bo igralcu zgodilo v 2027. Na 3 vsi pokažete 👍 ali 👎." },
+  { art: emj("🍺", "#F2A93B"), t: "Kdo pije", x: "Večina reče <b>BO</b> → igralec pije 2. Večina reče <b>NE BO</b> → pokaže na nekoga, ki mu bo uspelo, in ta pije 1." },
+  { art: emj("🫵", "#9A63DB"), t: "Kdo bo prvi?", x: "Vmes pridejo vprašanja »Kdo bo v 2027 prvi …«. Na ZDAJ vsi pokažete na nekoga, največ glasov pije 2." }
+];
+TUTS.retro = [
+  { art: emj("⏪", "#2C8FB8"), t: "Retrospektiva 2026", x: "Resnica ali izziv, samo o tvojem letu 2026: najbolj nerodni trenutki, najboljši žuri, slike iz galerije …" },
+  { art: emj("🍺", "#F2A93B"), t: "Naredi ali pij", x: "Vsaka kartica ima kazen. Če rečeš pas, popiješ toliko požirkov, kot piše." }
+];
+window.__NY = { HD, GR, grStroke, nyParty };   /* debug hooks */
+})();
 </script>
 </body>
 </html>
