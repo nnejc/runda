@@ -1491,7 +1491,7 @@ html.dl .nyBar{display:none}
 /* hub: new + seasonal cards */
 .g-heads{background:linear-gradient(140deg,#E86FA8,#B83A78)}
 .g-heads .t{text-shadow:0 3px 0 #5E1238,0 5px 0 var(--ink)}
-.nySec{margin:26px 0 4px;display:flex;flex-direction:column;gap:12px}
+.nySec{margin:6px 0 22px;display:flex;flex-direction:column;gap:12px}
 .nySecH{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--display);font-size:1.35rem;color:var(--cream);
   -webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 #A472E0,0 5px 0 var(--ink)}
 .nySecS{text-align:center;font-size:.78rem;font-weight:800;color:#FFD27A;margin-top:-6px}
@@ -1760,6 +1760,26 @@ html.dl .nyBar{display:none}
       <button data-l="hot" id="hotBtn">🌶️🔥 Spicy</button>
     </div>
     <button class="trialBar" id="trialBar" hidden></button>
+    <div class="nySec" id="nySec">
+      <div class="nySecH">🎆 Novoletne igre</div>
+      <div class="nySecS">Samo do 6. januarja</div>
+      <button class="game g-grozd" id="go-grozd">
+        <span class="infoBtn" role="button" aria-label="Pravila" data-tut="grozd">i</span>
+        <span class="ic">🍇</span>
+        <span class="tx"><span class="t">12 grozdov</span><span class="d">12 udarcev ure, 12 hitrih izzivov. Na koncu nekoga čaka kisel grozd 💀</span></span>
+      </button>
+      <button class="game g-napo" id="go-napo">
+        <span class="infoBtn" role="button" aria-label="Pravila" data-tut="napo">i</span>
+        <span class="ic">🔮</span>
+        <span class="tx"><span class="t">Napovedi 2027</span><span class="d">Kaj se ti zgodi v 2027? Ekipa glasuje, ali bo res.</span></span>
+      </button>
+      <button class="game g-retro" id="go-retro">
+        <span class="infoBtn" role="button" aria-label="Pravila" data-tut="retro">i</span>
+        <span class="ic">⏪</span>
+        <span class="tx"><span class="t">Retrospektiva 2026</span><span class="d">Resnice in izzivi o tvojem letu. Kaj se je res zgodilo v 2026?</span></span>
+      </button>
+    </div>
+    <div class="nySecH nyAll" style="margin-bottom:12px">🎲 Vse igre</div>
     <div class="games">
       <button class="game g-board" id="go-board">
         <span class="infoBtn" role="button" aria-label="Pravila" data-tut="board">i</span>
@@ -1796,25 +1816,6 @@ html.dl .nyBar{display:none}
         <span class="nyTag">NOVO</span>
         <span class="ic">🤔</span>
         <span class="tx"><span class="t">Kdo sem?</span><span class="d">Telefon na čelo, ostali razlagajo. Ugani čim več besed v 60 sekundah.</span></span>
-      </button>
-    </div>
-    <div class="nySec" id="nySec">
-      <div class="nySecH">🎆 Novoletne igre</div>
-      <div class="nySecS">Samo do 6. januarja</div>
-      <button class="game g-grozd" id="go-grozd">
-        <span class="infoBtn" role="button" aria-label="Pravila" data-tut="grozd">i</span>
-        <span class="ic">🍇</span>
-        <span class="tx"><span class="t">12 grozdov</span><span class="d">12 udarcev ure, 12 hitrih izzivov. Na koncu nekoga čaka kisel grozd 💀</span></span>
-      </button>
-      <button class="game g-napo" id="go-napo">
-        <span class="infoBtn" role="button" aria-label="Pravila" data-tut="napo">i</span>
-        <span class="ic">🔮</span>
-        <span class="tx"><span class="t">Napovedi 2027</span><span class="d">Kaj se ti zgodi v 2027? Ekipa glasuje, ali bo res.</span></span>
-      </button>
-      <button class="game g-retro" id="go-retro">
-        <span class="infoBtn" role="button" aria-label="Pravila" data-tut="retro">i</span>
-        <span class="ic">⏪</span>
-        <span class="tx"><span class="t">Retrospektiva 2026</span><span class="d">Resnice in izzivi o tvojem letu. Kaj se je res zgodilo v 2026?</span></span>
       </button>
     </div>
     <div class="footnote">Ena naprava, ki se podaja med igralci. Vsak izziv ima izhod, nihče ni v nič prisiljen.</div>
@@ -7771,7 +7772,7 @@ function fwStart(quiet){
 function fwStop(){ if (FW){ cancelAnimationFrame(FW.raf); FW = null; } const cv = $("nyCanvas"); cv.getContext("2d").clearRect(0, 0, cv.width, cv.height); }
 
 nyTick(); setInterval(nyTick, 250);
-if (now() >= NY_END){ const s = $("nySec"); if (s) s.hidden = true; }
+if (now() >= NY_END){ const s = $("nySec"); if (s) s.hidden = true; document.querySelectorAll(".nyAll").forEach(x => x.hidden = true); }
 
 /* ============================================================
    KDO SEM? — phone on the forehead, the others explain
@@ -8173,6 +8174,8 @@ function grPlay(){
     GR.ate[GR.idx] = true; SFX.pop(); vibOnly(40);
     const g = $("grRow").children[GR.idx]; g.className = "ate"; g.textContent = "😋";
     $("grTask").innerHTML = "😋 Mljac!"; $("grOk").disabled = true;
+    /* done early → next stroke right away */
+    clearTimeout(GR.to); GR.to = setTimeout(grStroke, 600);
   });
   let k = 3; SFX.beep();
   GR.iv = setInterval(() => {
